@@ -16,6 +16,7 @@ public class PlayerEffects : MonoBehaviour
             case PenaltyEffect.Langsamkeit: slowUntil = Mathf.Max(slowUntil, until); break;
             case PenaltyEffect.Betrunken: drunkUntil = Mathf.Max(drunkUntil, until); break;
             case PenaltyEffect.Huepfen: hopUntil = Mathf.Max(hopUntil, until); break;
+            case PenaltyEffect.Stumm: if (VoiceChat.Instance != null) VoiceChat.Instance.ForceMute(duration); break;
         }
     }
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum IngredientState : byte { Roh, Gebraten, Geschnitten, Verbrannt }
-public enum PenaltyEffect : byte { Langsamkeit, Betrunken, Huepfen }
+public enum PenaltyEffect : byte { Langsamkeit, Betrunken, Huepfen, Stumm }
 
 public static class Ingredients
 {
@@ -81,6 +81,13 @@ public static class Recipes
             codes = new[] { C(2, IngredientState.Roh), C(2, IngredientState.Roh), C(0, IngredientState.Gebraten) },
             penalty = PenaltyEffect.Huepfen, penaltyName = "Dauerhuepfen", penaltyDuration = 10f,
             color = new Color(0.3f, 0.6f, 1f)
+        },
+        new Recipe
+        {
+            name = "Schweigetrank",
+            codes = new[] { C(1, IngredientState.Geschnitten), C(0, IngredientState.Gebraten), C(2, IngredientState.Roh) },
+            penalty = PenaltyEffect.Stumm, penaltyName = "Stumm", penaltyDuration = 12f,
+            color = new Color(0.9f, 0.9f, 0.85f)
         },
     };
 

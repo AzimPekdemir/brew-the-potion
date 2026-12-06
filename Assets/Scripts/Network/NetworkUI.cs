@@ -22,7 +22,11 @@ public class NetworkUI : MonoBehaviour
     bool ready;
     bool busy;
 
-    void Awake() => Instance = this;
+    void Awake()
+    {
+        Instance = this;
+        if (GetComponent<VoiceChat>() == null) gameObject.AddComponent<VoiceChat>();
+    }
 
     async void Start()
     {
@@ -58,6 +62,7 @@ public class NetworkUI : MonoBehaviour
             var options = new SessionOptions { MaxPlayers = maxPlayers }.WithRelayNetwork();
             session = await MultiplayerService.Instance.CreateSessionAsync(options);
             status = "Hoste";
+            VoiceChat.Instance?.JoinSession(session.Id);
             Debug.Log("Brew The Potion: Join-Code " + session.Code);
 #if UNITY_EDITOR
             if (devAutoJoin) WriteDevCode(session.Code);
@@ -79,6 +84,7 @@ public class NetworkUI : MonoBehaviour
         {
             session = await MultiplayerService.Instance.JoinSessionByCodeAsync(code.Trim().ToUpperInvariant());
             status = "Verbunden";
+            VoiceChat.Instance?.JoinSession(session.Id);
         }
         catch (Exception e)
         {
@@ -92,6 +98,7 @@ public class NetworkUI : MonoBehaviour
     {
         if (session == null) return;
         busy = true;
+        VoiceChat.Instance?.LeaveSession();
         try { await session.LeaveAsync(); }
         catch (Exception e) { Debug.LogException(e); }
         session = null;

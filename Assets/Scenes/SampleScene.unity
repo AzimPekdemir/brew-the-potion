@@ -2938,7 +2938,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1195004958}
-  m_Text: "Schneckentrank:\n  3x Pilz gebraten\nRauschtrank:\n  2x Kraut gehackt, 1x Kristall\nHuepftrank:\n  2x Kristall, 1x Pilz gebraten"
+  m_Text: "Schneckentrank:\n  3x Pilz gebraten\nRauschtrank:\n  2x Kraut gehackt, 1x Kristall\nHuepftrank:\n  2x Kristall, 1x Pilz gebraten\nSchweigetrank:\n  1x Kraut gehackt, 1x Pilz gebraten, 1x Kristall"
   m_OffsetZ: 0
   m_CharacterSize: 0.018
   m_LineSpacing: 1

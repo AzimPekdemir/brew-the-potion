@@ -21,6 +21,14 @@ public static class BrewPackageInstaller
         Debug.Log("Brew The Potion: Installiere Multiplayer-Pakete...");
     }
 
+    [MenuItem("Brew The Potion/Vivox installieren")]
+    public static void InstallVivox()
+    {
+        request = Client.AddAndRemove(new[] { "com.unity.services.vivox" }, null);
+        EditorApplication.update += Progress;
+        Debug.Log("Brew The Potion: Installiere Vivox...");
+    }
+
     static void Progress()
     {
         if (!request.IsCompleted) return;
