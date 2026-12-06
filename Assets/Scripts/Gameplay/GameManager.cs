@@ -1,0 +1,175 @@
+using System;
+using Unity.Netcode;
+using UnityEngine;
+
+public struct OrderNet : INetworkSerializable, IEquatable<OrderNet>
+{
+    public int id;
+    public int recipe;
+    public double expires;
+
+    public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+    {
+        serializer.SerializeValue(ref id);
+        serializer.SerializeValue(ref recipe);
+        serializer.SerializeValue(ref expires);
+    }
+
+    public bool Equals(OrderNet other) => id == other.id && recipe == other.recipe && expires.Equals(other.expires);
+}
+
+// Runde, Bestellungen, Abgabe und Strafen. Läuft auf dem Host, alle sehen den Stand.
+public class GameManager : NetworkBehaviour
+{
+    public static GameManager Instance { get; private set; }
+
+    public enum Phase : byte { Warten, Laeuft, Ende }
+
+    public float roundDuration = 180f;
+    public float orderDuration = 60f;
+    public int maxOrders = 4;
+    public int target = 10;
+    public Vector2 orderInterval = new Vector2(12f, 20f);
+
+    public readonly NetworkVariable<Phase> phase = new NetworkVariable<Phase>(Phase.Warten);
+    public readonly NetworkVariable<double> roundEnd = new NetworkVariable<double>(0);
+    public readonly NetworkVariable<int> delivered = new NetworkVariable<int>(0);
+    public readonly NetworkVariable<int> missed = new NetworkVariable<int>(0);
+    public readonly NetworkList<OrderNet> orders = new NetworkList<OrderNet>();
+
+    public string Message { get; private set; }
+    public float MessageUntil { get; private set; }
+
+    double nextOrder;
+    int nextId;
+    Collider abgabe;
+
+    public double Now => NetworkManager.ServerTime.Time;
+
+    void Awake() => Instance = this;
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        foreach (var m in FindObjectsByType<StationMarker>(FindObjectsSortMode.None))
+            if (m.type == StationType.Abgabe) abgabe = m.GetComponent<Collider>();
+    }
+
+    void Update()
+    {
+        if (!IsSpawned || !IsServer || phase.Value != Phase.Laeuft) return;
+
+        if (Now >= roundEnd.Value)
+        {
+            phase.Value = Phase.Ende;
+            orders.Clear();
+            MessageRpc(delivered.Value >= target ? "Geschafft! " + delivered.Value + " Traenke" : "Zeit um! " + delivered.Value + "/" + target);
+            return;
+        }
+
+        for (int i = orders.Count - 1; i >= 0; i--)
+        {
+            if (Now < orders[i].expires) continue;
+            int recipe = orders[i].recipe;
+            orders.RemoveAt(i);
+            missed.Value++;
+            PenaltyRpc(recipe);
+        }
+
+        if (orders.Count < maxOrders && Now >= nextOrder)
+        {
+            AddOrder();
+            nextOrder = Now + UnityEngine.Random.Range(orderInterval.x, orderInterval.y);
+        }
+
+        CheckDelivery();
+    }
+
+    void AddOrder()
+    {
+        orders.Add(new OrderNet
+        {
+            id = nextId++,
+            recipe = UnityEngine.Random.Range(0, Recipes.All.Length),
+            expires = Now + orderDuration
+        });
+    }
+
+    void CheckDelivery()
+    {
+        if (abgabe == null) return;
+        var b = abgabe.bounds;
+        var center = b.center + Vector3.up * (b.extents.y + 0.3f);
+        var half = new Vector3(b.extents.x, 0.3f, b.extents.z);
+        foreach (var col in Physics.OverlapBox(center, half, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+        {
+            var bottle = col.GetComponentInParent<PotionBottle>();
+            if (bottle == null || !bottle.IsSpawned) continue;
+            var pick = bottle.GetComponent<Pickupable>();
+            if (pick != null && pick.IsHeld) continue;
+            if (bottle.recipe.Value == PotionBottle.Empty) continue;
+
+            int idx = -1;
+            for (int i = 0; i < orders.Count; i++)
+                if (orders[i].recipe == bottle.recipe.Value) { idx = i; break; }
+
+            if (idx >= 0)
+            {
+                orders.RemoveAt(idx);
+                delivered.Value++;
+                MessageRpc(Recipes.Name(bottle.recipe.Value) + " abgegeben!");
+            }
+            else
+            {
+                MessageRpc("Falscher Trank!");
+            }
+            bottle.NetworkObject.Despawn(true);
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    public void StartRoundRpc(RpcParams rpcParams = default)
+    {
+        if (rpcParams.Receive.SenderClientId != NetworkManager.ServerClientId) return;
+        if (phase.Value == Phase.Laeuft) return;
+
+        foreach (var p in FindObjectsByType<Pickupable>(FindObjectsSortMode.None))
+            if (p.IsSpawned) p.NetworkObject.Despawn(true);
+        foreach (var k in FindObjectsByType<KesselStation>(FindObjectsSortMode.None))
+            if (k.IsSpawned) k.ServerReset();
+
+        orders.Clear();
+        delivered.Value = 0;
+        missed.Value = 0;
+        roundEnd.Value = Now + roundDuration;
+        phase.Value = Phase.Laeuft;
+        AddOrder();
+        AddOrder();
+        nextOrder = Now + UnityEngine.Random.Range(orderInterval.x, orderInterval.y);
+        MessageRpc("Los geht's!");
+    }
+
+    [Rpc(SendTo.Everyone)]
+    void PenaltyRpc(int recipe)
+    {
+        var r = Recipes.All[recipe];
+        ShowMessage("Zu spaet! Strafe: " + r.penaltyName);
+        var player = NetworkManager.LocalClient?.PlayerObject;
+        if (player == null) return;
+        var effects = player.GetComponent<PlayerEffects>();
+        if (effects != null) effects.Apply(r.penalty, r.penaltyDuration);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    void MessageRpc(string message) => ShowMessage(message);
+
+    void ShowMessage(string message)
+    {
+        Message = message;
+        MessageUntil = Time.time + 3f;
+    }
+}
