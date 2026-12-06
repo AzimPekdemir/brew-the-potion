@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// WASD laufen, Shift sprinten, Leertaste springen, Maus umschauen. Esc gibt die Maus frei, Klick fängt sie wieder.
+// WASD laufen, Shift sprinten, Leertaste springen, Maus umschauen. Esc öffnet das Menü (MenuController).
 [RequireComponent(typeof(CharacterController))]
 public class FirstPersonController : MonoBehaviour
 {
@@ -10,7 +10,6 @@ public class FirstPersonController : MonoBehaviour
     public float sprintSpeed = 7f;
     public float jumpHeight = 1.0f;
     public float gravity = -20f;
-    public float mouseSensitivity = 0.1f;
 
     // Werden von PlayerEffects (Trank-Strafen) gesetzt
     [HideInInspector] public float speedMultiplier = 1f;
@@ -36,24 +35,27 @@ public class FirstPersonController : MonoBehaviour
         var mouse = Mouse.current;
         if (kb == null || mouse == null) return;
 
-        if (kb.escapeKey.wasPressedThisFrame) LockCursor(false);
-        else if (mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked) LockCursor(true);
+        bool menuOpen = MenuController.IsOpen;
+        if (!menuOpen && Cursor.lockState != CursorLockMode.Locked && mouse.leftButton.wasPressedThisFrame) LockCursor(true);
 
         // Umschauen
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (!menuOpen && Cursor.lockState == CursorLockMode.Locked)
         {
-            Vector2 d = mouse.delta.ReadValue() * mouseSensitivity;
+            Vector2 d = mouse.delta.ReadValue() * GameSettings.MouseSensitivity;
             transform.Rotate(0f, d.x, 0f);
             pitch = Mathf.Clamp(pitch - d.y, -85f, 85f);
-            if (cameraRoot != null) cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, cameraRoll);
         }
+        if (cameraRoot != null) cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, cameraRoll);
 
         // Laufen
         Vector2 input = Vector2.zero;
-        if (kb.wKey.isPressed) input.y += 1f;
-        if (kb.sKey.isPressed) input.y -= 1f;
-        if (kb.dKey.isPressed) input.x += 1f;
-        if (kb.aKey.isPressed) input.x -= 1f;
+        if (!menuOpen)
+        {
+            if (kb.wKey.isPressed) input.y += 1f;
+            if (kb.sKey.isPressed) input.y -= 1f;
+            if (kb.dKey.isPressed) input.x += 1f;
+            if (kb.aKey.isPressed) input.x -= 1f;
+        }
         input = Vector2.ClampMagnitude(input + inputDrift, 1f);
 
         float speed = (kb.leftShiftKey.isPressed ? sprintSpeed : walkSpeed) * speedMultiplier;
@@ -63,7 +65,7 @@ public class FirstPersonController : MonoBehaviour
         if (cc.isGrounded)
         {
             verticalVelocity = -2f;
-            if (kb.spaceKey.wasPressedThisFrame || autoJump) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            if ((!menuOpen && kb.spaceKey.wasPressedThisFrame) || autoJump) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
         verticalVelocity += gravity * Time.deltaTime;
         move.y = verticalVelocity;
@@ -71,7 +73,7 @@ public class FirstPersonController : MonoBehaviour
         cc.Move(move * Time.deltaTime);
     }
 
-    static void LockCursor(bool locked)
+    public static void LockCursor(bool locked)
     {
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;

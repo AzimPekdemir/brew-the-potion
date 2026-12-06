@@ -1,0 +1,44 @@
+using UnityEngine;
+
+// Gespeicherte Einstellungen (PlayerPrefs).
+public static class GameSettings
+{
+    public static float MouseSensitivity
+    {
+        get => PlayerPrefs.GetFloat("mouseSensitivity", 0.1f);
+        set { PlayerPrefs.SetFloat("mouseSensitivity", value); PlayerPrefs.Save(); }
+    }
+
+    public static float Volume
+    {
+        get => PlayerPrefs.GetFloat("volume", 1f);
+        set { PlayerPrefs.SetFloat("volume", value); PlayerPrefs.Save(); Apply(); }
+    }
+
+    public static string PlayerName
+    {
+        get
+        {
+            string n = PlayerPrefs.GetString("playerName", "");
+            if (string.IsNullOrWhiteSpace(n))
+            {
+                n = "Hexe " + Random.Range(100, 1000);
+                PlayerPrefs.SetString("playerName", n);
+            }
+            return n;
+        }
+        set { PlayerPrefs.SetString("playerName", value); PlayerPrefs.Save(); }
+    }
+
+    public static string MicDevice
+    {
+        get => PlayerPrefs.GetString("micDevice", "");
+        set { PlayerPrefs.SetString("micDevice", value); PlayerPrefs.Save(); }
+    }
+
+    public static void Apply()
+    {
+        AudioListener.volume = Volume;
+        if (VoiceChat.Instance != null) VoiceChat.Instance.ApplyVolume(Volume);
+    }
+}

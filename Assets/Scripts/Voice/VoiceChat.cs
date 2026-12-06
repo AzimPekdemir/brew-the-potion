@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Unity.Services.Authentication;
 using System.Text;
 using Unity.Netcode;
 using Unity.Services.Vivox;
@@ -26,8 +28,57 @@ public class VoiceChat : MonoBehaviour
     float forcedMuteUntil;
     float nextPositionUpdate;
     GUIStyle style;
+    readonly Dictionary<string, VivoxParticipant> participants = new Dictionary<string, VivoxParticipant>();
+
+    public bool IsReady => subscribed && VivoxService.Instance.IsLoggedIn;
 
     void Awake() => Instance = this;
+
+    // Nach der Anmeldung schon im Menü aufrufen, damit Mikrofone auswählbar sind.
+    public async void Prepare()
+    {
+        try
+        {
+            await EnsureLoggedIn();
+            ApplyVolume(GameSettings.Volume);
+            await ApplySavedMic();
+        }
+        catch (Exception e) { Debug.LogWarning("Voice vorbereiten: " + e.Message); }
+    }
+
+    public void ApplyVolume(float volume01)
+    {
+        if (!IsReady) return;
+        VivoxService.Instance.SetOutputDeviceVolume(Mathf.RoundToInt(Mathf.Lerp(-50f, 0f, volume01)));
+    }
+
+    public IReadOnlyList<VivoxInputDevice> InputDevices =>
+        IsReady ? (IReadOnlyList<VivoxInputDevice>)VivoxService.Instance.AvailableInputDevices : Array.Empty<VivoxInputDevice>();
+
+    public string ActiveInputDeviceName => IsReady && VivoxService.Instance.ActiveInputDevice != null
+        ? VivoxService.Instance.ActiveInputDevice.DeviceName : "";
+
+    public async void SetInputDevice(VivoxInputDevice device)
+    {
+        if (!IsReady || device == null) return;
+        try
+        {
+            await VivoxService.Instance.SetActiveInputDeviceAsync(device);
+            GameSettings.MicDevice = device.DeviceName;
+        }
+        catch (Exception e) { Debug.LogWarning("Mikrofon wechseln: " + e.Message); }
+    }
+
+    async System.Threading.Tasks.Task ApplySavedMic()
+    {
+        string saved = GameSettings.MicDevice;
+        if (string.IsNullOrEmpty(saved)) return;
+        foreach (var d in VivoxService.Instance.AvailableInputDevices)
+            if (d.DeviceName == saved) { await VivoxService.Instance.SetActiveInputDeviceAsync(d); return; }
+    }
+
+    public bool IsSpeaking(string voiceId) =>
+        !string.IsNullOrEmpty(voiceId) && participants.TryGetValue(voiceId, out var p) && p.SpeechDetected;
 
     public async void JoinSession(string sessionId)
     {
@@ -68,10 +119,12 @@ public class VoiceChat : MonoBehaviour
             catch (Exception e) { Debug.Log("Vivox war schon initialisiert: " + e.Message); }
             VivoxService.Instance.ChannelJoined += OnChannelJoined;
             VivoxService.Instance.ChannelLeft += OnChannelLeft;
+            VivoxService.Instance.ParticipantAddedToChannel += OnParticipantAdded;
+            VivoxService.Instance.ParticipantRemovedFromChannel += OnParticipantRemoved;
             subscribed = true;
         }
         if (!VivoxService.Instance.IsLoggedIn)
-            await VivoxService.Instance.LoginAsync(new LoginOptions { DisplayName = "Hexe" });
+            await VivoxService.Instance.LoginAsync(new LoginOptions { DisplayName = AuthenticationService.Instance.PlayerId });
     }
 
     void OnChannelJoined(string name)
@@ -84,6 +137,17 @@ public class VoiceChat : MonoBehaviour
     void OnChannelLeft(string name)
     {
         if (name == channel) joined = false;
+        participants.Clear();
+    }
+
+    void OnParticipantAdded(VivoxParticipant p)
+    {
+        if (p.ChannelName == channel) participants[p.DisplayName] = p;
+    }
+
+    void OnParticipantRemoved(VivoxParticipant p)
+    {
+        if (participants.TryGetValue(p.DisplayName, out var existing) && existing == p) participants.Remove(p.DisplayName);
     }
 
     void Update()
@@ -91,7 +155,7 @@ public class VoiceChat : MonoBehaviour
         if (!subscribed) return;
 
         var kb = Keyboard.current;
-        if (joined && kb != null && kb.mKey.wasPressedThisFrame && Cursor.lockState == CursorLockMode.Locked) userMuted = !userMuted;
+        if (joined && kb != null && kb.mKey.wasPressedThisFrame && !MenuController.IsOpen && Cursor.lockState == CursorLockMode.Locked) userMuted = !userMuted;
 
         bool shouldMute = userMuted || Time.time < forcedMuteUntil;
         if (shouldMute != VivoxService.Instance.IsInputDeviceMuted)
@@ -115,6 +179,8 @@ public class VoiceChat : MonoBehaviour
         {
             VivoxService.Instance.ChannelJoined -= OnChannelJoined;
             VivoxService.Instance.ChannelLeft -= OnChannelLeft;
+            VivoxService.Instance.ParticipantAddedToChannel -= OnParticipantAdded;
+            VivoxService.Instance.ParticipantRemovedFromChannel -= OnParticipantRemoved;
         }
         if (Instance == this) Instance = null;
     }
@@ -128,7 +194,7 @@ public class VoiceChat : MonoBehaviour
 
     void OnGUI()
     {
-        if (!subscribed || (string.IsNullOrEmpty(channel) && string.IsNullOrEmpty(Status))) return;
+        if (!subscribed || MenuController.IsOpen || string.IsNullOrEmpty(channel)) return;
         if (style == null)
         {
             style = new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.LowerRight };

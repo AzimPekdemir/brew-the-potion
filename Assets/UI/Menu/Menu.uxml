@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Menu.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="mainMenu" class="panel">
+            <ui:Label text="Brew the Potion" class="title" />
+            <ui:Label text="Koop-Tränkebrauen in der Hexenhütte" class="subtitle" />
+            <ui:Label text="NAME" class="field-label" />
+            <ui:TextField name="nameField" max-length="16" class="text-input" />
+            <ui:Button name="hostButton" text="Spiel hosten" class="button button--primary" />
+            <ui:Label text="MIT CODE BEITRETEN" class="field-label" />
+            <ui:VisualElement class="row">
+                <ui:TextField name="codeField" max-length="12" class="text-input" />
+                <ui:Button name="joinButton" text="Beitreten" class="button button--inline" />
+            </ui:VisualElement>
+            <ui:Label name="statusLabel" class="status" />
+            <ui:Button name="settingsButton" text="Einstellungen" class="button" />
+            <ui:Button name="quitButton" text="Beenden" class="button button--ghost" />
+            <ui:Label text="Im Spiel: Esc öffnet das Menü." class="hint" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pauseMenu" class="panel hidden">
+            <ui:Label text="Pause" class="heading" />
+            <ui:Label text="CODE FÜR FREUNDE" class="field-label" />
+            <ui:VisualElement class="row">
+                <ui:Label name="codeLabel" text="------" class="code-value" />
+                <ui:Button name="copyButton" text="Kopieren" class="button button--inline" />
+            </ui:VisualElement>
+            <ui:Button name="resumeButton" text="Weiter" class="button button--primary" />
+            <ui:Button name="pauseSettingsButton" text="Einstellungen" class="button" />
+            <ui:Button name="leaveButton" text="Spiel verlassen" class="button button--ghost" />
+        </ui:VisualElement>
+        <ui:VisualElement name="settingsMenu" class="panel hidden">
+            <ui:Label text="Einstellungen" class="heading" />
+            <ui:VisualElement class="setting-row">
+                <ui:Label text="MAUS-EMPFINDLICHKEIT" class="field-label" />
+                <ui:Label name="sensitivityValue" class="setting-value" />
+            </ui:VisualElement>
+            <ui:Slider name="sensitivitySlider" low-value="0.02" high-value="0.4" class="slider" />
+            <ui:VisualElement class="setting-row">
+                <ui:Label text="LAUTSTÄRKE" class="field-label" />
+                <ui:Label name="volumeValue" class="setting-value" />
+            </ui:VisualElement>
+            <ui:Slider name="volumeSlider" low-value="0" high-value="1" class="slider" />
+            <ui:Label text="MIKROFON" class="field-label" />
+            <ui:VisualElement class="row">
+                <ui:Button name="micPrevButton" text="&lt;" class="button button--icon" />
+                <ui:Label name="micLabel" text="-" class="mic-label" />
+                <ui:Button name="micNextButton" text="&gt;" class="button button--icon" />
+            </ui:VisualElement>
+            <ui:Button name="backButton" text="Zurück" class="button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

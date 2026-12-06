@@ -74,6 +74,8 @@ public static class BrewNetworkSetup
         nm.NetworkConfig.PlayerPrefab = player;
         if (!nm.NetworkConfig.Prefabs.NetworkPrefabsLists.Contains(list))
             nm.NetworkConfig.Prefabs.NetworkPrefabsLists.Add(list);
+        // Nur unsere Liste verwenden, sonst sind Prefabs doppelt registriert
+        nm.NetworkConfig.Prefabs.NetworkPrefabsLists.RemoveAll(l => l != list);
         EditorUtility.SetDirty(nm);
 
         var uiGo = GameObject.Find("NetworkUI");
@@ -93,6 +95,19 @@ public static class BrewNetworkSetup
         EditorSceneManager.MarkSceneDirty(nmGo.scene);
         EditorSceneManager.SaveOpenScenes();
         Debug.Log("Brew The Potion: Multiplayer eingerichtet.");
+    }
+
+    [MenuItem("Brew The Potion/Netzwerk-Prefabs aufräumen")]
+    public static void CleanPrefabLists()
+    {
+        var list = AssetDatabase.LoadAssetAtPath<NetworkPrefabsList>(PrefabFolder + "/NetworkPrefabs.asset");
+        var nm = Object.FindFirstObjectByType<NetworkManager>();
+        if (list == null || nm == null) return;
+        int removed = nm.NetworkConfig.Prefabs.NetworkPrefabsLists.RemoveAll(l => l != list);
+        EditorUtility.SetDirty(nm);
+        EditorSceneManager.MarkSceneDirty(nm.gameObject.scene);
+        EditorSceneManager.SaveOpenScenes();
+        Debug.Log("Brew The Potion: " + removed + " doppelte Prefab-Liste(n) entfernt.");
     }
 
     static GameObject CreateItem(string name, PrimitiveType shape, Vector3 scale, Color color)

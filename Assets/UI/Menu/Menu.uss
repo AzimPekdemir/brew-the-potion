@@ -1,0 +1,237 @@
+:root {
+    --c-text: #EDE4D3;
+    --c-muted: #A89C88;
+    --c-accent: #D9A441;
+    --c-accent-hover: #E8B95C;
+    --c-on-accent: #1A130C;
+    --c-panel: rgba(16, 12, 10, 0.92);
+    --c-field: rgba(255, 255, 255, 0.06);
+    --c-field-hover: rgba(255, 255, 255, 0.12);
+    --c-line: rgba(237, 228, 211, 0.16);
+    -unity-font: url("project://database/Assets/UI/Fonts/Inter_400Regular.ttf");
+    font-size: 16px;
+    color: var(--c-text);
+    flex-grow: 1;
+}
+
+.unity-ui-document__root {
+    flex-grow: 1;
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.panel {
+    position: absolute;
+    left: 72px;
+    top: 0;
+    bottom: 0;
+    width: 400px;
+    padding: 48px 40px;
+    justify-content: center;
+    background-color: var(--c-panel);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-color: var(--c-line);
+}
+
+.hidden {
+    display: none;
+}
+
+.title {
+    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglishSC_400Regular.ttf");
+    font-size: 54px;
+    white-space: normal;
+}
+
+.subtitle {
+    color: var(--c-muted);
+    font-size: 15px;
+    margin-bottom: 36px;
+}
+
+.heading {
+    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglishSC_400Regular.ttf");
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.field-label {
+    -unity-font: url("project://database/Assets/UI/Fonts/Inter_600SemiBold.ttf");
+    color: var(--c-muted);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+.button {
+    height: 44px;
+    margin: 10px 0 0 0;
+    padding: 0 16px;
+    background-color: var(--c-field);
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 4px;
+    color: var(--c-text);
+    -unity-font: url("project://database/Assets/UI/Fonts/Inter_600SemiBold.ttf");
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    transition-duration: 0.12s;
+}
+
+.button:hover {
+    background-color: var(--c-field-hover);
+}
+
+.button:active {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.button:disabled {
+    opacity: 0.4;
+}
+
+.button--primary {
+    background-color: var(--c-accent);
+    border-color: var(--c-accent);
+    color: var(--c-on-accent);
+}
+
+.button--primary:hover {
+    background-color: var(--c-accent-hover);
+}
+
+.button--ghost {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+    color: var(--c-muted);
+}
+
+.button--ghost:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--c-text);
+}
+
+.button--inline {
+    width: 120px;
+    margin: 0 0 0 10px;
+}
+
+.button--icon {
+    width: 44px;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.text-input {
+    margin: 0;
+}
+
+.row > .text-input {
+    flex-grow: 1;
+}
+
+.text-input .unity-base-text-field__input {
+    height: 44px;
+    padding: 0 12px;
+    background-color: var(--c-field);
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 4px;
+    color: var(--c-text);
+    font-size: 16px;
+    -unity-text-align: middle-left;
+    --unity-cursor-color: var(--c-text);
+    --unity-selection-color: rgba(217, 164, 65, 0.4);
+}
+
+.text-input .unity-base-text-field__input:focus {
+    border-color: var(--c-accent);
+}
+
+.status {
+    margin-top: 18px;
+    min-height: 20px;
+    color: var(--c-muted);
+    font-size: 14px;
+    white-space: normal;
+}
+
+.hint {
+    margin-top: 28px;
+    color: var(--c-muted);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.code-value {
+    flex-grow: 1;
+    -unity-font: url("project://database/Assets/UI/Fonts/Inter_600SemiBold.ttf");
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.setting-row {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.setting-value {
+    color: var(--c-muted);
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.slider {
+    height: 24px;
+    margin: 4px 0 0 0;
+}
+
+.slider .unity-base-slider__input {
+    flex-grow: 1;
+}
+
+.slider .unity-base-slider__drag-container {
+    flex-grow: 1;
+}
+
+.slider .unity-base-slider__tracker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 11px;
+    height: 2px;
+    background-color: var(--c-line);
+}
+
+.slider .unity-base-slider__dragger {
+    position: absolute;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: var(--c-accent);
+}
+
+.mic-label {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 10px;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

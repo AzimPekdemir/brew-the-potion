@@ -24,6 +24,7 @@ public class PlayerInteractor : NetworkBehaviour
         if (kb == null || mouse == null) return;
 
         if (held != null && !held.IsSpawned) held = null; // z.B. vom Server entfernt
+        if (MenuController.IsOpen || Cursor.lockState != CursorLockMode.Locked) { hint = null; return; }
 
         if (kb.eKey.wasPressedThisFrame) Interact();
         if (held != null && (kb.qKey.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)) Throw();
