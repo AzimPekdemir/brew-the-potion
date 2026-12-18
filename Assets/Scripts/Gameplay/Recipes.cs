@@ -108,6 +108,22 @@ public static class Recipes
         return -1;
     }
 
+    // Kann aus diesen (noch unvollständigen) Zutaten noch ein Rezept werden?
+    public static bool CanStillMatch(IList<int> contents)
+    {
+        foreach (var r in All)
+        {
+            var need = new List<int>(r.codes);
+            bool ok = true;
+            foreach (var c in contents)
+            {
+                if (!need.Remove(c)) { ok = false; break; }
+            }
+            if (ok) return true;
+        }
+        return false;
+    }
+
     public static string Name(int recipe)
     {
         if (recipe == PotionBottle.Empty) return "leere Flasche";

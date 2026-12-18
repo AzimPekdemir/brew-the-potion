@@ -73,8 +73,11 @@ public class FirstPersonController : MonoBehaviour
         cc.Move(move * Time.deltaTime);
     }
 
+    public static int LastLockFrame { get; private set; } = -1;
+
     public static void LockCursor(bool locked)
     {
+        if (locked && Cursor.lockState != CursorLockMode.Locked) LastLockFrame = Time.frameCount;
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;
     }

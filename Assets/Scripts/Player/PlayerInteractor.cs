@@ -2,8 +2,8 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// E: aufheben / ablegen / aus Kiste oder Regal nehmen / hacken / Flasche füllen.
-// Q oder rechte Maustaste: werfen.
+// Linksklick (oder E): aufheben / ablegen / aus Kiste oder Regal nehmen / hacken / Flasche füllen / Kessel auskippen.
+// Rechtsklick (oder Q): werfen.
 public class PlayerInteractor : NetworkBehaviour
 {
     public Camera cam;
@@ -26,7 +26,8 @@ public class PlayerInteractor : NetworkBehaviour
         if (held != null && !held.IsSpawned) held = null; // z.B. vom Server entfernt
         if (MenuController.IsOpen || Cursor.lockState != CursorLockMode.Locked) { hint = null; return; }
 
-        if (kb.eKey.wasPressedThisFrame) Interact();
+        bool clickAllowed = Time.frameCount != FirstPersonController.LastLockFrame; // Klick, der nur die Maus einfängt, zählt nicht
+        if (kb.eKey.wasPressedThisFrame || (clickAllowed && mouse.leftButton.wasPressedThisFrame)) Interact();
         if (held != null && (kb.qKey.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)) Throw();
         hint = BuildHint();
     }
@@ -62,6 +63,12 @@ public class PlayerInteractor : NetworkBehaviour
 
             var station = hit.collider.GetComponentInParent<StationMarker>();
             if (station == null) return;
+            if (station.type == StationType.Kessel)
+            {
+                var k = station.GetComponent<KesselStation>();
+                if (k != null && k.CanEmpty) k.EmptyRpc();
+                return;
+            }
             Vector3 spawnPos = hit.collider.bounds.center + Vector3.up * (hit.collider.bounds.extents.y + 0.3f);
             if (station.type == StationType.Zutatenkiste) SpawnItemRpc(station.zutat, spawnPos);
             else if (station.type == StationType.Flaschenregal) SpawnItemRpc("Flasche", holdPoint.position);
@@ -133,30 +140,35 @@ public class PlayerInteractor : NetworkBehaviour
 
     string BuildHint()
     {
-        if (!Look(out RaycastHit hit)) return held != null ? "E: fallen lassen   Q: werfen" : null;
+        if (!Look(out RaycastHit hit)) return held != null ? "Klick: fallen lassen   Rechtsklick: werfen" : null;
         var item = hit.collider.GetComponentInParent<Pickupable>();
         var station = hit.collider.GetComponentInParent<StationMarker>();
         if (held == null)
         {
-            if (item != null) return item.CanChopHere ? "E: hacken" : "E: " + item.DisplayName + " nehmen";
-            if (station != null && station.type == StationType.Zutatenkiste) return "E: " + station.zutat + " nehmen";
-            if (station != null && station.type == StationType.Flaschenregal) return "E: Flasche nehmen";
+            if (item != null) return item.CanChopHere ? "Klick: hacken" : "Klick: " + item.DisplayName + " nehmen";
+            if (station != null && station.type == StationType.Zutatenkiste) return "Klick: " + station.zutat + " nehmen";
+            if (station != null && station.type == StationType.Flaschenregal) return "Klick: Flasche nehmen";
+            if (station != null && station.type == StationType.Kessel)
+            {
+                var k = station.GetComponent<KesselStation>();
+                if (k != null && k.CanEmpty) return "Klick: Kessel auskippen";
+            }
             return null;
         }
         if (station != null)
         {
-            if (station.type == StationType.Muelleimer) return "E: wegwerfen";
+            if (station.type == StationType.Muelleimer) return "Klick: wegwerfen";
             if (station.type == StationType.Kessel)
             {
                 var kessel = station.GetComponent<KesselStation>();
                 if (held.GetComponent<PotionBottle>() != null)
-                    return kessel != null && kessel.IsReady ? "E: Flasche fuellen" : "Kessel ist noch nicht fertig";
-                return "E: in den Kessel   Q: werfen";
+                    return kessel != null && kessel.IsReady ? "Klick: Flasche fuellen" : "Kessel ist noch nicht fertig";
+                return "Klick: in den Kessel   Rechtsklick: werfen";
             }
-            if (station.type == StationType.Abgabe) return "E: abgeben";
-            if (station.type != StationType.Zutatenkiste && station.type != StationType.Flaschenregal) return "E: ablegen   Q: werfen";
+            if (station.type == StationType.Abgabe) return "Klick: abgeben";
+            if (station.type != StationType.Zutatenkiste && station.type != StationType.Flaschenregal) return "Klick: ablegen   Rechtsklick: werfen";
         }
-        return "E: fallen lassen   Q: werfen";
+        return "Klick: fallen lassen   Rechtsklick: werfen";
     }
 
     [Rpc(SendTo.Server)]

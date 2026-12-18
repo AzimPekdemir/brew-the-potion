@@ -36,3 +36,7 @@ sysinfo.txt
 
 # macOS
 .DS_Store
+
+# Unity Absturz-Wiederherstellung
+/Assets/_Recovery/
+/Assets/_Recovery.meta
