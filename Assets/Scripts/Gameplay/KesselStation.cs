@@ -18,6 +18,11 @@ public class KesselStation : NetworkBehaviour
     public readonly NetworkVariable<double> brewDone = new NetworkVariable<double>(0);
     public readonly NetworkVariable<int> result = new NetworkVariable<int>(PotionBottle.Empty);
 
+    void Awake()
+    {
+        if (GetComponent<KesselFeedback>() == null) gameObject.AddComponent<KesselFeedback>();
+    }
+
     public bool IsReady => kesselState.Value == KesselState.Fertig && result.Value >= 0;
     public bool IsMatsch => kesselState.Value == KesselState.Fertig && result.Value < 0;
 

@@ -134,6 +134,7 @@ public class PlayerInteractor : NetworkBehaviour
     {
         var item = held;
         held = null;
+        Sfx.Play("werfen", cam.transform.position + cam.transform.forward * 0.5f, 0.5f, 0.1f);
         item.LocalRelease(item.transform.position, item.transform.rotation,
             cam.transform.forward * throwForce + Vector3.up * throwUpForce);
     }

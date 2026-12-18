@@ -122,10 +122,12 @@ public class GameManager : NetworkBehaviour
                 orders.RemoveAt(idx);
                 delivered.Value++;
                 MessageRpc(Recipes.Name(bottle.recipe.Value) + " abgegeben!");
+                DeliveryFxRpc(true, bottle.transform.position);
             }
             else
             {
                 MessageRpc("Falscher Trank!");
+                DeliveryFxRpc(false, bottle.transform.position);
             }
             bottle.NetworkObject.Despawn(true);
         }
@@ -158,6 +160,8 @@ public class GameManager : NetworkBehaviour
     {
         var r = Recipes.All[recipe];
         ShowMessage("Zu spaet! Strafe: " + r.penaltyName);
+        Sfx.Play2D("strafe", 0.9f);
+        GameHUD.Flash(r.color, 1.2f);
         var player = NetworkManager.LocalClient?.PlayerObject;
         if (player == null) return;
         var effects = player.GetComponent<PlayerEffects>();
@@ -166,6 +170,21 @@ public class GameManager : NetworkBehaviour
 
     [Rpc(SendTo.Everyone)]
     void MessageRpc(string message) => ShowMessage(message);
+
+    [Rpc(SendTo.Everyone)]
+    void DeliveryFxRpc(bool correct, Vector3 position)
+    {
+        if (correct)
+        {
+            Sfx.Play("abgabe_richtig", position, 1f, 0f);
+            Fx.Confetti(position + Vector3.up * 0.2f);
+        }
+        else
+        {
+            Sfx.Play("abgabe_falsch", position, 1f, 0f);
+            Fx.Burst(position, new Color(0.3f, 0.3f, 0.3f, 0.7f), 10, 0.6f, 0.3f, 1.2f, -0.1f);
+        }
+    }
 
     void ShowMessage(string message)
     {

@@ -20,6 +20,7 @@ public class Pickupable : NetworkBehaviour
 
     public Rigidbody Body { get; private set; }
     public bool IsHeld => holder.Value != NoHolder;
+    public bool IsLocallyHeld => IsOwner ? localHeld : IsHeld;
     public int Kind => Ingredients.KindIndex(itemName);
     public bool IsIngredient => Kind >= 0;
     public int IngredientCode => Ingredients.Code(Kind, state.Value);
@@ -43,6 +44,7 @@ public class Pickupable : NetworkBehaviour
             baseColor = m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor") : m.color;
         }
         baseScale = transform.localScale;
+        if (GetComponent<ItemFeedback>() == null) gameObject.AddComponent<ItemFeedback>();
     }
 
     public override void OnNetworkSpawn()
