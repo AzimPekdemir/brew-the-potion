@@ -36,6 +36,7 @@ public class GameManager : NetworkBehaviour
     public readonly NetworkVariable<int> delivered = new NetworkVariable<int>(0);
     public readonly NetworkVariable<int> missed = new NetworkVariable<int>(0);
     public readonly NetworkList<OrderNet> orders = new NetworkList<OrderNet>();
+    public readonly NetworkVariable<int> map = new NetworkVariable<int>(0);
 
     public string Message { get; private set; }
     public float MessageUntil { get; private set; }
@@ -55,8 +56,60 @@ public class GameManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        foreach (var m in FindObjectsByType<StationMarker>(FindObjectsSortMode.None))
-            if (m.type == StationType.Abgabe) abgabe = m.GetComponent<Collider>();
+        map.OnValueChanged += OnMapChanged;
+        if (IsServer) map.Value = Maps.Index; // die Wahl des Hosts aus dem Menü
+        UseMap(map.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        map.OnValueChanged -= OnMapChanged;
+        if (gameObject.scene.isLoaded) Maps.Apply(GameSettings.Map); // im Menü wieder die eigene Wahl
+    }
+
+    void OnMapChanged(int before, int now) => UseMap(now);
+
+    // Regeln und Abgabe der Map übernehmen (bei allen Spielern)
+    void UseMap(int index)
+    {
+        Maps.Apply(index);
+        var current = Maps.Current;
+        if (current == null)
+        {
+            foreach (var m in FindObjectsByType<StationMarker>(FindObjectsSortMode.None))
+                if (m.type == StationType.Abgabe) abgabe = m.GetComponent<Collider>();
+            return;
+        }
+        roundDuration = current.roundDuration;
+        orderDuration = current.orderDuration;
+        maxOrders = current.maxOrders;
+        target = current.target;
+        abgabe = current.delivery;
+    }
+
+    // Nur der Host: andere Map laden und alle an deren Startpunkte setzen
+    public void SetMap(int index)
+    {
+        if (!IsSpawned || !IsServer || index == map.Value || phase.Value == Phase.Laeuft) return;
+        ClearTables();
+        orders.Clear();
+        delivered.Value = 0;
+        missed.Value = 0;
+        phase.Value = Phase.Warten;
+        map.Value = index;
+        int i = 0;
+        foreach (var client in NetworkManager.ConnectedClientsList)
+            if (client.PlayerObject != null && client.PlayerObject.TryGetComponent<PlayerNetwork>(out var player))
+                player.MoveToSpawn(i++);
+    }
+
+    // Lose Sachen wegräumen, Kessel leeren
+    void ClearTables()
+    {
+        foreach (var p in FindObjectsByType<Pickupable>(FindObjectsSortMode.None))
+            if (p.IsSpawned) p.NetworkObject.Despawn(true);
+        foreach (var k in FindObjectsByType<KesselStation>(FindObjectsSortMode.None))
+            if (k.IsSpawned) k.ServerReset();
     }
 
     void Update()
@@ -139,11 +192,7 @@ public class GameManager : NetworkBehaviour
         if (rpcParams.Receive.SenderClientId != NetworkManager.ServerClientId) return;
         if (phase.Value == Phase.Laeuft) return;
 
-        foreach (var p in FindObjectsByType<Pickupable>(FindObjectsSortMode.None))
-            if (p.IsSpawned) p.NetworkObject.Despawn(true);
-        foreach (var k in FindObjectsByType<KesselStation>(FindObjectsSortMode.None))
-            if (k.IsSpawned) k.ServerReset();
-
+        ClearTables();
         orders.Clear();
         delivered.Value = 0;
         missed.Value = 0;

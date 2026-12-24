@@ -1,2 +1,2 @@
 Sounds: SFX Kit by Wyzowl (https://github.com/wyzowl/sfx-kit), CC0 1.0.
-Kessel-Blubbern, Herd-Brutzeln und Pilz-verbrannt: selbst erzeugt fuer Brew The Potion.
+Kessel-Blubbern, Herd-Brutzeln, Pilz-verbrannt und Portal: selbst erzeugt fuer Brew The Potion.

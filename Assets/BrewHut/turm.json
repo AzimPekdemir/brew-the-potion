@@ -1,0 +1,2864 @@
+{
+ "title": "Portal-Turm",
+ "hint": "Ihr seid getrennt: Werft euch die Zutaten durch die Portale zu.",
+ "soloHint": "Allein zum Testen? Dann kannst du selbst durch ein Portal laufen.",
+ "origin": [
+  100,
+  0,
+  0
+ ],
+ "rules": {
+  "roundDuration": 210,
+  "orderDuration": 75,
+  "maxOrders": 3,
+  "target": 8
+ },
+ "stations": [
+  {
+   "name": "Turm_Kiste_Pilze",
+   "type": "Zutatenkiste",
+   "center": [
+    -4.667,
+    0.45,
+    3.819
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "yaw": 135.0,
+   "zutat": "Pilze"
+  },
+  {
+   "name": "Turm_Kiste_Kristalle",
+   "type": "Zutatenkiste",
+   "center": [
+    -3.819,
+    0.45,
+    4.667
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "yaw": 135.0,
+   "zutat": "Kristalle"
+  },
+  {
+   "name": "Turm_Kiste_Kraeuter",
+   "type": "Zutatenkiste",
+   "center": [
+    4.243,
+    0.45,
+    4.243
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "yaw": 225.0,
+   "zutat": "Kraeuter"
+  },
+  {
+   "name": "Turm_Schneidebrett_1",
+   "type": "Schneidebrett",
+   "center": [
+    -0.75,
+    0.45,
+    6.05
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Brett_1",
+   "type": "Schneidebrett",
+   "center": [
+    -0.79,
+    0.9225,
+    6.01
+   ],
+   "size": [
+    0.56,
+    0.045,
+    0.4
+   ],
+   "yaw": 180,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Schneidebrett_2",
+   "type": "Schneidebrett",
+   "center": [
+    -1.95,
+    0.45,
+    6.05
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Brett_2",
+   "type": "Schneidebrett",
+   "center": [
+    -1.99,
+    0.9225,
+    6.01
+   ],
+   "size": [
+    0.56,
+    0.045,
+    0.4
+   ],
+   "yaw": 180,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Herd_1",
+   "type": "Herd",
+   "center": [
+    0.75,
+    0.45,
+    6.05
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Herd_2",
+   "type": "Herd",
+   "center": [
+    1.95,
+    0.45,
+    6.05
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Flaschenregal",
+   "type": "Flaschenregal",
+   "center": [
+    -1.45,
+    1.0,
+    -6.2
+   ],
+   "size": [
+    1.7,
+    2.0,
+    0.62
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Abgabe",
+   "type": "Abgabe",
+   "center": [
+    1.45,
+    0.49,
+    -6.18
+   ],
+   "size": [
+    2.14,
+    0.98,
+    0.66
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Muell_W",
+   "type": "Muelleimer",
+   "center": [
+    -5.85,
+    0.45,
+    -1.75
+   ],
+   "size": [
+    0.6,
+    0.9,
+    0.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Muell_O",
+   "type": "Muelleimer",
+   "center": [
+    5.85,
+    0.45,
+    -1.75
+   ],
+   "size": [
+    0.6,
+    0.9,
+    0.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Tisch_W",
+   "type": "Ablage",
+   "center": [
+    -2.3,
+    0.45,
+    -0.5
+   ],
+   "size": [
+    1.05,
+    0.9,
+    1.05
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Turm_Tisch_O",
+   "type": "Ablage",
+   "center": [
+    2.3,
+    0.45,
+    -0.5
+   ],
+   "size": [
+    1.05,
+    0.9,
+    1.05
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  }
+ ],
+ "kettles": [
+  {
+   "name": "Turm_Kessel_1",
+   "pos": [
+    -4.066,
+    0,
+    -4.066
+   ],
+   "color": "#7b3cff"
+  },
+  {
+   "name": "Turm_Kessel_2",
+   "pos": [
+    4.066,
+    0,
+    -4.066
+   ],
+   "color": "#19c98a"
+  }
+ ],
+ "blockers": [
+  {
+   "name": "Mauer_0",
+   "type": "",
+   "center": [
+    6.7,
+    4.0,
+    0.0
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 270.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_0",
+   "type": "",
+   "center": [
+    6.4261,
+    1.7,
+    2.6618
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 247.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_1",
+   "type": "",
+   "center": [
+    4.7376,
+    4.0,
+    4.7376
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 225.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_1",
+   "type": "",
+   "center": [
+    2.6618,
+    1.7,
+    6.4261
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 202.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_2",
+   "type": "",
+   "center": [
+    0.0,
+    4.0,
+    6.7
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 180.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_2",
+   "type": "",
+   "center": [
+    -2.6618,
+    1.7,
+    6.4261
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 157.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_3",
+   "type": "",
+   "center": [
+    -4.7376,
+    4.0,
+    4.7376
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 135.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_3",
+   "type": "",
+   "center": [
+    -6.4261,
+    1.7,
+    2.6618
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 112.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_4",
+   "type": "",
+   "center": [
+    -6.7,
+    4.0,
+    0.0
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 90.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_4",
+   "type": "",
+   "center": [
+    -6.4261,
+    1.7,
+    -2.6618
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 67.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_5",
+   "type": "",
+   "center": [
+    -4.7376,
+    4.0,
+    -4.7376
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 45.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_5",
+   "type": "",
+   "center": [
+    -2.6618,
+    1.7,
+    -6.4261
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 22.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_6",
+   "type": "",
+   "center": [
+    -0.0,
+    4.0,
+    -6.7
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_6",
+   "type": "",
+   "center": [
+    2.6618,
+    1.7,
+    -6.4261
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 337.5,
+   "zutat": ""
+  },
+  {
+   "name": "Mauer_7",
+   "type": "",
+   "center": [
+    4.7376,
+    4.0,
+    -4.7376
+   ],
+   "size": [
+    5.6,
+    8.0,
+    0.4
+   ],
+   "yaw": 315.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pfeiler_7",
+   "type": "",
+   "center": [
+    6.4261,
+    1.7,
+    -2.6618
+   ],
+   "size": [
+    0.62,
+    3.4,
+    0.62
+   ],
+   "yaw": 292.5,
+   "zutat": ""
+  },
+  {
+   "name": "Portalpfosten_W",
+   "type": "",
+   "center": [
+    -6.3,
+    0.825,
+    -1.03
+   ],
+   "size": [
+    0.46,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Portalpfosten_W",
+   "type": "",
+   "center": [
+    -6.3,
+    0.825,
+    1.03
+   ],
+   "size": [
+    0.46,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Portalsturz_W",
+   "type": "",
+   "center": [
+    -6.3,
+    2.75,
+    0
+   ],
+   "size": [
+    0.46,
+    0.5,
+    2.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Portalpfosten_O",
+   "type": "",
+   "center": [
+    6.3,
+    0.825,
+    -1.03
+   ],
+   "size": [
+    0.46,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Portalpfosten_O",
+   "type": "",
+   "center": [
+    6.3,
+    0.825,
+    1.03
+   ],
+   "size": [
+    0.46,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Portalsturz_O",
+   "type": "",
+   "center": [
+    6.3,
+    2.75,
+    0
+   ],
+   "size": [
+    0.46,
+    0.5,
+    2.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Teleskop",
+   "type": "",
+   "center": [
+    -5.45,
+    0.7,
+    2.05
+   ],
+   "size": [
+    0.6,
+    1.4,
+    0.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Armillar",
+   "type": "",
+   "center": [
+    5.45,
+    0.7,
+    2.05
+   ],
+   "size": [
+    0.6,
+    1.4,
+    0.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pylon",
+   "type": "",
+   "center": [
+    0,
+    1.3,
+    -6.2
+   ],
+   "size": [
+    0.42,
+    2.6,
+    0.42
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Pylon",
+   "type": "",
+   "center": [
+    0,
+    1.3,
+    6.2
+   ],
+   "size": [
+    0.42,
+    2.6,
+    0.42
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Boden",
+   "type": "",
+   "center": [
+    0,
+    -0.1,
+    0
+   ],
+   "size": [
+    14.6,
+    0.2,
+    14.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  }
+ ],
+ "portals": [
+  {
+   "name": "Portal_West",
+   "pos": [
+    -6.32,
+    0,
+    0
+   ],
+   "yaw": 90
+  },
+  {
+   "name": "Portal_Ost",
+   "pos": [
+    6.32,
+    0,
+    0
+   ],
+   "yaw": 270
+  }
+ ],
+ "barrier": {
+  "name": "Barriere",
+  "type": "",
+  "center": [
+   0,
+   4.5,
+   0
+  ],
+  "size": [
+   0.16,
+   9.0,
+   13.2
+  ],
+  "yaw": 0.0,
+  "zutat": ""
+ },
+ "spawns": [
+  {
+   "pos": [
+    -2.6,
+    0,
+    1.0
+   ],
+   "yaw": 315
+  },
+  {
+   "pos": [
+    2.6,
+    0,
+    1.0
+   ],
+   "yaw": 45
+  },
+  {
+   "pos": [
+    -2.6,
+    0,
+    -1.7
+   ],
+   "yaw": 270
+  },
+  {
+   "pos": [
+    2.6,
+    0,
+    -1.7
+   ],
+   "yaw": 90
+  }
+ ],
+ "lights": [
+  {
+   "name": "Mond",
+   "type": "sun",
+   "pos": [
+    0,
+    8,
+    0
+   ],
+   "color": "#9fb0ff",
+   "intensity": 0.55,
+   "flicker": 0.0,
+   "shadows": true,
+   "dir": [
+    -0.33,
+    -0.751,
+    -0.572
+   ]
+  },
+  {
+   "name": "Warm_Nord_W",
+   "type": "point",
+   "pos": [
+    -1.35,
+    2.3,
+    5.1
+   ],
+   "color": "#ffc98a",
+   "intensity": 1.5,
+   "flicker": 0.06,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Warm_Kisten_W",
+   "type": "point",
+   "pos": [
+    -3.9,
+    2.3,
+    3.8
+   ],
+   "color": "#ffd6a0",
+   "intensity": 1.4,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Warm_Sued_W",
+   "type": "point",
+   "pos": [
+    -1.45,
+    2.3,
+    -5.1
+   ],
+   "color": "#ffc080",
+   "intensity": 1.4,
+   "flicker": 0.06,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Portal_Licht_W",
+   "type": "point",
+   "pos": [
+    -5.6,
+    1.5,
+    0
+   ],
+   "color": "#9b5cff",
+   "intensity": 2.2,
+   "flicker": 0.08,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_W",
+   "type": "point",
+   "pos": [
+    -3.0,
+    3.1,
+    -1.4
+   ],
+   "color": "#b0a8ff",
+   "intensity": 1.3,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Warm_Nord_O",
+   "type": "point",
+   "pos": [
+    1.35,
+    2.3,
+    5.1
+   ],
+   "color": "#ffc98a",
+   "intensity": 1.5,
+   "flicker": 0.06,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Warm_Kisten_O",
+   "type": "point",
+   "pos": [
+    3.9,
+    2.3,
+    3.8
+   ],
+   "color": "#ffd6a0",
+   "intensity": 1.4,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Warm_Sued_O",
+   "type": "point",
+   "pos": [
+    1.45,
+    2.3,
+    -5.1
+   ],
+   "color": "#ffc080",
+   "intensity": 1.4,
+   "flicker": 0.06,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Portal_Licht_O",
+   "type": "point",
+   "pos": [
+    5.6,
+    1.5,
+    0
+   ],
+   "color": "#9b5cff",
+   "intensity": 2.2,
+   "flicker": 0.08,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_O",
+   "type": "point",
+   "pos": [
+    3.0,
+    3.1,
+    -1.4
+   ],
+   "color": "#b0a8ff",
+   "intensity": 1.3,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Barriere_Licht",
+   "type": "point",
+   "pos": [
+    0,
+    1.2,
+    -3.0
+   ],
+   "color": "#8fd0ff",
+   "intensity": 0.7,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Barriere_Licht",
+   "type": "point",
+   "pos": [
+    0,
+    1.2,
+    3.0
+   ],
+   "color": "#8fd0ff",
+   "intensity": 0.7,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_0",
+   "type": "point",
+   "pos": [
+    6.223,
+    3.55,
+    2.578
+   ],
+   "color": "#2fe09a",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_1",
+   "type": "point",
+   "pos": [
+    2.578,
+    3.55,
+    6.223
+   ],
+   "color": "#2fe09a",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_2",
+   "type": "point",
+   "pos": [
+    -2.578,
+    3.55,
+    6.223
+   ],
+   "color": "#9d63ff",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_3",
+   "type": "point",
+   "pos": [
+    -6.223,
+    3.55,
+    2.578
+   ],
+   "color": "#9d63ff",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_4",
+   "type": "point",
+   "pos": [
+    -6.223,
+    3.55,
+    -2.578
+   ],
+   "color": "#9d63ff",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_5",
+   "type": "point",
+   "pos": [
+    -2.578,
+    3.55,
+    -6.223
+   ],
+   "color": "#9d63ff",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_6",
+   "type": "point",
+   "pos": [
+    2.578,
+    3.55,
+    -6.223
+   ],
+   "color": "#2fe09a",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Flamme_7",
+   "type": "point",
+   "pos": [
+    6.223,
+    3.55,
+    -2.578
+   ],
+   "color": "#2fe09a",
+   "intensity": 1.0,
+   "flicker": 0.15,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "name": "Turm_Rezepte_1",
+   "kind": "rezepte",
+   "pos": [
+    -1.38,
+    1.86,
+    6.418
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 1.3,
+   "height": 0.92,
+   "text": ""
+  },
+  {
+   "name": "Turm_Rezepte_2",
+   "kind": "rezepte",
+   "pos": [
+    1.38,
+    1.86,
+    6.418
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 1.3,
+   "height": 0.92,
+   "text": ""
+  },
+  {
+   "name": "Turm_Schild_Abgabe",
+   "kind": "text",
+   "pos": [
+    1.45,
+    1.8,
+    -6.42
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 1.6,
+   "height": 0.3,
+   "text": "ABGABE"
+  }
+ ],
+ "lobby": {
+  "pos": [
+   4.0,
+   2.2,
+   -4.2
+  ],
+  "target": [
+   -1.5,
+   1.0,
+   2.0
+  ],
+  "fov": 55
+ },
+ "ambient": {
+  "sky": "#5a5e92",
+  "equator": "#3d3764",
+  "ground": "#1f1b2e"
+ },
+ "models": [
+  {
+   "name": "Turm_Boden",
+   "min": [
+    -7.050000190734863,
+    -7.050000190734863,
+    0.0
+   ],
+   "max": [
+    7.050000190734863,
+    7.050000190734863,
+    0.0
+   ],
+   "tris": 6,
+   "materials": [
+    "turm_boden"
+   ]
+  },
+  {
+   "name": "Turm_Runen_W",
+   "min": [
+    -5.710830211639404,
+    -1.5563862323760986,
+    -0.00899038277566433
+   ],
+   "max": [
+    -0.11829312145709991,
+    1.5563862323760986,
+    0.016990382224321365
+   ],
+   "tris": 2256,
+   "materials": [
+    "rune_violett"
+   ]
+  },
+  {
+   "name": "Turm_Runen_O",
+   "min": [
+    0.11829312145709991,
+    -1.5563862323760986,
+    -0.00899038277566433
+   ],
+   "max": [
+    5.710830211639404,
+    1.5563862323760986,
+    0.016990382224321365
+   ],
+   "tris": 2256,
+   "materials": [
+    "rune_gruen"
+   ]
+  },
+  {
+   "name": "Turm_Himmel",
+   "min": [
+    -41.99783706665039,
+    -41.99783706665039,
+    -14.401707649230957
+   ],
+   "max": [
+    41.99783706665039,
+    41.99783706665039,
+    42.0
+   ],
+   "tris": 4608,
+   "materials": [
+    "himmel"
+   ]
+  },
+  {
+   "name": "Turm_Mauer",
+   "min": [
+    -2.6923880577087402,
+    -0.07999999821186066,
+    0.0
+   ],
+   "max": [
+    2.6923880577087402,
+    0.42000001668930054,
+    3.005000114440918
+   ],
+   "tris": 8652,
+   "materials": [
+    "turm_stein_dunkel",
+    "turm_stein",
+    "turm_fuge"
+   ]
+  },
+  {
+   "name": "Turm_Mauer_Fenster",
+   "min": [
+    -2.6923880577087402,
+    -0.07999999821186066,
+    0.0
+   ],
+   "max": [
+    2.6923880577087402,
+    0.42000001668930054,
+    3.005000114440918
+   ],
+   "tris": 9576,
+   "materials": [
+    "turm_stein",
+    "turm_stein_dunkel",
+    "turm_fuge"
+   ]
+  },
+  {
+   "name": "Turm_Pfeiler",
+   "min": [
+    -0.3700000047683716,
+    -0.3700000047683716,
+    -0.00025875866413116455
+   ],
+   "max": [
+    0.3700000047683716,
+    0.3700000047683716,
+    3.309999942779541
+   ],
+   "tris": 1538,
+   "materials": [
+    "turm_stein_dunkel",
+    "turm_stein",
+    "iron",
+    "soot"
+   ]
+  },
+  {
+   "name": "Turm_Flamme_gruen",
+   "min": [
+    -0.12407992780208588,
+    -0.10293305665254593,
+    0.0
+   ],
+   "max": [
+    0.12819144129753113,
+    0.09660398960113525,
+    0.3400000035762787
+   ],
+   "tris": 648,
+   "materials": [
+    "fire_gruen"
+   ]
+  },
+  {
+   "name": "Turm_Flamme_violett",
+   "min": [
+    -0.12407992780208588,
+    -0.10293305665254593,
+    0.0
+   ],
+   "max": [
+    0.12819144129753113,
+    0.09660398960113525,
+    0.3400000035762787
+   ],
+   "tris": 648,
+   "materials": [
+    "fire_violett"
+   ]
+  },
+  {
+   "name": "Turm_Portal",
+   "min": [
+    -1.2599999904632568,
+    -0.3400000035762787,
+    -0.005648165941238403
+   ],
+   "max": [
+    1.2599999904632568,
+    0.2800000011920929,
+    2.753006935119629
+   ],
+   "tris": 3136,
+   "materials": [
+    "turm_stein_dunkel",
+    "turm_stein",
+    "rune_violett",
+    "kristall_violett",
+    "brass"
+   ]
+  },
+  {
+   "name": "Turm_Portalflaeche",
+   "min": [
+    -0.8550000190734863,
+    0.05999999865889549,
+    0.07000000029802322
+   ],
+   "max": [
+    0.8550000190734863,
+    0.05999999865889549,
+    2.483006715774536
+   ],
+   "tris": 26,
+   "materials": [
+    "portal"
+   ]
+  },
+  {
+   "name": "Turm_Sockel",
+   "min": [
+    -0.17000000178813934,
+    -6.49399995803833,
+    -0.005000000819563866
+   ],
+   "max": [
+    0.17000000178813934,
+    6.49399995803833,
+    0.07400000095367432
+   ],
+   "tris": 1632,
+   "materials": [
+    "turm_stein_dunkel",
+    "rune_weiss"
+   ]
+  },
+  {
+   "name": "Turm_Pylon",
+   "min": [
+    -0.23408803343772888,
+    -0.23000000417232513,
+    0.0
+   ],
+   "max": [
+    0.2555501163005829,
+    0.24679842591285706,
+    3.0443999767303467
+   ],
+   "tris": 1140,
+   "materials": [
+    "turm_stein_dunkel",
+    "turm_stein",
+    "rune_weiss",
+    "crystal",
+    "slate"
+   ]
+  },
+  {
+   "name": "Turm_Arbeitsplatte",
+   "min": [
+    -1.2100000381469727,
+    -0.45000001788139343,
+    0.824999988079071
+   ],
+   "max": [
+    1.2100000381469727,
+    0.45000001788139343,
+    0.9000000357627869
+   ],
+   "tris": 324,
+   "materials": [
+    "wood"
+   ]
+  },
+  {
+   "name": "Turm_Tisch",
+   "min": [
+    -0.6389999985694885,
+    -0.6389999985694885,
+    0.0
+   ],
+   "max": [
+    0.6389999985694885,
+    0.6389999985694885,
+    0.9072062969207764
+   ],
+   "tris": 1664,
+   "materials": [
+    "turm_stein_dunkel",
+    "turm_stein",
+    "brass",
+    "rune_weiss"
+   ]
+  },
+  {
+   "name": "Turm_Altar",
+   "min": [
+    -1.0850000381469727,
+    -0.3449999988079071,
+    0.0
+   ],
+   "max": [
+    1.0850000381469727,
+    0.3449999988079071,
+    1.2719999551773071
+   ],
+   "tris": 3152,
+   "materials": [
+    "turm_stein",
+    "turm_stein_dunkel",
+    "rune_gold",
+    "brass",
+    "rabe",
+    "schnabel",
+    "rabe_auge"
+   ]
+  },
+  {
+   "name": "Turm_Banner_violett",
+   "min": [
+    -0.4704338014125824,
+    -0.12970000505447388,
+    1.059999942779541
+   ],
+   "max": [
+    0.4704338014125824,
+    -0.0429999977350235,
+    2.4720001220703125
+   ],
+   "tris": 1256,
+   "materials": [
+    "banner_violett",
+    "brass",
+    "gold"
+   ]
+  },
+  {
+   "name": "Turm_Banner_gruen",
+   "min": [
+    -0.4704338014125824,
+    -0.12970000505447388,
+    1.059999942779541
+   ],
+   "max": [
+    0.4704338014125824,
+    -0.0429999977350235,
+    2.4720001220703125
+   ],
+   "tris": 1256,
+   "materials": [
+    "banner_gruen",
+    "brass",
+    "gold"
+   ]
+  },
+  {
+   "name": "Turm_Teleskop",
+   "min": [
+    -0.2855414152145386,
+    -0.5238659977912903,
+    0.008317639119923115
+   ],
+   "max": [
+    0.36497434973716736,
+    0.37496182322502136,
+    1.5335193872451782
+   ],
+   "tris": 508,
+   "materials": [
+    "wood_dark",
+    "brass",
+    "iron"
+   ]
+  },
+  {
+   "name": "Turm_Armillar",
+   "min": [
+    -0.34300002455711365,
+    -0.34300002455711365,
+    0.0
+   ],
+   "max": [
+    0.34300002455711365,
+    0.34300002455711365,
+    1.5404314994812012
+   ],
+   "tris": 2016,
+   "materials": [
+    "iron",
+    "brass",
+    "kristall_gruen"
+   ]
+  },
+  {
+   "name": "Turm_Buch",
+   "min": [
+    -0.19667083024978638,
+    -0.13500000536441803,
+    -0.016627538949251175
+   ],
+   "max": [
+    0.19667083024978638,
+    0.13500000536441803,
+    0.07222505658864975
+   ],
+   "tris": 432,
+   "materials": [
+    "leather_plum",
+    "paper"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "banner_gruen",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#1a6e4e",
+   "rough": 0.95,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "banner_violett",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#56309a",
+   "rough": 0.95,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "brass",
+   "tex": "brass.jpg",
+   "normal": "brass_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.34,
+   "metal": 0.9,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "crystal",
+   "tex": "",
+   "normal": "",
+   "color": "#1f63c8",
+   "tint": "",
+   "rough": 0.06,
+   "metal": 0.0,
+   "emit": "#1560f0",
+   "emitTex": false,
+   "power": 0.35,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "fire_gruen",
+   "tex": "",
+   "normal": "",
+   "color": "#000000",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "#22d886",
+   "emitTex": false,
+   "power": 1.4,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "fire_violett",
+   "tex": "",
+   "normal": "",
+   "color": "#000000",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "#8a48ff",
+   "emitTex": false,
+   "power": 1.6,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "gold",
+   "tex": "",
+   "normal": "",
+   "color": "#c59a3e",
+   "tint": "",
+   "rough": 0.32,
+   "metal": 1.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "himmel",
+   "tex": "himmel.jpg",
+   "normal": "",
+   "color": "",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": true,
+   "power": 1.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "iron",
+   "tex": "iron.jpg",
+   "normal": "iron_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.45,
+   "metal": 0.55,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "kristall_gruen",
+   "tex": "",
+   "normal": "",
+   "color": "#17906a",
+   "tint": "",
+   "rough": 0.08,
+   "metal": 0.0,
+   "emit": "#19d08a",
+   "emitTex": false,
+   "power": 0.6,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "kristall_violett",
+   "tex": "",
+   "normal": "",
+   "color": "#6a3fd0",
+   "tint": "",
+   "rough": 0.08,
+   "metal": 0.0,
+   "emit": "#7a3cff",
+   "emitTex": false,
+   "power": 0.8,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leather_plum",
+   "tex": "leather.jpg",
+   "normal": "leather_n.png",
+   "color": "",
+   "tint": "#4d2048",
+   "rough": 0.55,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "paper",
+   "tex": "",
+   "normal": "",
+   "color": "#b89c66",
+   "tint": "",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "portal",
+   "tex": "portal.jpg",
+   "normal": "",
+   "color": "",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": true,
+   "power": 1.15,
+   "nstrength": 0.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rabe",
+   "tex": "",
+   "normal": "",
+   "color": "#121019",
+   "tint": "",
+   "rough": 0.42,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rabe_auge",
+   "tex": "",
+   "normal": "",
+   "color": "#000000",
+   "tint": "",
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": "#ffb300",
+   "emitTex": false,
+   "power": 1.6,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rune_gold",
+   "tex": "",
+   "normal": "",
+   "color": "#4a3408",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "#ffbf47",
+   "emitTex": false,
+   "power": 1.3,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rune_gruen",
+   "tex": "",
+   "normal": "",
+   "color": "#0e3a28",
+   "tint": "",
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": "#2fe395",
+   "emitTex": false,
+   "power": 1.3,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rune_violett",
+   "tex": "",
+   "normal": "",
+   "color": "#2a1650",
+   "tint": "",
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": "#9b5cff",
+   "emitTex": false,
+   "power": 1.7,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rune_weiss",
+   "tex": "",
+   "normal": "",
+   "color": "#1c3040",
+   "tint": "",
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": "#9fd8ff",
+   "emitTex": false,
+   "power": 1.1,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "schnabel",
+   "tex": "",
+   "normal": "",
+   "color": "#35302a",
+   "tint": "",
+   "rough": 0.4,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "slate",
+   "tex": "stone.jpg",
+   "normal": "stone_n.png",
+   "color": "",
+   "tint": "#4a4a55",
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 0.3,
+   "alpha": 1.0
+  },
+  {
+   "name": "soot",
+   "tex": "",
+   "normal": "",
+   "color": "#0c0806",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "turm_boden",
+   "tex": "turm_boden.jpg",
+   "normal": "turm_boden_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "turm_fuge",
+   "tex": "",
+   "normal": "",
+   "color": "#15141d",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "turm_stein",
+   "tex": "turm_stein.jpg",
+   "normal": "turm_stein_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.82,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 0.9,
+   "alpha": 1.0
+  },
+  {
+   "name": "turm_stein_dunkel",
+   "tex": "turm_stein.jpg",
+   "normal": "turm_stein_n.png",
+   "color": "",
+   "tint": "#9c98b4",
+   "rough": 0.88,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 0.9,
+   "alpha": 1.0
+  },
+  {
+   "name": "wood",
+   "tex": "wood.jpg",
+   "normal": "wood_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.62,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "wood_dark",
+   "tex": "wood.jpg",
+   "normal": "wood_n.png",
+   "color": "",
+   "tint": "#9a857c",
+   "rough": 0.66,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  }
+ ],
+ "placements": [
+  {
+   "model": "Turm_Boden",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Runen_W",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Runen_O",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Himmel",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer",
+   "pos": [
+    6.5,
+    0,
+    0.0
+   ],
+   "rotY": 270.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer_Fenster",
+   "pos": [
+    4.5962,
+    0,
+    4.5962
+   ],
+   "rotY": 225.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer",
+   "pos": [
+    0.0,
+    0,
+    6.5
+   ],
+   "rotY": 180.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer_Fenster",
+   "pos": [
+    -4.5962,
+    0,
+    4.5962
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer",
+   "pos": [
+    -6.5,
+    0,
+    0.0
+   ],
+   "rotY": 90.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer_Fenster",
+   "pos": [
+    -4.5962,
+    0,
+    -4.5962
+   ],
+   "rotY": 45.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer",
+   "pos": [
+    -0.0,
+    0,
+    -6.5
+   ],
+   "rotY": 0.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Mauer_Fenster",
+   "pos": [
+    4.5962,
+    0,
+    -4.5962
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    6.4261,
+    0,
+    2.6618
+   ],
+   "rotY": 247.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_gruen",
+   "pos": [
+    6.4261,
+    3.27,
+    2.6618
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    2.6618,
+    0,
+    6.4261
+   ],
+   "rotY": 202.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_gruen",
+   "pos": [
+    2.6618,
+    3.27,
+    6.4261
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    -2.6618,
+    0,
+    6.4261
+   ],
+   "rotY": 157.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_violett",
+   "pos": [
+    -2.6618,
+    3.27,
+    6.4261
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    -6.4261,
+    0,
+    2.6618
+   ],
+   "rotY": 112.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_violett",
+   "pos": [
+    -6.4261,
+    3.27,
+    2.6618
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    -6.4261,
+    0,
+    -2.6618
+   ],
+   "rotY": 67.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_violett",
+   "pos": [
+    -6.4261,
+    3.27,
+    -2.6618
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    -2.6618,
+    0,
+    -6.4261
+   ],
+   "rotY": 22.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_violett",
+   "pos": [
+    -2.6618,
+    3.27,
+    -6.4261
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    2.6618,
+    0,
+    -6.4261
+   ],
+   "rotY": 337.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_gruen",
+   "pos": [
+    2.6618,
+    3.27,
+    -6.4261
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pfeiler",
+   "pos": [
+    6.4261,
+    0,
+    -2.6618
+   ],
+   "rotY": 292.5,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Flamme_gruen",
+   "pos": [
+    6.4261,
+    3.27,
+    -2.6618
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Portal",
+   "pos": [
+    -6.3,
+    0,
+    0
+   ],
+   "rotY": 90,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Portalflaeche",
+   "pos": [
+    -6.3,
+    0,
+    0
+   ],
+   "rotY": 90,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Portal",
+   "pos": [
+    6.3,
+    0,
+    0
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Portalflaeche",
+   "pos": [
+    6.3,
+    0,
+    0
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Sockel",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pylon",
+   "pos": [
+    0,
+    0,
+    6.2
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Pylon",
+   "pos": [
+    0,
+    0,
+    -6.2
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kiste_pilz",
+   "pos": [
+    -4.667,
+    0,
+    3.819
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kiste_kristall",
+   "pos": [
+    -3.819,
+    0,
+    4.667
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Schneidebrett",
+   "pos": [
+    -0.75,
+    0,
+    6.05
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Schneidebrett",
+   "pos": [
+    -1.95,
+    0,
+    6.05
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Arbeitsplatte",
+   "pos": [
+    -1.35,
+    0,
+    6.05
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kessel",
+   "pos": [
+    -4.066,
+    0,
+    -4.066
+   ],
+   "rotY": 45,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Flaschenregal",
+   "pos": [
+    -1.45,
+    0,
+    -6.2
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Muelleimer",
+   "pos": [
+    -5.85,
+    0,
+    -1.75
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Tisch",
+   "pos": [
+    -2.3,
+    0,
+    -0.5
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kiste_kraut",
+   "pos": [
+    4.243,
+    0,
+    4.243
+   ],
+   "rotY": 225.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Herd",
+   "pos": [
+    0.75,
+    0,
+    6.05
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Herd",
+   "pos": [
+    1.95,
+    0,
+    6.05
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Herdplatte",
+   "pos": [
+    1.35,
+    0,
+    6.05
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kessel",
+   "pos": [
+    4.066,
+    0,
+    -4.066
+   ],
+   "rotY": 315,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Altar",
+   "pos": [
+    1.45,
+    0,
+    -6.18
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Muelleimer",
+   "pos": [
+    5.85,
+    0,
+    -1.75
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Tisch",
+   "pos": [
+    2.3,
+    0,
+    -0.5
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Bestelltafel",
+   "pos": [
+    -1.38,
+    1.86,
+    6.45
+   ],
+   "rotY": 180,
+   "scale": 0.92,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Bestelltafel",
+   "pos": [
+    1.38,
+    1.86,
+    6.45
+   ],
+   "rotY": 180,
+   "scale": 0.92,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Banner_violett",
+   "pos": [
+    -6.5,
+    0,
+    -1.95
+   ],
+   "rotY": 90,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Banner_gruen",
+   "pos": [
+    6.5,
+    0,
+    -1.95
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Banner_violett",
+   "pos": [
+    -6.5,
+    0,
+    1.95
+   ],
+   "rotY": 90,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Banner_gruen",
+   "pos": [
+    6.5,
+    0,
+    1.95
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Teleskop",
+   "pos": [
+    -5.45,
+    0,
+    2.05
+   ],
+   "rotY": 30.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Armillar",
+   "pos": [
+    5.45,
+    0,
+    2.05
+   ],
+   "rotY": 30,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    -6.1,
+    0,
+    2.55
+   ],
+   "rotY": 69.872,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    -6.1,
+    0,
+    -2.55
+   ],
+   "rotY": 246.023,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    6.1,
+    0,
+    2.55
+   ],
+   "rotY": 161.938,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    6.1,
+    0,
+    -2.55
+   ],
+   "rotY": 160.34,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Turm_Buch",
+   "pos": [
+    -5.3,
+    2.75,
+    -2.7
+   ],
+   "rotY": 30,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Turm_Buch",
+   "pos": [
+    -3.4,
+    3.35,
+    5.4
+   ],
+   "rotY": 160,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Turm_Buch",
+   "pos": [
+    4.6,
+    3.0,
+    3.6
+   ],
+   "rotY": 250,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Turm_Buch",
+   "pos": [
+    5.5,
+    3.25,
+    -2.9
+   ],
+   "rotY": 300,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Turm_Buch",
+   "pos": [
+    -5.0,
+    3.5,
+    1.4
+   ],
+   "rotY": 80,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  }
+ ]
+}

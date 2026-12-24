@@ -11,8 +11,9 @@ public class MenuController : MonoBehaviour
 
     VisualElement mainMenu, pauseMenu, settingsMenu;
     TextField nameField, codeField;
-    Label statusLabel, codeLabel, micLabel, sensitivityValue, volumeValue;
-    Button hostButton, joinButton, copyButton;
+    Label statusLabel, codeLabel, micLabel, sensitivityValue, volumeValue, mapLabel, mapHint, pauseMapLabel, pauseMapHint;
+    Button hostButton, joinButton, copyButton, mapPrev, mapNext, pauseMapPrev, pauseMapNext;
+    VisualElement pauseMapBox;
     Slider sensitivitySlider, volumeSlider;
 
     enum Screen { Main, Pause, Settings, None }
@@ -39,6 +40,19 @@ public class MenuController : MonoBehaviour
         copyButton = root.Q<Button>("copyButton");
         sensitivitySlider = root.Q<Slider>("sensitivitySlider");
         volumeSlider = root.Q<Slider>("volumeSlider");
+        mapLabel = root.Q<Label>("mapLabel");
+        mapHint = root.Q<Label>("mapHint");
+        mapPrev = root.Q<Button>("mapPrevButton");
+        mapNext = root.Q<Button>("mapNextButton");
+        pauseMapBox = root.Q("pauseMapBox");
+        pauseMapLabel = root.Q<Label>("pauseMapLabel");
+        pauseMapHint = root.Q<Label>("pauseMapHint");
+        pauseMapPrev = root.Q<Button>("pauseMapPrevButton");
+        pauseMapNext = root.Q<Button>("pauseMapNextButton");
+        mapPrev.clicked += () => CycleMap(-1);
+        mapNext.clicked += () => CycleMap(1);
+        pauseMapPrev.clicked += () => CycleMap(-1);
+        pauseMapNext.clicked += () => CycleMap(1);
 
         nameField.value = GameSettings.PlayerName;
         nameField.RegisterValueChangedCallback(e =>
@@ -108,6 +122,7 @@ public class MenuController : MonoBehaviour
             else Show(Screen.Pause);
         }
 
+        UpdateMapRows(net, inSession);
         sensitivityValue.text = (GameSettings.MouseSensitivity * 10f).ToString("0.0");
         volumeValue.text = Mathf.RoundToInt(GameSettings.Volume * 100f) + " %";
         if (current == Screen.Settings) micLabel.text = MicText();
@@ -145,6 +160,41 @@ public class MenuController : MonoBehaviour
     }
 
     void Join() => NetworkUI.Instance?.Join(codeField.value);
+
+    // Im Hauptmenü wählt man die Map zum Hosten, im Pausemenü wechselt sie der Host für alle
+    void UpdateMapRows(NetworkUI net, bool inSession)
+    {
+        var map = Maps.Current;
+        if (map != null)
+        {
+            mapLabel.text = pauseMapLabel.text = map.title;
+            mapHint.text = map.hint;
+        }
+        bool free = Maps.All.Count > 1 && !inSession && (net == null || !net.Busy);
+        mapPrev.SetEnabled(free);
+        mapNext.SetEnabled(free);
+
+        var gm = GameManager.Instance;
+        bool host = inSession && gm != null && gm.IsSpawned && gm.IsServer;
+        Toggle(pauseMapBox, host);
+        bool running = host && gm.phase.Value == GameManager.Phase.Laeuft;
+        pauseMapPrev.SetEnabled(!running && Maps.All.Count > 1);
+        pauseMapNext.SetEnabled(!running && Maps.All.Count > 1);
+        pauseMapHint.text = running ? "Wechseln geht nach der Runde." : "";
+    }
+
+    static void CycleMap(int dir)
+    {
+        int count = Maps.All.Count;
+        if (count < 2) return;
+        var gm = GameManager.Instance;
+        bool spawned = gm != null && gm.IsSpawned;
+        if (spawned && (!gm.IsServer || gm.phase.Value == GameManager.Phase.Laeuft)) return;
+        int index = (Maps.Index + dir + count) % count;
+        GameSettings.Map = index;
+        if (spawned) gm.SetMap(index);
+        else Maps.Apply(index);
+    }
 
     void CycleMic(int dir)
     {

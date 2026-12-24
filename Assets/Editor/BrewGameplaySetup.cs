@@ -28,7 +28,7 @@ public static class BrewGameplaySetup
         // Kessel
         foreach (var name in new[] { "Kessel_1", "Kessel_2" })
         {
-            var k = GameObject.Find(name);
+            var k = GameObject.Find("Level1_Greybox/Stationen/" + name);
             if (k == null) { Debug.LogWarning(name + " nicht gefunden"); continue; }
             if (k.GetComponent<NetworkObject>() == null) Undo.AddComponent<NetworkObject>(k);
             var ks = k.GetComponent<KesselStation>();
@@ -56,7 +56,7 @@ public static class BrewGameplaySetup
         // Rezepttafel
         foreach (var t in Object.FindObjectsByType<TextMesh>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (t.gameObject.name == "Label_BESTELLUNGEN") t.text = "REZEPTE";
-        var tafel = GameObject.Find("Bestelltafel");
+        var tafel = GameObject.Find("Level1_Greybox/Huette/Bestelltafel");
         if (tafel != null)
         {
             var rt = GameObject.Find("Rezepte_Text");

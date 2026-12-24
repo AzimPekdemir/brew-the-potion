@@ -33,6 +33,7 @@ public class NetworkUI : MonoBehaviour
     async void Start()
     {
         GameSettings.Apply();
+        Maps.Apply(GameSettings.Map);
         try
         {
             await UnityServices.InitializeAsync();

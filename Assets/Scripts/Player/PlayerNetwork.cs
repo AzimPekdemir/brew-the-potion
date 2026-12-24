@@ -55,15 +55,26 @@ public class PlayerNetwork : NetworkBehaviour
             GetComponent<FirstPersonController>().enabled = false;
         }
 
-        if (IsServer)
-        {
-            int index = NetworkManager.ConnectedClientsList.Count - 1;
-            var spawn = GameObject.Find("SpawnPoint_" + (index % 4 + 1));
-            Vector3 pos = spawn != null ? spawn.transform.position : new Vector3(index * 1.5f, 0f, 2.5f);
-            Quaternion rot = Quaternion.Euler(0f, pos.z >= 0f ? 180f : 0f, 0f); // Blick zur Kücheninsel
-            TeleportRpc(pos, rot);
-        }
+        if (IsServer) MoveToSpawn(NetworkManager.ConnectedClientsList.Count - 1);
     }
+
+    // Server: an den Startpunkt der gewählten Map setzen
+    public void MoveToSpawn(int index)
+    {
+        var map = Maps.Current;
+        Vector3 pos = new Vector3(index * 1.5f, 0f, 2.5f);
+        Quaternion rot = Quaternion.identity;
+        if (map != null && map.spawnPoints != null && map.spawnPoints.Length > 0)
+        {
+            var point = map.spawnPoints[index % map.spawnPoints.Length];
+            pos = point.position;
+            rot = point.rotation;
+        }
+        TeleportRpc(pos, rot);
+    }
+
+    // True, solange nur ein Spieler da ist
+    public static bool Alone => FindObjectsByType<PlayerNetwork>(FindObjectsSortMode.None).Length == 1;
 
     public override void OnNetworkDespawn()
     {
@@ -85,7 +96,10 @@ public class PlayerNetwork : NetworkBehaviour
     }
 
     [Rpc(SendTo.Owner)]
-    void TeleportRpc(Vector3 position, Quaternion rotation)
+    void TeleportRpc(Vector3 position, Quaternion rotation) => Warp(position, rotation);
+
+    // Nur beim Besitzer: sofort an eine andere Stelle
+    public void Warp(Vector3 position, Quaternion rotation)
     {
         var cc = GetComponent<CharacterController>();
         cc.enabled = false;

@@ -25,7 +25,7 @@ public static class BrewHutBuilder
     const string RootName = "Huette_Optik";
     const string FontPath = "Assets/UI/Fonts/IMFellEnglishSC_400Regular.ttf";
 
-    static readonly Color Cream = new Color(0.91f, 0.89f, 0.81f);
+    internal static readonly Color Cream = new Color(0.91f, 0.89f, 0.81f);
 
     // ----- Daten aus hut.json -----
     [Serializable] public class HutData { public ModelData[] models; public MaterialData[] materials; public PlacementData[] placements; public LightData[] lights; public CameraData[] cameras; }
@@ -67,6 +67,7 @@ public static class BrewHutBuilder
         Ambient();
         PostProcessing(root);
         Cameras();
+        BrewMapBuilder.LinkHut();
 
         var scene = root.scene;
         EditorSceneManager.MarkSceneDirty(scene);
@@ -82,42 +83,74 @@ public static class BrewHutBuilder
     }
 
     // ---------- Import ----------
-    static void ImportTextures(HutData data)
+    internal static void ImportTextures(HutData data)
     {
         var normals = new HashSet<string>(data.materials.Select(m => m.normal).Where(n => !string.IsNullOrEmpty(n)));
-        foreach (var file in Directory.GetFiles(TextureFolder))
+        var files = data.materials.SelectMany(m => new[] { m.tex, m.normal }).Where(n => !string.IsNullOrEmpty(n)).Distinct();
+        foreach (var file in files)
         {
-            var path = file.Replace('\\', '/');
-            var imp = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (imp == null) continue;
-            var type = normals.Contains(Path.GetFileName(path)) ? TextureImporterType.NormalMap : TextureImporterType.Default;
-            if (imp.textureType == type && imp.anisoLevel == 8 && imp.maxTextureSize == 1024) continue;
+            var imp = AssetImporter.GetAtPath(TextureFolder + "/" + file) as TextureImporter;
+            if (imp == null) { Debug.LogWarning("Brew The Potion: Textur fehlt: " + file); continue; }
+            var type = normals.Contains(file) ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            int size = file.StartsWith("himmel") ? 4096 : 1024;
+            var wrap = file.StartsWith("portal") ? TextureWrapMode.Mirror : TextureWrapMode.Repeat;
+            var wrapV = file.StartsWith("himmel") ? TextureWrapMode.Clamp : wrap;
+            if (imp.textureType == type && imp.anisoLevel == 8 && imp.maxTextureSize == size &&
+                imp.wrapModeU == wrap && imp.wrapModeV == wrapV) continue;
             imp.textureType = type;
             imp.anisoLevel = 8;
-            imp.maxTextureSize = 1024;
-            imp.wrapMode = TextureWrapMode.Repeat;
+            imp.maxTextureSize = size;
+            imp.wrapModeU = wrap;
+            imp.wrapModeV = wrapV;
             imp.SaveAndReimport();
         }
     }
 
-    static Dictionary<string, Material> CreateMaterials(HutData data)
+    internal static Dictionary<string, Material> CreateMaterials(HutData data)
     {
         if (!AssetDatabase.IsValidFolder(MaterialFolder)) AssetDatabase.CreateFolder(Folder, "Materials");
         var lit = Shader.Find("Universal Render Pipeline/Lit");
         var flame = Shader.Find("BrewThePotion/Flame");
+        var portal = Shader.Find("BrewThePotion/Portal");
+        var unlit = Shader.Find("Universal Render Pipeline/Unlit");
         var result = new Dictionary<string, Material>();
         foreach (var d in data.materials)
         {
-            bool isFire = d.name == "fire";
-            var m = GetMaterial(MaterialFolder + "/" + d.name + ".mat", isFire ? flame : lit);
-            if (!isFire) SetupLit(m, d);
+            bool isFire = d.name.StartsWith("fire");
+            var shader = isFire ? flame : d.name == "portal" ? portal : d.name == "himmel" ? unlit : lit;
+            var m = GetMaterial(MaterialFolder + "/" + d.name + ".mat", shader);
+            if (isFire) SetupFlame(m, d.name);
+            else if (d.name == "portal" || d.name == "himmel") m.SetTexture("_BaseMap", TextureAsset(d.tex));
+            else SetupLit(m, d);
+            if (d.name == "himmel")
+            {
+                m.SetColor("_BaseColor", Color.white * 1.1f);
+                m.SetFloat("_Cull", (float)CullMode.Off);
+            }
             EditorUtility.SetDirty(m);
             result[d.name] = m;
         }
         return result;
     }
 
-    static Material GetMaterial(string path, Shader shader)
+    static Texture2D TextureAsset(string file) =>
+        string.IsNullOrEmpty(file) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(TextureFolder + "/" + file);
+
+    // Farbige Flammen (Turm); "fire" behält die Vorgaben des Shaders
+    static void SetupFlame(Material m, string name)
+    {
+        if (name == "fire_violett") FlameColors(m, "#d9b8ff", "#8c46ff", "#3010b4");
+        else if (name == "fire_gruen") FlameColors(m, "#c4ffd2", "#1fe27a", "#045a3e");
+    }
+
+    static void FlameColors(Material m, string bottom, string mid, string top)
+    {
+        m.SetColor("_Bottom", Hex(bottom));
+        m.SetColor("_Mid", Hex(mid));
+        m.SetColor("_Top", Hex(top));
+    }
+
+    internal static Material GetMaterial(string path, Shader shader)
     {
         var m = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (m == null)
@@ -180,10 +213,10 @@ public static class BrewHutBuilder
         if (on) m.EnableKeyword(keyword); else m.DisableKeyword(keyword);
     }
 
-    static Color Hex(string hex, Color fallback = default) =>
+    internal static Color Hex(string hex, Color fallback = default) =>
         !string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString(hex, out var c) ? c : fallback;
 
-    static void ImportModels(HutData data, Dictionary<string, Material> materials)
+    internal static void ImportModels(HutData data, Dictionary<string, Material> materials)
     {
         AssetDatabase.StartAssetEditing();
         try
@@ -217,7 +250,7 @@ public static class BrewHutBuilder
         finally { AssetDatabase.StopAssetEditing(); }
     }
 
-    static GameObject AddModel(string model, Transform parent)
+    internal static GameObject AddModel(string model, Transform parent)
     {
         var asset = AssetDatabase.LoadAssetAtPath<GameObject>(ModelFolder + "/" + model + ".fbx");
         if (asset == null) { Debug.LogWarning("Brew The Potion: Modell fehlt: " + model); return null; }
@@ -303,7 +336,8 @@ public static class BrewHutBuilder
         var candle = greybox.transform.Find("Kerzenlicht");
         if (candle != null) candle.gameObject.SetActive(false);
         foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            if (l.type == LightType.Directional) l.gameObject.SetActive(false);
+            if (l.type == LightType.Directional && l.GetComponentInParent<GameMap>(true) == null)
+                l.gameObject.SetActive(false);
 
         var group = Child(root, "Licht");
         foreach (var d in data.lights)
@@ -331,7 +365,7 @@ public static class BrewHutBuilder
         }
     }
 
-    static Light PointLight(GameObject parent, string name, Vector3 position, Color color, float intensity)
+    internal static Light PointLight(GameObject parent, string name, Vector3 position, Color color, float intensity)
     {
         var go = Child(parent, name);
         go.transform.position = position;
@@ -345,7 +379,7 @@ public static class BrewHutBuilder
     }
 
     // ---------- Schrift ----------
-    static Material TextMaterial(Font font)
+    internal static Material TextMaterial(Font font)
     {
         var m = GetMaterial(MaterialFolder + "/Schrift3D.mat", Shader.Find("BrewThePotion/Text3D"));
         m.mainTexture = font.material.mainTexture;
@@ -353,7 +387,7 @@ public static class BrewHutBuilder
         return m;
     }
 
-    static TextMesh Write(GameObject go, Font font, Material material, string text, float size, Color color)
+    internal static TextMesh Write(GameObject go, Font font, Material material, string text, float size, Color color)
     {
         var tm = go.GetComponent<TextMesh>();
         if (tm == null) tm = go.AddComponent<TextMesh>();
@@ -398,16 +432,21 @@ public static class BrewHutBuilder
                 var board = GameObject.Find("Rezepte_Text");
                 if (board == null) board = Child(group, "Rezepte_Text");
                 board.transform.SetPositionAndRotation(V(p.pos) + front * 0.032f, Quaternion.LookRotation(-front));
-                var lines = new StringBuilder("<size=84>Rezepte</size>\n");
-                foreach (var r in Recipes.All)
-                    lines.Append("\n<size=62>").Append(r.name).Append("</size>\n<size=46><color=#c8bca4>")
-                         .Append(Wrap(r.IngredientList, 30)).Append("</color></size>");
-                var tm = Write(board, font, material, lines.ToString(), 0.016f, Cream);
-                // In die freie Fläche zwischen den Zetteln einpassen
-                var size = board.GetComponent<MeshRenderer>().localBounds.size;
-                if (size.x > 0f && size.y > 0f) tm.characterSize *= Mathf.Min(1f, 1.42f / size.x, 1.0f / size.y);
+                RecipeBoard(board, font, material, 1.42f, 1f);
             }
         }
+    }
+
+    // Alle Rezepte, eingepasst in die freie Fläche zwischen den Zetteln
+    internal static void RecipeBoard(GameObject board, Font font, Material material, float width, float height)
+    {
+        var lines = new StringBuilder("<size=84>Rezepte</size>\n");
+        foreach (var r in Recipes.All)
+            lines.Append("\n<size=62>").Append(r.name).Append("</size>\n<size=46><color=#c8bca4>")
+                 .Append(Wrap(r.IngredientList, 30)).Append("</color></size>");
+        var tm = Write(board, font, material, lines.ToString(), 0.016f, Cream);
+        var size = board.GetComponent<MeshRenderer>().localBounds.size;
+        if (size.x > 0f && size.y > 0f) tm.characterSize *= Mathf.Min(1f, width / size.x, height / size.y);
     }
 
     static string Wrap(string text, int max)
@@ -423,7 +462,7 @@ public static class BrewHutBuilder
         var lights = root.transform.Find("Licht").gameObject;
         foreach (var (name, hex) in new[] { ("Kessel_1", "#cc14a4"), ("Kessel_2", "#1cb83a") })
         {
-            var k = GameObject.Find(name);
+            var k = GameObject.Find("Level1_Greybox/Stationen/" + name);
             var station = k != null ? k.GetComponent<KesselStation>() : null;
             if (station == null || station.pot == null)
             {
@@ -597,7 +636,7 @@ public static class BrewHutBuilder
         volume.sharedProfile = profile;
     }
 
-    static T Effect<T>(VolumeProfile profile) where T : VolumeComponent
+    internal static T Effect<T>(VolumeProfile profile) where T : VolumeComponent
     {
         var c = profile.Add<T>(false);
         c.name = typeof(T).Name;
@@ -640,7 +679,7 @@ public static class BrewHutBuilder
     }
 
     // ---------- Helfer ----------
-    static GameObject Child(GameObject parent, string name)
+    internal static GameObject Child(GameObject parent, string name)
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent.transform, false);

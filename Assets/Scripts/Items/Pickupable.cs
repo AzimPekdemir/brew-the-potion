@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 // Alles, was man aufheben, ablegen und werfen kann.
@@ -34,6 +35,7 @@ public class Pickupable : NetworkBehaviour
     Transform followTarget;
     bool localHeld;
     float cookTimer;
+    float portalReady;
     readonly List<Material> tinted = new List<Material>();
     readonly List<Color> tintedBase = new List<Color>();
     Vector3 baseScale;
@@ -174,6 +176,23 @@ public class Pickupable : NetworkBehaviour
         }
         ReleaseRpc();
     }
+
+    // Durch ein Portal fliegen. Nur wer das Item gerade bewegt (Owner), setzt es um.
+    public void TryPortal(Portal from)
+    {
+        if (!IsSpawned || !IsOwner || localHeld || Body.isKinematic || Time.time < portalReady) return;
+        if (!from.Transfer(transform.position, Body.linearVelocity, out var position, out var velocity)) return;
+        portalReady = Time.time + 0.5f;
+        Vector3 entry = transform.position;
+        Body.position = position;
+        transform.position = position;
+        GetComponent<NetworkTransform>().Teleport(position, transform.rotation, transform.localScale);
+        Body.linearVelocity = velocity;
+        PortalFxRpc(entry, position);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    void PortalFxRpc(Vector3 entry, Vector3 exit) => Portal.PlayFx(entry, exit);
 
     void LateUpdate()
     {

@@ -30,6 +30,13 @@ public static class GameSettings
         set { PlayerPrefs.SetString("playerName", value); PlayerPrefs.Save(); }
     }
 
+    // Gewählte Map (0 = Hexenhütte)
+    public static int Map
+    {
+        get => PlayerPrefs.GetInt("map", 0);
+        set { PlayerPrefs.SetInt("map", value); PlayerPrefs.Save(); }
+    }
+
     public static string MicDevice
     {
         get => PlayerPrefs.GetString("micDevice", "");

@@ -3,9 +3,16 @@
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement name="mainMenu" class="panel">
             <ui:Label text="Brew the Potion" class="title" />
-            <ui:Label text="Koop-Tränkebrauen in der Hexenhütte" class="subtitle" />
+            <ui:Label text="Koop-Tränkebrauen" class="subtitle" />
             <ui:Label text="NAME" class="field-label" />
             <ui:TextField name="nameField" max-length="16" class="text-input" />
+            <ui:Label text="MAP" class="field-label" />
+            <ui:VisualElement class="row">
+                <ui:Button name="mapPrevButton" text="&lt;" class="button button--icon" />
+                <ui:Label name="mapLabel" text="-" class="mic-label" />
+                <ui:Button name="mapNextButton" text="&gt;" class="button button--icon" />
+            </ui:VisualElement>
+            <ui:Label name="mapHint" class="map-hint" />
             <ui:Button name="hostButton" text="Spiel hosten" class="button button--primary" />
             <ui:Label text="MIT CODE BEITRETEN" class="field-label" />
             <ui:VisualElement class="row">
@@ -23,6 +30,15 @@
             <ui:VisualElement class="row">
                 <ui:Label name="codeLabel" text="------" class="code-value" />
                 <ui:Button name="copyButton" text="Kopieren" class="button button--inline" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pauseMapBox">
+                <ui:Label text="MAP" class="field-label" />
+                <ui:VisualElement class="row">
+                    <ui:Button name="pauseMapPrevButton" text="&lt;" class="button button--icon" />
+                    <ui:Label name="pauseMapLabel" text="-" class="mic-label" />
+                    <ui:Button name="pauseMapNextButton" text="&gt;" class="button button--icon" />
+                </ui:VisualElement>
+                <ui:Label name="pauseMapHint" class="map-hint" />
             </ui:VisualElement>
             <ui:Button name="resumeButton" text="Weiter" class="button button--primary" />
             <ui:Button name="pauseSettingsButton" text="Einstellungen" class="button" />

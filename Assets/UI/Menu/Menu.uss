@@ -170,6 +170,14 @@
     white-space: normal;
 }
 
+.map-hint {
+    margin-top: 6px;
+    min-height: 34px;
+    color: var(--c-muted);
+    font-size: 13px;
+    white-space: normal;
+}
+
 .hint {
     margin-top: 28px;
     color: var(--c-muted);

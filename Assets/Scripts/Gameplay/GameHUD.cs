@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 // Platzhalter-HUD: Zeit, Punkte, Bestellungen, Meldungen. Host startet die Runde mit Enter.
 public class GameHUD : MonoBehaviour
 {
-    GUIStyle big, normal, small, box;
+    GUIStyle big, normal, small, box, sub;
+    bool alone;
 
     static Color flashColor;
     static float flashUntil, flashDuration = 1f;
@@ -28,6 +29,7 @@ public class GameHUD : MonoBehaviour
         var gm = GameManager.Instance;
         if (gm == null || !gm.IsSpawned) { tracking = false; return; }
         UpdateSounds(gm);
+        alone = gm.phase.Value != GameManager.Phase.Laeuft && PlayerNetwork.Alone;
         if (!gm.IsServer) return;
         var kb = Keyboard.current;
         if (kb != null && kb.enterKey.wasPressedThisFrame && gm.phase.Value != GameManager.Phase.Laeuft)
@@ -94,6 +96,15 @@ public class GameHUD : MonoBehaviour
         }
         GUI.Label(new Rect(0, 12, w, 40), top, big);
 
+        // Darunter vor der Runde: welche Map und was ist hier anders
+        var map = Maps.Current;
+        if (map != null && gm.phase.Value != GameManager.Phase.Laeuft)
+        {
+            string line = map.title + ": " + map.hint;
+            if (alone && !string.IsNullOrEmpty(map.soloHint)) line += "\n" + map.soloHint;
+            GUI.Label(new Rect(w / 2f - 380, 50, 760, 70), line, sub);
+        }
+
         // Rechts: Bestellungen
         if (gm.phase.Value == GameManager.Phase.Laeuft)
         {
@@ -138,5 +149,7 @@ public class GameHUD : MonoBehaviour
         small = new GUIStyle(GUI.skin.label) { fontSize = 14 };
         small.normal.textColor = new Color(0.9f, 0.9f, 0.9f);
         box = new GUIStyle(GUI.skin.box);
+        sub = new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.UpperCenter, wordWrap = true };
+        sub.normal.textColor = new Color(0.9f, 0.9f, 0.9f);
     }
 }
