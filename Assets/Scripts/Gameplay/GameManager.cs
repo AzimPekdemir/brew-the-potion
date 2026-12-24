@@ -235,6 +235,36 @@ public class GameManager : NetworkBehaviour
         }
     }
 
+    // ----- Moor -----
+    // Server: eine Zutat oder Flasche ist ins Wasser gefallen
+    public void Splash(Vector3 position)
+    {
+        if (IsServer) SplashRpc(position, "");
+    }
+
+    // Ein Spieler meldet, dass er selbst hineingefallen ist
+    [Rpc(SendTo.Server)]
+    public void FellRpc(Vector3 position, RpcParams rpcParams = default)
+    {
+        string who = "";
+        if (NetworkManager.ConnectedClients.TryGetValue(rpcParams.Receive.SenderClientId, out var client) &&
+            client.PlayerObject != null && client.PlayerObject.TryGetComponent<PlayerNetwork>(out var player))
+            who = player.playerName.Value.ToString();
+        SplashRpc(position, string.IsNullOrEmpty(who) ? "Jemand" : who);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    void SplashRpc(Vector3 position, string who)
+    {
+        bool player = who.Length > 0;
+        Sfx.Play("platsch", position, player ? 1f : 0.7f, 0.15f);
+        Fx.Burst(position + Vector3.up * 0.05f, new Color(0.7f, 0.92f, 0.85f, 0.9f), player ? 40 : 18, player ? 3.4f : 2.4f,
+            0.09f, 0.7f, 1f, false, 0.2f);
+        Fx.Burst(position, new Color(0.55f, 0.75f, 0.68f, 0.45f), player ? 10 : 5, 0.5f, player ? 0.7f : 0.45f, 0.9f,
+            0f, false, 0.25f);
+        if (player) ShowMessage(who + " ist ins Moor gefallen!");
+    }
+
     void ShowMessage(string message)
     {
         Message = message;

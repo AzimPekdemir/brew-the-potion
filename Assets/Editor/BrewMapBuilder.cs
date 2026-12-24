@@ -14,18 +14,34 @@ using Object = UnityEngine.Object;
 using static BrewHutBuilder;
 
 // Menü: Brew The Potion > Maps einrichten
-// Jede Map ist ein Objekt mit GameMap. Die Hütte bleibt, wie sie ist; der Portal-Turm wird aus
-// Assets/BrewHut/turm.json daneben gebaut. Nochmal ausführen ersetzt alles.
+// Jede Map ist ein Objekt mit GameMap. Die Hütte bleibt, wie sie ist; die anderen Maps werden aus
+// ihren Dateien in Assets/BrewHut daneben gebaut (turm.json, sumpf.json). Nochmal ausführen ersetzt alles.
 public static class BrewMapBuilder
 {
     const string Folder = "Assets/BrewHut";
-    const string DataPath = Folder + "/turm.json";
     const string HutName = "Map_Huette";
-    const string TowerName = "Map_Turm";
     const string FontPath = "Assets/UI/Fonts/IMFellEnglishSC_400Regular.ttf";
 
-    // ----- Daten aus turm.json (Positionen relativ zur Turmmitte) -----
-    [Serializable] public class TowerData
+    // Die weiteren Maps: woher sie kommen und wie sie nachbearbeitet werden
+    class Source
+    {
+        public string file, root, prefix, profile, reflection;
+        public int order;
+        public float bloom, exposure, contrast, saturation, vignette;
+    }
+
+    static readonly Source[] Sources =
+    {
+        new Source { file = "turm.json", root = "Map_Turm", prefix = "T_", order = 1,
+                     profile = "TurmProfile", reflection = "SpiegelungTurm",
+                     bloom = 1f, exposure = 0.25f, contrast = 8f, saturation = 8f, vignette = 0.22f },
+        new Source { file = "sumpf.json", root = "Map_Sumpf", prefix = "S_", order = 2,
+                     profile = "SumpfProfile", reflection = "SpiegelungSumpf",
+                     bloom = 1.1f, exposure = 0.35f, contrast = 10f, saturation = 6f, vignette = 0.25f },
+    };
+
+    // ----- Daten aus den Map-Dateien (Positionen relativ zur Kartenmitte) -----
+    [Serializable] public class MapData
     {
         public string title, hint, soloHint;
         public float[] origin;
@@ -39,6 +55,9 @@ public static class BrewMapBuilder
         public TextData[] texts;
         public LobbyData lobby;
         public AmbientData ambient;
+        public WaterData water;
+        public bool softLanding;
+        public ParticleData[] particles;
         public BrewHutBuilder.ModelData[] models;
         public BrewHutBuilder.MaterialData[] materials;
         public ObjectData[] placements;
@@ -52,15 +71,19 @@ public static class BrewMapBuilder
     [Serializable] public class TextData { public string name, kind, text; public float[] pos, facing; public float width, height; }
     [Serializable] public class LobbyData { public float[] pos, target; public float fov; }
     [Serializable] public class AmbientData { public string sky, equator, ground; }
+    [Serializable] public class WaterData { public bool on; public float level; }
+    [Serializable] public class ParticleData { public string name, kind; public float[] pos, size; public float rate; }
     [Serializable] public class ObjectData { public string model; public float[] pos; public float rotY, scale; public bool shadow, floating; }
 
-    static TowerData LoadTower() => File.Exists(DataPath) ? JsonUtility.FromJson<TowerData>(File.ReadAllText(DataPath)) : null;
+    static MapData Load(Source source)
+    {
+        string path = Folder + "/" + source.file;
+        return File.Exists(path) ? JsonUtility.FromJson<MapData>(File.ReadAllText(path)) : null;
+    }
 
     [MenuItem("Brew The Potion/Maps einrichten")]
     public static void Build()
     {
-        var data = LoadTower();
-        if (data == null) { Debug.LogError("Brew The Potion: " + DataPath + " fehlt."); return; }
         // Falls im Editor gerade eine andere Map gezeigt wird: erst wieder die Hütte zeigen
         Maps.Refresh();
         Maps.Apply(0);
@@ -71,16 +94,23 @@ public static class BrewMapBuilder
         }
 
         BuildHut();
-        BuildTower(data);
+        var built = new List<string> { "Hexenhütte" };
+        foreach (var source in Sources)
+        {
+            var data = Load(source);
+            if (data == null) { Debug.LogError("Brew The Potion: " + Folder + "/" + source.file + " fehlt."); continue; }
+            BuildMap(source, data);
+            built.Add(data.title);
+        }
         Maps.Refresh();
-        Maps.Apply(0); // gespeichert wird mit sichtbarer Hütte, der Turm wird erst bei Auswahl gezeigt
+        Maps.Apply(0); // gespeichert wird mit sichtbarer Hütte, die anderen werden erst bei Auswahl gezeigt
 
         var scene = EditorSceneManager.GetActiveScene();
         EditorSceneManager.MarkSceneDirty(scene);
         AssetDatabase.SaveAssets();
         EditorSceneManager.SaveScene(scene);
         RefreshNetworkIds();
-        Debug.Log("Brew The Potion: Maps eingerichtet (Hexenhütte und " + data.title + ").");
+        Debug.Log("Brew The Potion: Maps eingerichtet (" + string.Join(", ", built) + ").");
     }
 
     // ---------- Hexenhütte ----------
@@ -140,10 +170,10 @@ public static class BrewMapBuilder
         EditorUtility.SetDirty(map);
     }
 
-    // ---------- Portal-Turm ----------
-    static void BuildTower(TowerData data)
+    // ---------- Weitere Maps ----------
+    static void BuildMap(Source source, MapData data)
     {
-        var old = GameObject.Find(TowerName);
+        var old = GameObject.Find(source.root);
         if (old != null) Object.DestroyImmediate(old);
 
         var assets = new BrewHutBuilder.HutData { models = data.models, materials = data.materials };
@@ -151,13 +181,13 @@ public static class BrewMapBuilder
         var materials = CreateMaterials(assets);
         ImportModels(assets, materials);
 
-        var root = new GameObject(TowerName);
+        var root = new GameObject(source.root);
         root.transform.position = V(data.origin);
         var map = root.AddComponent<GameMap>();
-        var look = Child(root, "Optik");       // nur sichtbar, wenn der Turm gewählt ist
+        var look = Child(root, "Optik");       // nur sichtbar, wenn die Map gewählt ist
         var logic = Child(root, "Logik");      // Collider und Stationen, immer da
 
-        Place(data, look);
+        Place(source, data, look);
 
         // Stationen
         var stations = Child(logic, "Stationen");
@@ -172,16 +202,20 @@ public static class BrewMapBuilder
 
         var walls = Child(logic, "Waende");
         foreach (var b in data.blockers) Box(walls, b);
-        Box(walls, data.barrier);
-        Shimmer(data.barrier, look);
-        Portals(data, logic);
+        // Barriere und Portale gibt es nicht auf jeder Map (fehlende Angaben kommen leer an)
+        if (data.barrier?.center != null && data.barrier.center.Length == 3)
+        {
+            Box(walls, data.barrier);
+            Shimmer(data.barrier, look);
+        }
+        if (data.portals != null && data.portals.Length > 0) Portals(data, logic);
 
         // Startpunkte
         var spawns = Child(logic, "Spawns");
         var points = new List<Transform>();
         for (int i = 0; i < data.spawns.Length; i++)
         {
-            var go = Child(spawns, "Turm_Start_" + (i + 1));
+            var go = Child(spawns, source.root.Substring(4) + "_Start_" + (i + 1));
             go.transform.localPosition = V(data.spawns[i].pos);
             go.transform.localRotation = Quaternion.Euler(0f, data.spawns[i].yaw, 0f);
             points.Add(go.transform);
@@ -189,14 +223,15 @@ public static class BrewMapBuilder
 
         var lights = Child(look, "Licht");
         Lights(data, root, lights);
+        Particles(data, look);
 
         var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
         var textMaterial = TextMaterial(font);
         Kettles(data, root, lights, font, textMaterial);
         Texts(data, root, look, font, textMaterial);
-        PostProcessing(look);
+        PostProcessing(source, look);
 
-        map.order = 1;
+        map.order = source.order;
         map.title = data.title;
         map.hint = data.hint;
         map.soloHint = data.soloHint;
@@ -209,21 +244,24 @@ public static class BrewMapBuilder
         map.ambientSky = Hex(data.ambient.sky);
         map.ambientEquator = Hex(data.ambient.equator);
         map.ambientGround = Hex(data.ambient.ground);
-        map.reflection = Reflection();
+        map.reflection = Reflection(source, data);
         map.lobbyPosition = root.transform.position + V(data.lobby.pos);
         map.lobbyTarget = root.transform.position + V(data.lobby.target);
         map.lobbyFov = data.lobby.fov;
+        map.water = data.water != null && data.water.on;
+        map.waterLevel = map.water ? root.transform.position.y + data.water.level : 0f;
+        map.softLanding = data.softLanding;
     }
 
-    static void Place(TowerData data, GameObject look)
+    static void Place(Source source, MapData data, GameObject look)
     {
         var group = Child(look, "Modelle");
         var count = new Dictionary<string, int>();
         foreach (var p in data.placements)
         {
             count[p.model] = count.TryGetValue(p.model, out var n) ? n + 1 : 1;
-            // "T_" davor, damit die Namen nicht mit denen der Hütte zusammenfallen
-            var holder = Child(group, "T_" + p.model + "_" + count[p.model]);
+            // Kürzel davor, damit die Namen nicht mit denen der Hütte zusammenfallen
+            var holder = Child(group, source.prefix + p.model + "_" + count[p.model]);
             holder.transform.localPosition = V(p.pos);
             holder.transform.localRotation = Quaternion.Euler(0f, p.rotY, 0f);
             holder.transform.localScale = Vector3.one * p.scale;
@@ -232,6 +270,7 @@ public static class BrewMapBuilder
             if (!p.shadow)
                 foreach (var r in model.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off;
             if (p.floating) holder.AddComponent<Floating>();
+            if (p.model.EndsWith("_Wasser")) holder.AddComponent<WaterScroll>();
         }
     }
 
@@ -262,7 +301,7 @@ public static class BrewMapBuilder
         renderer.receiveShadows = false;
     }
 
-    static void Portals(TowerData data, GameObject logic)
+    static void Portals(MapData data, GameObject logic)
     {
         var group = Child(logic, "Portale");
         var made = new List<Portal>();
@@ -280,7 +319,7 @@ public static class BrewMapBuilder
         for (int i = 0; i < made.Count; i++) made[i].partner = made[(i + 1) % made.Count];
     }
 
-    static void Lights(TowerData data, GameObject root, GameObject group)
+    static void Lights(MapData data, GameObject root, GameObject group)
     {
         foreach (var d in data.lights)
         {
@@ -295,8 +334,67 @@ public static class BrewMapBuilder
         }
     }
 
+    // Glühwürmchen in der Luft und Blasen auf dem Wasser
+    static void Particles(MapData data, GameObject look)
+    {
+        if (data.particles == null) return;
+        foreach (var d in data.particles)
+        {
+            bool bubbles = d.kind == "blasen";
+            var go = Child(look, d.name);
+            go.transform.localPosition = V(d.pos);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = Resources.Load<Material>(bubbles ? "Fx/ParticleAlpha" : "Fx/ParticleAdd");
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+
+            var main = ps.main;
+            main.playOnAwake = true;
+            main.loop = true;
+            main.prewarm = true;
+            main.duration = 8f;
+            main.startSpeed = 0f;
+            main.maxParticles = 120;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startLifetime = bubbles ? new ParticleSystem.MinMaxCurve(0.6f, 1.4f) : new ParticleSystem.MinMaxCurve(5f, 8f);
+            main.startSize = bubbles ? new ParticleSystem.MinMaxCurve(0.04f, 0.11f) : new ParticleSystem.MinMaxCurve(0.03f, 0.065f);
+            main.startColor = bubbles ? new Color(0.55f, 0.85f, 0.7f, 0.5f) : Hex("#dcff86");
+
+            var emission = ps.emission;
+            emission.rateOverTime = d.rate;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = V(d.size);
+
+            var fade = new Gradient();
+            fade.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.25f), new GradientAlphaKey(1f, 0.7f), new GradientAlphaKey(0f, 1f) });
+            var color = ps.colorOverLifetime;
+            color.enabled = true;
+            color.color = fade;
+
+            if (bubbles)
+            {
+                var size = ps.sizeOverLifetime;
+                size.enabled = true;
+                size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.4f, 1f, 1f));
+            }
+            else
+            {
+                var noise = ps.noise;
+                noise.enabled = true;
+                noise.strength = 0.35f;
+                noise.frequency = 0.35f;
+                noise.scrollSpeed = 0.2f;
+            }
+        }
+    }
+
     // Wie in der Greybox (unsichtbare Collider "Feuer" und "Topf"), mit Netzwerk und Anzeige
-    static void Kettles(TowerData data, GameObject root, GameObject lights, Font font, Material textMaterial)
+    static void Kettles(MapData data, GameObject root, GameObject lights, Font font, Material textMaterial)
     {
         foreach (var k in data.kettles)
         {
@@ -311,7 +409,7 @@ public static class BrewMapBuilder
 
             var label = Child(kettle, "KesselStatus");
             label.transform.position = pot.transform.position + Vector3.up * 0.95f;
-            var away = new Vector3(k.pos[0], 0f, k.pos[2]).normalized; // Schrift zur Turmmitte
+            var away = new Vector3(k.pos[0], 0f, k.pos[2]).normalized; // Schrift zur Kartenmitte
             label.transform.rotation = Quaternion.LookRotation(away);
             station.label = Write(label, font, textMaterial, "Kessel 0/3", 0.022f, Cream);
 
@@ -336,7 +434,7 @@ public static class BrewMapBuilder
         return go;
     }
 
-    static void Texts(TowerData data, GameObject root, GameObject look, Font font, Material material)
+    static void Texts(MapData data, GameObject root, GameObject look, Font font, Material material)
     {
         var group = Child(look, "Schrift");
         foreach (var t in data.texts)
@@ -348,24 +446,27 @@ public static class BrewMapBuilder
         }
     }
 
-    static void PostProcessing(GameObject look)
+    static void PostProcessing(Source source, GameObject look)
     {
-        string path = Folder + "/TurmProfile.asset";
-        AssetDatabase.DeleteAsset(path);
-        var profile = ScriptableObject.CreateInstance<VolumeProfile>();
-        AssetDatabase.CreateAsset(profile, path);
+        string path = Folder + "/" + source.profile + ".asset";
+        var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+        if (profile == null)
+        {
+            profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, path);
+        }
 
-        var bloom = Effect<Bloom>(profile);
+        var bloom = Setting<Bloom>(profile);
         bloom.threshold.Override(0.9f);
-        bloom.intensity.Override(1f);
+        bloom.intensity.Override(source.bloom);
         bloom.scatter.Override(0.68f);
-        Effect<Tonemapping>(profile).mode.Override(TonemappingMode.Neutral);
-        var color = Effect<ColorAdjustments>(profile);
-        color.postExposure.Override(0.25f);
-        color.contrast.Override(8f);
-        color.saturation.Override(8f);
-        var vignette = Effect<Vignette>(profile);
-        vignette.intensity.Override(0.22f);
+        Setting<Tonemapping>(profile).mode.Override(TonemappingMode.Neutral);
+        var color = Setting<ColorAdjustments>(profile);
+        color.postExposure.Override(source.exposure);
+        color.contrast.Override(source.contrast);
+        color.saturation.Override(source.saturation);
+        var vignette = Setting<Vignette>(profile);
+        vignette.intensity.Override(source.vignette);
         vignette.smoothness.Override(0.5f);
         EditorUtility.SetDirty(profile);
 
@@ -375,29 +476,76 @@ public static class BrewMapBuilder
         volume.sharedProfile = profile;
     }
 
-    // Kühle Nacht für Spiegelungen auf Metall, Kristall und Glas
-    static Cubemap Reflection()
+    static T Setting<T>(VolumeProfile profile) where T : VolumeComponent
     {
-        string path = Folder + "/SpiegelungTurm.cubemap";
+        if (!profile.TryGet<T>(out var found)) found = Effect<T>(profile);
+        EditorUtility.SetDirty(found);
+        return found;
+    }
+
+    // Spiegelungen auf Metall, Kristall, Glas und Wasser
+    static Cubemap Reflection(Source source, MapData data)
+    {
+        string path = Folder + "/" + source.reflection + ".cubemap";
         var cube = AssetDatabase.LoadAssetAtPath<Cubemap>(path);
         if (cube != null) return cube;
-        const int size = 16;
-        cube = new Cubemap(size, TextureFormat.RGBA32, true);
+
+        var sky = data.materials.FirstOrDefault(m => m.name.StartsWith("himmel_"));
+        Texture2D image = null;
+        if (sky != null)
+        {
+            image = new Texture2D(2, 2);
+            image.LoadImage(File.ReadAllBytes(Folder + "/Textures/" + sky.tex));
+        }
+
+        int size = image != null ? 128 : 16;
+        // Das Himmelsbild ist sRGB: die Spiegelung muss es auch sein, sonst spiegelt das Wasser viel zu hell
+        cube = image != null
+            ? new Cubemap(size, UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_SRGB,
+                          UnityEngine.Experimental.Rendering.TextureCreationFlags.MipChain)
+            : new Cubemap(size, TextureFormat.RGBA32, true);
         for (int face = 0; face < 6; face++)
         {
             var pixels = new Color[size * size];
             for (int i = 0; i < pixels.Length; i++)
             {
-                float t = (i / size) / (size - 1f);
-                pixels[i] = face == (int)CubemapFace.PositiveY ? Hex("#2e2c6a")
-                          : face == (int)CubemapFace.NegativeY ? Hex("#17151f")
-                          : Color.Lerp(Hex("#3c3c7c"), Hex("#1c1b2e"), t);
+                if (image != null)
+                {
+                    // Würfelfläche -> Richtung -> Stelle im Himmelsbild (wie die Himmelskuppel)
+                    var d = FaceDirection((CubemapFace)face, 2f * (i % size + 0.5f) / size - 1f,
+                                          2f * (i / size + 0.5f) / size - 1f).normalized;
+                    float u = Mathf.Repeat(Mathf.Atan2(d.z, d.x) / (2f * Mathf.PI), 1f);
+                    float v = Mathf.Max(Mathf.Asin(d.y) / Mathf.PI + 0.5f, 0.39f);
+                    pixels[i] = image.GetPixelBilinear(u, v);
+                }
+                else
+                {
+                    // kühle Nacht als Verlauf
+                    float t = (i / size) / (size - 1f);
+                    pixels[i] = face == (int)CubemapFace.PositiveY ? Hex("#2e2c6a")
+                              : face == (int)CubemapFace.NegativeY ? Hex("#17151f")
+                              : Color.Lerp(Hex("#3c3c7c"), Hex("#1c1b2e"), t);
+                }
             }
             cube.SetPixels(pixels, (CubemapFace)face);
         }
+        if (image != null) Object.DestroyImmediate(image);
         cube.Apply(true);
         AssetDatabase.CreateAsset(cube, path);
         return cube;
+    }
+
+    static Vector3 FaceDirection(CubemapFace face, float u, float v)
+    {
+        switch (face)
+        {
+            case CubemapFace.PositiveX: return new Vector3(1f, -v, -u);
+            case CubemapFace.NegativeX: return new Vector3(-1f, -v, u);
+            case CubemapFace.PositiveY: return new Vector3(u, 1f, v);
+            case CubemapFace.NegativeY: return new Vector3(u, -1f, -v);
+            case CubemapFace.PositiveZ: return new Vector3(u, -v, 1f);
+            default: return new Vector3(-u, -v, -1f);
+        }
     }
 
     // Szenen-Objekte mit NetworkObject brauchen eine gespeicherte, eindeutige Kennung
@@ -422,7 +570,8 @@ public static class BrewMapBuilder
         foreach (var map in Maps.All)
             report.AppendLine("Map " + map.order + " " + map.title + ": Starts " + (map.spawnPoints?.Length ?? 0) +
                               ", Abgabe " + (map.delivery != null ? map.delivery.name : "FEHLT") +
-                              ", Optik " + map.visuals.Count(v => v != null));
+                              ", Optik " + map.visuals.Count(v => v != null) +
+                              (map.water ? ", Wasser bei " + map.waterLevel : ""));
 
         var ids = new List<string>();
         var hashes = new HashSet<uint>();
@@ -436,9 +585,18 @@ public static class BrewMapBuilder
         }
         report.AppendLine("Netzwerk-Objekte: " + string.Join(", ", ids) + (doubled > 0 ? "  FEHLER: " + doubled + " doppelt/leer" : ""));
 
-        var root = GameObject.Find(TowerName);
-        var data = LoadTower();
-        if (root == null || data == null) return report + "Turm nicht aufgebaut";
+        foreach (var source in Sources) CheckMap(source, report);
+        return report.ToString();
+    }
+
+    static void CheckMap(Source source, StringBuilder report)
+    {
+        var root = GameObject.Find(source.root);
+        var data = Load(source);
+        if (root == null || data == null) { report.AppendLine(source.root + " nicht aufgebaut"); return; }
+        var look = root.transform.Find("Optik").gameObject;
+        bool shown = look.activeSelf;
+        look.SetActive(true); // zum Messen kurz einblenden
         var models = root.transform.Find("Optik/Modelle");
         long triangles = 0;
         int empty = 0;
@@ -456,7 +614,7 @@ public static class BrewMapBuilder
                         foreign.Add(holder.name + ":" + (m == null ? "leer" : m.name));
             }
         }
-        report.AppendLine("Turm: " + models.childCount + "/" + data.placements.Length + " Objekte, " + empty + " leer, Dreiecke " + triangles);
+        report.AppendLine(source.root + ": " + models.childCount + "/" + data.placements.Length + " Objekte, " + empty + " leer, Dreiecke " + triangles);
         report.AppendLine("fremde Materialien: " + (foreign.Count == 0 ? "keine" : string.Join(", ", foreign.Take(20))));
 
         // Maße der neuen Modelle gegen Blender
@@ -468,7 +626,7 @@ public static class BrewMapBuilder
         {
             count[p.model] = count.TryGetValue(p.model, out var n) ? n + 1 : 1;
             if (!info.TryGetValue(p.model, out var model)) continue;
-            var holder = models.Find("T_" + p.model + "_" + count[p.model]);
+            var holder = models.Find(source.prefix + p.model + "_" + count[p.model]);
             var renderers = holder != null ? holder.GetComponentsInChildren<MeshRenderer>() : new MeshRenderer[0];
             if (renderers.Length == 0) continue;
             var actual = renderers[0].bounds;
@@ -488,6 +646,6 @@ public static class BrewMapBuilder
             if (off > worst) { worst = off; worstName = holder.name; }
         }
         report.AppendLine("größte Abweichung der Mitte " + worst.ToString("0.000") + " m " + (worst > 0.05f ? worstName : ""));
-        return report.ToString();
+        look.SetActive(shown);
     }
 }

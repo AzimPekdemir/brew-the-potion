@@ -17,6 +17,8 @@ public class PlayerNetwork : NetworkBehaviour
         default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     TextMesh nameTag;
+    Vector3 startPosition;
+    Quaternion startRotation = Quaternion.identity;
     static readonly Color SpeakingColor = new Color(0.85f, 0.64f, 0.25f);
 
     void Awake()
@@ -96,7 +98,31 @@ public class PlayerNetwork : NetworkBehaviour
     }
 
     [Rpc(SendTo.Owner)]
-    void TeleportRpc(Vector3 position, Quaternion rotation) => Warp(position, rotation);
+    void TeleportRpc(Vector3 position, Quaternion rotation)
+    {
+        startPosition = position;
+        startRotation = rotation;
+        Warp(position, rotation);
+    }
+
+    // Nur beim Besitzer: auf der Moor-Map ins Wasser gefallen?
+    void Update()
+    {
+        if (!IsSpawned || !IsOwner) return;
+        var map = Maps.Current;
+        if (map != null && map.water && transform.position.y < map.waterLevel - 0.6f) FallIntoWater(map);
+    }
+
+    // Zurück zum Startpunkt: was in der Hand war, ist weg, und man ist kurz langsam
+    void FallIntoWater(GameMap map)
+    {
+        var splash = new Vector3(transform.position.x, map.waterLevel, transform.position.z);
+        if (TryGetComponent<PlayerInteractor>(out var interactor)) interactor.LoseHeld();
+        Warp(startPosition, startRotation);
+        if (TryGetComponent<FirstPersonController>(out var mover)) mover.StopFall();
+        if (TryGetComponent<PlayerEffects>(out var effects)) effects.Apply(PenaltyEffect.Langsamkeit, 3f);
+        if (GameManager.Instance != null) GameManager.Instance.FellRpc(splash);
+    }
 
     // Nur beim Besitzer: sofort an eine andere Stelle
     public void Warp(Vector3 position, Quaternion rotation)

@@ -113,16 +113,20 @@ public static class BrewHutBuilder
         var flame = Shader.Find("BrewThePotion/Flame");
         var portal = Shader.Find("BrewThePotion/Portal");
         var unlit = Shader.Find("Universal Render Pipeline/Unlit");
+        var mist = Shader.Find("BrewThePotion/Mist");
         var result = new Dictionary<string, Material>();
         foreach (var d in data.materials)
         {
             bool isFire = d.name.StartsWith("fire");
-            var shader = isFire ? flame : d.name == "portal" ? portal : d.name == "himmel" ? unlit : lit;
+            bool isSky = d.name.StartsWith("himmel");
+            var shader = isFire ? flame : d.name == "portal" ? portal : isSky ? unlit : d.name == "nebel" ? mist : lit;
             var m = GetMaterial(MaterialFolder + "/" + d.name + ".mat", shader);
             if (isFire) SetupFlame(m, d.name);
-            else if (d.name == "portal" || d.name == "himmel") m.SetTexture("_BaseMap", TextureAsset(d.tex));
+            else if (d.name == "portal" || isSky) m.SetTexture("_BaseMap", TextureAsset(d.tex));
+            else if (d.name == "nebel") m.SetColor("_Color", Hex(d.color, Color.white));
             else SetupLit(m, d);
-            if (d.name == "himmel")
+            if (d.name == "wasser") SetupWater(m);
+            if (isSky)
             {
                 m.SetColor("_BaseColor", Color.white * 1.1f);
                 m.SetFloat("_Cull", (float)CullMode.Off);
@@ -206,6 +210,21 @@ public static class BrewHutBuilder
         Keyword(m, "_ALPHAPREMULTIPLY_ON", see);
         m.SetShaderPassEnabled("ShadowCaster", !see);
         m.renderQueue = see ? (int)RenderQueue.Transparent : -1;
+    }
+
+    // Moorwasser: Glätte aus dem Alphakanal der Farbtextur (Entengrütze bleibt matt),
+    // dazu eine zweite, feinere Wellenlage, die WaterScroll gegen die erste verschiebt
+    static void SetupWater(Material m)
+    {
+        var normal = m.GetTexture("_BumpMap");
+        m.SetFloat("_SmoothnessTextureChannel", 1f);
+        Keyword(m, "_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A", true);
+        m.SetFloat("_Smoothness", 0.93f);
+        m.SetFloat("_BumpScale", 0.45f);
+        m.SetTexture("_DetailNormalMap", normal);
+        m.SetFloat("_DetailNormalMapScale", 0.4f);
+        m.SetTextureScale("_DetailAlbedoMap", new Vector2(2f, 2f));
+        Keyword(m, "_DETAIL_MULX2", normal != null);
     }
 
     static void Keyword(Material m, string keyword, bool on)

@@ -83,13 +83,8 @@ public class PlayerInteractor : NetworkBehaviour
                 switch (station.type)
                 {
                     case StationType.Muelleimer:
-                    {
-                        var item = held;
-                        held = null;
-                        item.LocalRelease(item.transform.position, item.transform.rotation, Vector3.zero);
-                        item.DespawnRpc();
+                        LoseHeld();
                         return;
-                    }
                     case StationType.Kessel:
                     {
                         var bottle = held.GetComponent<PotionBottle>();
@@ -137,6 +132,16 @@ public class PlayerInteractor : NetworkBehaviour
         Sfx.Play("werfen", cam.transform.position + cam.transform.forward * 0.5f, 0.5f, 0.1f);
         item.LocalRelease(item.transform.position, item.transform.rotation,
             cam.transform.forward * throwForce + Vector3.up * throwUpForce);
+    }
+
+    // Weg mit dem, was in der Hand ist (Mülleimer, oder ins Wasser gefallen)
+    public void LoseHeld()
+    {
+        if (held == null) return;
+        var item = held;
+        held = null;
+        item.LocalRelease(item.transform.position, item.transform.rotation, Vector3.zero);
+        item.DespawnRpc();
     }
 
     string BuildHint()

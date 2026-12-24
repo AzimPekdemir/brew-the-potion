@@ -73,6 +73,9 @@ public class FirstPersonController : MonoBehaviour
         cc.Move(move * Time.deltaTime);
     }
 
+    // Nach dem Zurücksetzen auf den Startpunkt: nicht mit altem Fallschwung weiter
+    public void StopFall() => verticalVelocity = -2f;
+
     public static int LastLockFrame { get; private set; } = -1;
 
     public static void LockCursor(bool locked)

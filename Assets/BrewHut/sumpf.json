@@ -1,0 +1,4554 @@
+{
+ "title": "Sumpfh\u00fctte",
+ "hint": "Schmale Stege im Moor: Was reinf\u00e4llt, ist weg!",
+ "soloHint": "",
+ "origin": [
+  200,
+  0,
+  0
+ ],
+ "rules": {
+  "roundDuration": 210,
+  "orderDuration": 70,
+  "maxOrders": 3,
+  "target": 8
+ },
+ "stations": [
+  {
+   "name": "Sumpf_Kiste_Pilze",
+   "type": "Zutatenkiste",
+   "center": [
+    -6.2,
+    0.45,
+    0.75
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "yaw": 90,
+   "zutat": "Pilze"
+  },
+  {
+   "name": "Sumpf_Kiste_Kristalle",
+   "type": "Zutatenkiste",
+   "center": [
+    -6.2,
+    0.45,
+    -0.75
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "yaw": 90,
+   "zutat": "Kristalle"
+  },
+  {
+   "name": "Sumpf_Kiste_Kraeuter",
+   "type": "Zutatenkiste",
+   "center": [
+    6.2,
+    0.45,
+    0.85
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "yaw": 270,
+   "zutat": "Kraeuter"
+  },
+  {
+   "name": "Sumpf_Schneidebrett_1",
+   "type": "Schneidebrett",
+   "center": [
+    0.6,
+    0.45,
+    6.0
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Brett_1",
+   "type": "Schneidebrett",
+   "center": [
+    0.56,
+    0.9225,
+    5.96
+   ],
+   "size": [
+    0.56,
+    0.045,
+    0.4
+   ],
+   "yaw": 180,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Schneidebrett_2",
+   "type": "Schneidebrett",
+   "center": [
+    1.8,
+    0.45,
+    6.0
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Brett_2",
+   "type": "Schneidebrett",
+   "center": [
+    1.76,
+    0.9225,
+    5.96
+   ],
+   "size": [
+    0.56,
+    0.045,
+    0.4
+   ],
+   "yaw": 180,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Herd_1",
+   "type": "Herd",
+   "center": [
+    -1.8,
+    0.45,
+    6.0
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Herd_2",
+   "type": "Herd",
+   "center": [
+    -0.6,
+    0.45,
+    6.0
+   ],
+   "size": [
+    1.2,
+    0.9,
+    0.9
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Flaschenregal",
+   "type": "Flaschenregal",
+   "center": [
+    6.38,
+    1.0,
+    -0.68
+   ],
+   "size": [
+    1.7,
+    2.0,
+    0.62
+   ],
+   "yaw": 270,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Abgabe",
+   "type": "Abgabe",
+   "center": [
+    0.0,
+    0.49,
+    -6.02
+   ],
+   "size": [
+    2.14,
+    0.98,
+    0.66
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Sumpf_Tisch",
+   "type": "Ablage",
+   "center": [
+    -1.75,
+    0.45,
+    -5.85
+   ],
+   "size": [
+    0.95,
+    0.9,
+    0.88
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  }
+ ],
+ "kettles": [
+  {
+   "name": "Sumpf_Kessel_1",
+   "pos": [
+    -1.45,
+    0.02,
+    1.05
+   ],
+   "color": "#86e01c"
+  },
+  {
+   "name": "Sumpf_Kessel_2",
+   "pos": [
+    1.45,
+    0.02,
+    -1.05
+   ],
+   "color": "#ff9a1c"
+  }
+ ],
+ "blockers": [
+  {
+   "name": "Deck_Mitte",
+   "type": "",
+   "center": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "size": [
+    4.4,
+    0.2,
+    3.4
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_n",
+   "type": "",
+   "center": [
+    -1.32,
+    0.045,
+    1.64
+   ],
+   "size": [
+    1.72,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_n",
+   "type": "",
+   "center": [
+    1.32,
+    0.045,
+    1.64
+   ],
+   "size": [
+    1.72,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_s",
+   "type": "",
+   "center": [
+    -1.32,
+    0.045,
+    -1.64
+   ],
+   "size": [
+    1.72,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_s",
+   "type": "",
+   "center": [
+    1.32,
+    0.045,
+    -1.64
+   ],
+   "size": [
+    1.72,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_w",
+   "type": "",
+   "center": [
+    -2.14,
+    0.045,
+    -1.07
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.22
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_w",
+   "type": "",
+   "center": [
+    -2.14,
+    0.045,
+    1.07
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.22
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_o",
+   "type": "",
+   "center": [
+    2.14,
+    0.045,
+    -1.07
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.22
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Mitte_o",
+   "type": "",
+   "center": [
+    2.14,
+    0.045,
+    1.07
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.22
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Nord",
+   "type": "",
+   "center": [
+    0.0,
+    -0.1,
+    5.2
+   ],
+   "size": [
+    4.8,
+    0.2,
+    2.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Nord_n",
+   "type": "",
+   "center": [
+    0.0,
+    0.045,
+    6.44
+   ],
+   "size": [
+    4.76,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Nord_s",
+   "type": "",
+   "center": [
+    -1.42,
+    0.045,
+    3.96
+   ],
+   "size": [
+    1.92,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Nord_s",
+   "type": "",
+   "center": [
+    1.42,
+    0.045,
+    3.96
+   ],
+   "size": [
+    1.92,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Nord_w",
+   "type": "",
+   "center": [
+    -2.34,
+    0.045,
+    4.0
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.16
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Nord_w",
+   "type": "",
+   "center": [
+    -2.34,
+    0.045,
+    5.75
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.46
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Nord_o",
+   "type": "",
+   "center": [
+    2.34,
+    0.045,
+    5.2
+   ],
+   "size": [
+    0.09,
+    0.09,
+    2.56
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Sued",
+   "type": "",
+   "center": [
+    0.0,
+    -0.1,
+    -5.2
+   ],
+   "size": [
+    4.8,
+    0.2,
+    2.6
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Sued_n",
+   "type": "",
+   "center": [
+    -1.42,
+    0.045,
+    -3.96
+   ],
+   "size": [
+    1.92,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Sued_n",
+   "type": "",
+   "center": [
+    1.42,
+    0.045,
+    -3.96
+   ],
+   "size": [
+    1.92,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Gelaender_Sued_s",
+   "type": "",
+   "center": [
+    0.0,
+    0.33,
+    -6.44
+   ],
+   "size": [
+    4.76,
+    0.66,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Sued_w",
+   "type": "",
+   "center": [
+    -2.34,
+    0.045,
+    -5.2
+   ],
+   "size": [
+    0.09,
+    0.09,
+    2.56
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Sued_o",
+   "type": "",
+   "center": [
+    2.34,
+    0.045,
+    -5.75
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.46
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Sued_o",
+   "type": "",
+   "center": [
+    2.34,
+    0.045,
+    -4.0
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.16
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_West",
+   "type": "",
+   "center": [
+    -5.4,
+    -0.1,
+    0.0
+   ],
+   "size": [
+    2.8,
+    0.2,
+    3.2
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_West_n",
+   "type": "",
+   "center": [
+    -5.97,
+    0.045,
+    1.54
+   ],
+   "size": [
+    1.62,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_West_n",
+   "type": "",
+   "center": [
+    -4.18,
+    0.045,
+    1.54
+   ],
+   "size": [
+    0.32,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_West_s",
+   "type": "",
+   "center": [
+    -5.4,
+    0.045,
+    -1.54
+   ],
+   "size": [
+    2.76,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Gelaender_West_w",
+   "type": "",
+   "center": [
+    -6.74,
+    0.33,
+    0.0
+   ],
+   "size": [
+    0.09,
+    0.66,
+    3.16
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_West_o",
+   "type": "",
+   "center": [
+    -4.06,
+    0.045,
+    -1.02
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.12
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_West_o",
+   "type": "",
+   "center": [
+    -4.06,
+    0.045,
+    1.02
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.12
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Ost",
+   "type": "",
+   "center": [
+    5.4,
+    -0.1,
+    0.0
+   ],
+   "size": [
+    2.8,
+    0.2,
+    3.2
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Ost_n",
+   "type": "",
+   "center": [
+    5.4,
+    0.045,
+    1.54
+   ],
+   "size": [
+    2.76,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Ost_s",
+   "type": "",
+   "center": [
+    4.18,
+    0.045,
+    -1.54
+   ],
+   "size": [
+    0.32,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Ost_s",
+   "type": "",
+   "center": [
+    5.97,
+    0.045,
+    -1.54
+   ],
+   "size": [
+    1.62,
+    0.09,
+    0.09
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Ost_w",
+   "type": "",
+   "center": [
+    4.06,
+    0.045,
+    -1.02
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.12
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Rand_Ost_w",
+   "type": "",
+   "center": [
+    4.06,
+    0.045,
+    1.02
+   ],
+   "size": [
+    0.09,
+    0.09,
+    1.12
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Gelaender_Ost_o",
+   "type": "",
+   "center": [
+    6.74,
+    0.33,
+    0.0
+   ],
+   "size": [
+    0.09,
+    0.66,
+    3.16
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Steg_N",
+   "type": "",
+   "center": [
+    0.0,
+    -0.104,
+    2.8
+   ],
+   "size": [
+    0.82,
+    0.2,
+    2.34
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Steg_S",
+   "type": "",
+   "center": [
+    0.0,
+    -0.104,
+    -2.8
+   ],
+   "size": [
+    0.82,
+    0.2,
+    2.34
+   ],
+   "yaw": 180.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Steg_W",
+   "type": "",
+   "center": [
+    -3.1,
+    -0.104,
+    0.0
+   ],
+   "size": [
+    0.82,
+    0.2,
+    1.94
+   ],
+   "yaw": 270.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Steg_O",
+   "type": "",
+   "center": [
+    3.1,
+    -0.104,
+    0.0
+   ],
+   "size": [
+    0.82,
+    0.2,
+    1.94
+   ],
+   "yaw": 90.0,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Steg_NW",
+   "type": "",
+   "center": [
+    -3.565,
+    -0.106,
+    3.04
+   ],
+   "size": [
+    0.56,
+    0.2,
+    4.1675
+   ],
+   "yaw": 38.495,
+   "zutat": ""
+  },
+  {
+   "name": "Deck_Steg_SO",
+   "type": "",
+   "center": [
+    3.565,
+    -0.106,
+    -3.04
+   ],
+   "size": [
+    0.56,
+    0.2,
+    4.1675
+   ],
+   "yaw": 218.495,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_0",
+   "type": "",
+   "center": [
+    -2.3,
+    1.05,
+    -1.82
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_1",
+   "type": "",
+   "center": [
+    2.3,
+    1.05,
+    1.82
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_2",
+   "type": "",
+   "center": [
+    -2.62,
+    1.05,
+    5.9
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_3",
+   "type": "",
+   "center": [
+    2.62,
+    1.05,
+    5.9
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_4",
+   "type": "",
+   "center": [
+    -2.55,
+    1.05,
+    -6.62
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_5",
+   "type": "",
+   "center": [
+    2.55,
+    1.05,
+    -6.62
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_6",
+   "type": "",
+   "center": [
+    -6.95,
+    1.05,
+    -1.75
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_7",
+   "type": "",
+   "center": [
+    -6.95,
+    1.05,
+    1.75
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_8",
+   "type": "",
+   "center": [
+    6.95,
+    1.05,
+    -1.75
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Laternenpfahl_9",
+   "type": "",
+   "center": [
+    6.95,
+    1.05,
+    1.75
+   ],
+   "size": [
+    0.14,
+    2.1,
+    0.14
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Tafelpfosten",
+   "type": "",
+   "center": [
+    -2.46,
+    1.3,
+    6.74
+   ],
+   "size": [
+    0.15,
+    2.6,
+    0.15
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Tafelpfosten",
+   "type": "",
+   "center": [
+    0.0,
+    1.3,
+    6.74
+   ],
+   "size": [
+    0.15,
+    2.6,
+    0.15
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Tafelpfosten",
+   "type": "",
+   "center": [
+    2.46,
+    1.3,
+    6.74
+   ],
+   "size": [
+    0.15,
+    2.6,
+    0.15
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  },
+  {
+   "name": "Tafeln",
+   "type": "",
+   "center": [
+    0.0,
+    1.9,
+    6.7
+   ],
+   "size": [
+    4.8,
+    1.2,
+    0.06
+   ],
+   "yaw": 0.0,
+   "zutat": ""
+  }
+ ],
+ "spawns": [
+  {
+   "pos": [
+    -1.35,
+    0.05,
+    -0.95
+   ],
+   "yaw": 25
+  },
+  {
+   "pos": [
+    1.35,
+    0.05,
+    0.95
+   ],
+   "yaw": 205
+  },
+  {
+   "pos": [
+    0.0,
+    0.05,
+    -0.95
+   ],
+   "yaw": 0
+  },
+  {
+   "pos": [
+    0.0,
+    0.05,
+    0.95
+   ],
+   "yaw": 180
+  }
+ ],
+ "lights": [
+  {
+   "name": "Mond",
+   "type": "sun",
+   "pos": [
+    0,
+    8,
+    0
+   ],
+   "color": "#bfe6d0",
+   "intensity": 0.6,
+   "flicker": 0.0,
+   "shadows": true,
+   "dir": [
+    -0.266,
+    -0.703,
+    -0.659
+   ]
+  },
+  {
+   "name": "Laterne_0",
+   "type": "point",
+   "pos": [
+    -2.593,
+    1.62,
+    -2.113
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_1",
+   "type": "point",
+   "pos": [
+    2.593,
+    1.62,
+    2.113
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_2",
+   "type": "point",
+   "pos": [
+    -3.034,
+    1.62,
+    5.9
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_3",
+   "type": "point",
+   "pos": [
+    3.034,
+    1.62,
+    5.9
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_4",
+   "type": "point",
+   "pos": [
+    -2.843,
+    1.62,
+    -6.913
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_5",
+   "type": "point",
+   "pos": [
+    2.843,
+    1.62,
+    -6.913
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_6",
+   "type": "point",
+   "pos": [
+    -7.243,
+    1.62,
+    -2.043
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_7",
+   "type": "point",
+   "pos": [
+    -7.243,
+    1.62,
+    2.043
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_8",
+   "type": "point",
+   "pos": [
+    7.243,
+    1.62,
+    -2.043
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Laterne_9",
+   "type": "point",
+   "pos": [
+    7.243,
+    1.62,
+    2.043
+   ],
+   "color": "#ffb25e",
+   "intensity": 1.5,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_Mitte",
+   "type": "point",
+   "pos": [
+    0,
+    3.2,
+    0
+   ],
+   "color": "#cfe6da",
+   "intensity": 1.4,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_Nord",
+   "type": "point",
+   "pos": [
+    0,
+    2.6,
+    4.6
+   ],
+   "color": "#ffd2a0",
+   "intensity": 1.5,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_Sued",
+   "type": "point",
+   "pos": [
+    0,
+    2.6,
+    -4.6
+   ],
+   "color": "#ffd2a0",
+   "intensity": 1.3,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_West",
+   "type": "point",
+   "pos": [
+    -4.9,
+    2.6,
+    0
+   ],
+   "color": "#ffdcb0",
+   "intensity": 1.2,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Fuell_Ost",
+   "type": "point",
+   "pos": [
+    4.9,
+    2.6,
+    0
+   ],
+   "color": "#ffdcb0",
+   "intensity": 1.2,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Pilzschein",
+   "type": "point",
+   "pos": [
+    -3.85,
+    0.35,
+    5.3
+   ],
+   "color": "#3affd0",
+   "intensity": 0.55,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Pilzschein",
+   "type": "point",
+   "pos": [
+    4.15,
+    0.35,
+    -5.6
+   ],
+   "color": "#3affd0",
+   "intensity": 0.55,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Pilzschein",
+   "type": "point",
+   "pos": [
+    -3.35,
+    0.35,
+    -5.5
+   ],
+   "color": "#3affd0",
+   "intensity": 0.55,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Pilzschein",
+   "type": "point",
+   "pos": [
+    3.35,
+    0.35,
+    5.75
+   ],
+   "color": "#3affd0",
+   "intensity": 0.55,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Haus_Fenster",
+   "type": "point",
+   "pos": [
+    -4.491,
+    1.5,
+    8.466
+   ],
+   "color": "#ffaa48",
+   "intensity": 1.8,
+   "flicker": 0.08,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Haus_Dach",
+   "type": "point",
+   "pos": [
+    -6.468,
+    3.6,
+    6.363
+   ],
+   "color": "#8fd0b0",
+   "intensity": 1.5,
+   "flicker": 0.0,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "Boot",
+   "type": "point",
+   "pos": [
+    2.0,
+    0.75,
+    -7.6
+   ],
+   "color": "#ffb25e",
+   "intensity": 0.7,
+   "flicker": 0.1,
+   "shadows": false,
+   "dir": [
+    0,
+    -1,
+    0
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "name": "Sumpf_Rezepte_1",
+   "kind": "rezepte",
+   "pos": [
+    -1.23,
+    1.9,
+    6.631
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 1.27,
+   "height": 0.9,
+   "text": ""
+  },
+  {
+   "name": "Sumpf_Rezepte_2",
+   "kind": "rezepte",
+   "pos": [
+    1.23,
+    1.9,
+    6.631
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "width": 1.27,
+   "height": 0.9,
+   "text": ""
+  },
+  {
+   "name": "Sumpf_Schild_Text",
+   "kind": "text",
+   "pos": [
+    0.0,
+    1.85,
+    -6.458
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "width": 0.9,
+   "height": 0.26,
+   "text": "ABGABE"
+  }
+ ],
+ "lobby": {
+  "pos": [
+   7.4,
+   4.1,
+   -10.6
+  ],
+  "target": [
+   -0.9,
+   0.2,
+   1.3
+  ],
+  "fov": 50
+ },
+ "ambient": {
+  "sky": "#557a72",
+  "equator": "#3a5447",
+  "ground": "#1a2620"
+ },
+ "particles": [
+  {
+   "name": "Gluehwuermchen",
+   "kind": "gluehwuermchen",
+   "pos": [
+    0,
+    1.3,
+    1.0
+   ],
+   "size": [
+    24,
+    2.2,
+    22
+   ],
+   "rate": 6.0
+  },
+  {
+   "name": "Blasen",
+   "kind": "blasen",
+   "pos": [
+    0,
+    -0.48,
+    0.0
+   ],
+   "size": [
+    18,
+    0.02,
+    17
+   ],
+   "rate": 6.0
+  }
+ ],
+ "water": {
+  "on": true,
+  "level": -0.5
+ },
+ "softLanding": true,
+ "models": [
+  {
+   "name": "Sumpf_Himmel",
+   "min": [
+    -41.99783706665039,
+    -41.99783706665039,
+    -14.401707649230957
+   ],
+   "max": [
+    41.99783706665039,
+    41.99783706665039,
+    42.0
+   ],
+   "tris": 4608,
+   "materials": [
+    "himmel_sumpf"
+   ]
+  },
+  {
+   "name": "Sumpf_Wasser",
+   "min": [
+    -41.5,
+    -41.5,
+    0.0
+   ],
+   "max": [
+    41.5,
+    41.5,
+    0.0
+   ],
+   "tris": 70,
+   "materials": [
+    "wasser"
+   ]
+  },
+  {
+   "name": "Sumpf_Plattform_Mitte",
+   "min": [
+    -2.335400104522705,
+    -1.8353999853134155,
+    -1.355782151222229
+   ],
+   "max": [
+    2.335400104522705,
+    1.8353999853134155,
+    0.09347109496593475
+   ],
+   "tris": 7780,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_planke",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Plattform_Nord",
+   "min": [
+    -2.535400152206421,
+    -1.4354000091552734,
+    -1.3547505140304565
+   ],
+   "max": [
+    2.535400152206421,
+    1.4354000091552734,
+    0.093000628054142
+   ],
+   "tris": 6916,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Plattform_Sued",
+   "min": [
+    -2.535400152206421,
+    -1.4354000091552734,
+    -1.3553177118301392
+   ],
+   "max": [
+    2.535400152206421,
+    1.4354000091552734,
+    0.7619999647140503
+   ],
+   "tris": 10096,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Plattform_West",
+   "min": [
+    -1.5354000329971313,
+    -1.7354000806808472,
+    -1.3553822040557861
+   ],
+   "max": [
+    1.5354000329971313,
+    1.7354000806808472,
+    0.7619999647140503
+   ],
+   "tris": 8648,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Plattform_Ost",
+   "min": [
+    -1.5354000329971313,
+    -1.7354000806808472,
+    -1.3549034595489502
+   ],
+   "max": [
+    1.5354000329971313,
+    1.7354000806808472,
+    0.7619999647140503
+   ],
+   "tris": 8648,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_planke",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steg_N",
+   "min": [
+    -0.4968999922275543,
+    -1.2530803680419922,
+    -1.201656699180603
+   ],
+   "max": [
+    0.4968999922275543,
+    1.2532356977462769,
+    0.006986791267991066
+   ],
+   "tris": 4576,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steg_S",
+   "min": [
+    -0.4968999922275543,
+    -1.2522199153900146,
+    -1.2020548582077026
+   ],
+   "max": [
+    0.4968999922275543,
+    1.2523590326309204,
+    0.0037523023784160614
+   ],
+   "tris": 4576,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_planke",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steg_W",
+   "min": [
+    -0.4968999922275543,
+    -1.0532861948013306,
+    -1.202535629272461
+   ],
+   "max": [
+    0.4968999922275543,
+    1.0519942045211792,
+    0.0039454735815525055
+   ],
+   "tris": 4252,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_planke",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steg_O",
+   "min": [
+    -0.4968999922275543,
+    -1.049994945526123,
+    -1.2017465829849243
+   ],
+   "max": [
+    0.4968999922275543,
+    1.0521355867385864,
+    0.003271680325269699
+   ],
+   "tris": 4252,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steg_NW",
+   "min": [
+    -0.3668999969959259,
+    -2.166255474090576,
+    -1.2023602724075317
+   ],
+   "max": [
+    0.3668999969959259,
+    2.165440320968628,
+    0.0053715817630290985
+   ],
+   "tris": 8504,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steg_SO",
+   "min": [
+    -0.3668999969959259,
+    -2.165879487991333,
+    -1.2024421691894531
+   ],
+   "max": [
+    0.3668999969959259,
+    2.164594888687134,
+    0.0034010447561740875
+   ],
+   "tris": 8504,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Steinplatte",
+   "min": [
+    -0.7265079617500305,
+    -0.751581609249115,
+    -0.029999999329447746
+   ],
+   "max": [
+    0.7421138882637024,
+    0.7576560378074646,
+    0.02199999988079071
+   ],
+   "tris": 240,
+   "materials": [
+    "sumpf_stein"
+   ]
+  },
+  {
+   "name": "Sumpf_Tafelpfosten",
+   "min": [
+    -2.6016268730163574,
+    -0.09848077595233917,
+    -1.3508524894714355
+   ],
+   "max": [
+    2.6018974781036377,
+    0.09848077595233917,
+    2.667999744415283
+   ],
+   "tris": 4534,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_planke_dunkel",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Regalwand",
+   "min": [
+    -1.043715476989746,
+    -0.5323594808578491,
+    -0.5509414672851562
+   ],
+   "max": [
+    1.042963981628418,
+    0.4620000123977661,
+    2.401763916015625
+   ],
+   "tris": 6048,
+   "materials": [
+    "sumpf_planke",
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil",
+    "iron",
+    "rune_gold",
+    "sumpf_dach"
+   ]
+  },
+  {
+   "name": "Sumpf_Abgabe",
+   "min": [
+    -1.0814971923828125,
+    -0.3449999988079071,
+    0.0
+   ],
+   "max": [
+    1.0918070077896118,
+    0.3449999988079071,
+    1.0980000495910645
+   ],
+   "tris": 5024,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_seil",
+    "sumpf_planke_dunkel",
+    "sumpf_planke",
+    "brass",
+    "rune_gold"
+   ]
+  },
+  {
+   "name": "Sumpf_Schild",
+   "min": [
+    -0.6222533583641052,
+    -0.042500000447034836,
+    -0.17249999940395355
+   ],
+   "max": [
+    0.6222533583641052,
+    0.042500000447034836,
+    0.875
+   ],
+   "tris": 2768,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "iron"
+   ]
+  },
+  {
+   "name": "Sumpf_Schildpfosten",
+   "min": [
+    -0.0868000015616417,
+    -0.0868000015616417,
+    -1.3508270978927612
+   ],
+   "max": [
+    0.0868000015616417,
+    0.0868000015616417,
+    2.7009999752044678
+   ],
+   "tris": 766,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_planke_dunkel",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Tisch",
+   "min": [
+    -0.47915077209472656,
+    -0.4414028227329254,
+    0.0
+   ],
+   "max": [
+    0.4797399342060089,
+    0.4410145878791809,
+    0.9026229977607727
+   ],
+   "tris": 2332,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "iron",
+    "sumpf_planke"
+   ]
+  },
+  {
+   "name": "Sumpf_Boot",
+   "min": [
+    -1.368543267250061,
+    -0.6385763883590698,
+    -0.14000000059604645
+   ],
+   "max": [
+    1.3684149980545044,
+    0.5331361293792725,
+    1.0296512842178345
+   ],
+   "tris": 1490,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_planke",
+    "sumpf_rinde",
+    "sumpf_seil"
+   ]
+  },
+  {
+   "name": "Sumpf_Laternenpfahl",
+   "min": [
+    -0.09396480023860931,
+    -0.10700000077486038,
+    -1.3013898134231567
+   ],
+   "max": [
+    0.4723833203315735,
+    0.10700000077486038,
+    2.1785027980804443
+   ],
+   "tris": 1068,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_seil",
+    "sumpf_moos"
+   ]
+  },
+  {
+   "name": "Sumpf_Baum_1",
+   "min": [
+    -2.2271835803985596,
+    -1.6168396472930908,
+    -0.6346762776374817
+   ],
+   "max": [
+    1.8029026985168457,
+    1.6444876194000244,
+    6.777804851531982
+   ],
+   "tris": 2136,
+   "materials": [
+    "sumpf_rinde",
+    "leaf_haengemoos"
+   ]
+  },
+  {
+   "name": "Sumpf_Baum_2",
+   "min": [
+    -0.9299202561378479,
+    -1.5732975006103516,
+    -0.7026058435440063
+   ],
+   "max": [
+    2.058927059173584,
+    1.3562533855438232,
+    7.062593936920166
+   ],
+   "tris": 2104,
+   "materials": [
+    "sumpf_rinde",
+    "leaf_haengemoos"
+   ]
+  },
+  {
+   "name": "Sumpf_Baum_3",
+   "min": [
+    -1.511358618736267,
+    -1.791141390800476,
+    -0.6102730631828308
+   ],
+   "max": [
+    1.6285492181777954,
+    0.7869744896888733,
+    8.55171012878418
+   ],
+   "tris": 2136,
+   "materials": [
+    "sumpf_rinde",
+    "leaf_haengemoos"
+   ]
+  },
+  {
+   "name": "Sumpf_Schilf_1",
+   "min": [
+    -0.5069128274917603,
+    -0.5472050309181213,
+    -0.12069611251354218
+   ],
+   "max": [
+    0.5156708359718323,
+    0.5506064295768738,
+    1.4999420642852783
+   ],
+   "tris": 1068,
+   "materials": [
+    "leaf_schilf_hell",
+    "leaf_schilf",
+    "sumpf_kolben"
+   ]
+  },
+  {
+   "name": "Sumpf_Schilf_2",
+   "min": [
+    -0.4591889977455139,
+    -0.5231291055679321,
+    -0.12066289037466049
+   ],
+   "max": [
+    0.5061540007591248,
+    0.5086526274681091,
+    1.4799156188964844
+   ],
+   "tris": 1068,
+   "materials": [
+    "leaf_schilf_hell",
+    "leaf_schilf",
+    "sumpf_kolben"
+   ]
+  },
+  {
+   "name": "Sumpf_Seerosen_1",
+   "min": [
+    -0.8157823085784912,
+    -0.681748628616333,
+    0.00865088775753975
+   ],
+   "max": [
+    0.6519896984100342,
+    0.9499945044517517,
+    0.09883971512317657
+   ],
+   "tris": 1452,
+   "materials": [
+    "leaf_seerose",
+    "sumpf_bluete",
+    "rune_gold"
+   ]
+  },
+  {
+   "name": "Sumpf_Seerosen_2",
+   "min": [
+    -0.9198992848396301,
+    -0.9286659955978394,
+    0.00865088775753975
+   ],
+   "max": [
+    0.7025675773620605,
+    0.9601379632949829,
+    0.09883971512317657
+   ],
+   "tris": 1452,
+   "materials": [
+    "leaf_seerose",
+    "sumpf_bluete",
+    "rune_gold"
+   ]
+  },
+  {
+   "name": "Sumpf_Seerosen_3",
+   "min": [
+    -0.8325344324111938,
+    -0.6006864905357361,
+    0.013000000268220901
+   ],
+   "max": [
+    0.8516918420791626,
+    0.7990421056747437,
+    0.024000000208616257
+   ],
+   "tris": 152,
+   "materials": [
+    "leaf_seerose"
+   ]
+  },
+  {
+   "name": "Sumpf_Pilzstumpf_1",
+   "min": [
+    -0.41605931520462036,
+    -0.4388948082923889,
+    -0.5
+   ],
+   "max": [
+    0.4548550844192505,
+    0.44329649209976196,
+    0.8053883910179138
+   ],
+   "tris": 2082,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_planke_dunkel",
+    "sumpf_moos",
+    "pilz_stiel",
+    "pilz_glow"
+   ]
+  },
+  {
+   "name": "Sumpf_Pilzstumpf_2",
+   "min": [
+    -0.4155539572238922,
+    -0.42567920684814453,
+    -0.5
+   ],
+   "max": [
+    0.42760682106018066,
+    0.4029880166053772,
+    0.8405696749687195
+   ],
+   "tris": 2082,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_planke_dunkel",
+    "sumpf_moos",
+    "pilz_stiel",
+    "pilz_glow"
+   ]
+  },
+  {
+   "name": "Sumpf_Wurzel_1",
+   "min": [
+    -0.9216703772544861,
+    -0.9238795638084412,
+    -0.3180501461029053
+   ],
+   "max": [
+    0.8053017854690552,
+    0.9230263829231262,
+    0.46596115827560425
+   ],
+   "tris": 800,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_stein",
+    "sumpf_moos"
+   ]
+  },
+  {
+   "name": "Sumpf_Wurzel_2",
+   "min": [
+    -0.9112272262573242,
+    -0.8191813826560974,
+    -0.31874480843544006
+   ],
+   "max": [
+    0.7321219444274902,
+    0.7423768043518066,
+    0.428566038608551
+   ],
+   "tris": 800,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_stein",
+    "sumpf_moos"
+   ]
+  },
+  {
+   "name": "Sumpf_Frosch",
+   "min": [
+    -0.09258979558944702,
+    -0.10029999166727066,
+    -0.000400003045797348
+   ],
+   "max": [
+    0.09258980304002762,
+    0.0899999812245369,
+    0.13699999451637268
+   ],
+   "tris": 1032,
+   "materials": [
+    "frosch",
+    "frosch_bauch",
+    "frosch_auge"
+   ]
+  },
+  {
+   "name": "Sumpf_Schaedel",
+   "min": [
+    -0.21713097393512726,
+    -0.125,
+    -1.200624942779541
+   ],
+   "max": [
+    0.21079199016094208,
+    0.11024998873472214,
+    1.1797500848770142
+   ],
+   "tris": 1524,
+   "materials": [
+    "sumpf_rinde",
+    "knochen",
+    "augenhoehle",
+    "irrlicht",
+    "sumpf_seil",
+    "leaf_haengemoos"
+   ]
+  },
+  {
+   "name": "Sumpf_Irrlicht",
+   "min": [
+    -0.09200000017881393,
+    -0.06199999898672104,
+    -0.052000001072883606
+   ],
+   "max": [
+    0.10600000619888306,
+    0.08900000154972076,
+    0.11900000274181366
+   ],
+   "tris": 408,
+   "materials": [
+    "irrlicht"
+   ]
+  },
+  {
+   "name": "Sumpf_Haus",
+   "min": [
+    -2.6882848739624023,
+    -3.051854133605957,
+    -1.40402352809906
+   ],
+   "max": [
+    2.678307056427002,
+    2.3265392780303955,
+    5.295845985412598
+   ],
+   "tris": 41626,
+   "materials": [
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_planke_dunkel",
+    "sumpf_seil",
+    "sumpf_planke",
+    "sumpf_wand",
+    "iron",
+    "brass",
+    "fenster_warm",
+    "liq_gift",
+    "glass",
+    "liq_honig",
+    "sumpf_dach",
+    "augenhoehle",
+    "sumpf_stein"
+   ]
+  },
+  {
+   "name": "Sumpf_Nebel",
+   "min": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    8.0,
+    0.0,
+    2.5999999046325684
+   ],
+   "tris": 2,
+   "materials": [
+    "nebel"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "augenhoehle",
+   "tex": "",
+   "normal": "",
+   "color": "#070504",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "brass",
+   "tex": "brass.jpg",
+   "normal": "brass_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.34,
+   "metal": 0.9,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "fenster_warm",
+   "tex": "",
+   "normal": "",
+   "color": "#1c1206",
+   "tint": "",
+   "rough": 0.3,
+   "metal": 0.0,
+   "emit": "#ffa838",
+   "emitTex": false,
+   "power": 1.8,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "frosch",
+   "tex": "",
+   "normal": "",
+   "color": "#458a28",
+   "tint": "",
+   "rough": 0.35,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "frosch_auge",
+   "tex": "",
+   "normal": "",
+   "color": "#100c04",
+   "tint": "",
+   "rough": 0.1,
+   "metal": 0.0,
+   "emit": "#ffc83a",
+   "emitTex": false,
+   "power": 0.7,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "frosch_bauch",
+   "tex": "",
+   "normal": "",
+   "color": "#bcc86c",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "glass",
+   "tex": "",
+   "normal": "",
+   "color": "#4f7f7c",
+   "tint": "",
+   "rough": 0.03,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 0.36
+  },
+  {
+   "name": "himmel_sumpf",
+   "tex": "himmel_sumpf.jpg",
+   "normal": "",
+   "color": "",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": true,
+   "power": 1.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "iron",
+   "tex": "iron.jpg",
+   "normal": "iron_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.45,
+   "metal": 0.55,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "irrlicht",
+   "tex": "",
+   "normal": "",
+   "color": "#0a1a10",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "#a8ffb8",
+   "emitTex": false,
+   "power": 2.2,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "knochen",
+   "tex": "",
+   "normal": "",
+   "color": "#d2c8aa",
+   "tint": "",
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leaf_haengemoos",
+   "tex": "",
+   "normal": "",
+   "color": "#4b6640",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "#2c4432",
+   "emitTex": false,
+   "power": 0.15,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leaf_schilf",
+   "tex": "",
+   "normal": "",
+   "color": "#4f7029",
+   "tint": "",
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leaf_schilf_hell",
+   "tex": "",
+   "normal": "",
+   "color": "#84923c",
+   "tint": "",
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leaf_seerose",
+   "tex": "",
+   "normal": "",
+   "color": "#27602c",
+   "tint": "",
+   "rough": 0.35,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "liq_gift",
+   "tex": "",
+   "normal": "",
+   "color": "#3d7a0c",
+   "tint": "",
+   "rough": 0.12,
+   "metal": 0.0,
+   "emit": "#86e01c",
+   "emitTex": false,
+   "power": 0.8,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "liq_honig",
+   "tex": "",
+   "normal": "",
+   "color": "#9a4e06",
+   "tint": "",
+   "rough": 0.12,
+   "metal": 0.0,
+   "emit": "#ff9418",
+   "emitTex": false,
+   "power": 0.7,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "nebel",
+   "tex": "",
+   "normal": "",
+   "color": "#86b09a",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "pilz_glow",
+   "tex": "",
+   "normal": "",
+   "color": "#0d3d38",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "#2ff0c4",
+   "emitTex": false,
+   "power": 1.5,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "pilz_stiel",
+   "tex": "",
+   "normal": "",
+   "color": "#bfe8d8",
+   "tint": "",
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": "#4fdcb0",
+   "emitTex": false,
+   "power": 0.25,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "rune_gold",
+   "tex": "",
+   "normal": "",
+   "color": "#4a3408",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "#ffbf47",
+   "emitTex": false,
+   "power": 1.3,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_bluete",
+   "tex": "",
+   "normal": "",
+   "color": "#eab8da",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "#c060a0",
+   "emitTex": false,
+   "power": 0.25,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_dach",
+   "tex": "sumpf_planke.jpg",
+   "normal": "sumpf_planke_n.png",
+   "color": "",
+   "tint": "#776394",
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_kolben",
+   "tex": "",
+   "normal": "",
+   "color": "#55331a",
+   "tint": "",
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_moos",
+   "tex": "",
+   "normal": "",
+   "color": "#3e5623",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_planke",
+   "tex": "sumpf_planke.jpg",
+   "normal": "sumpf_planke_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.74,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_planke_dunkel",
+   "tex": "sumpf_planke.jpg",
+   "normal": "sumpf_planke_n.png",
+   "color": "",
+   "tint": "#8f877d",
+   "rough": 0.82,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_rinde",
+   "tex": "sumpf_rinde.jpg",
+   "normal": "sumpf_rinde_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_seil",
+   "tex": "",
+   "normal": "",
+   "color": "#95794a",
+   "tint": "",
+   "rough": 0.95,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_stein",
+   "tex": "stone.jpg",
+   "normal": "stone_n.png",
+   "color": "",
+   "tint": "#7e8c7a",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 0.7,
+   "alpha": 1.0
+  },
+  {
+   "name": "sumpf_wand",
+   "tex": "sumpf_planke.jpg",
+   "normal": "sumpf_planke_n.png",
+   "color": "",
+   "tint": "#c2b294",
+   "rough": 0.85,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "wasser",
+   "tex": "sumpf_wasser.png",
+   "normal": "sumpf_wasser_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.08,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 0.0,
+   "alpha": 1.0
+  }
+ ],
+ "placements": [
+  {
+   "model": "Sumpf_Himmel",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wasser",
+   "pos": [
+    0,
+    -0.5,
+    0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Plattform_Mitte",
+   "pos": [
+    0.0,
+    0,
+    0.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Plattform_Nord",
+   "pos": [
+    0.0,
+    0,
+    5.2
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Plattform_Sued",
+   "pos": [
+    0.0,
+    0,
+    -5.2
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Plattform_West",
+   "pos": [
+    -5.4,
+    0,
+    0.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Plattform_Ost",
+   "pos": [
+    5.4,
+    0,
+    0.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steg_N",
+   "pos": [
+    0.0,
+    -0.004,
+    2.8
+   ],
+   "rotY": 0.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steg_S",
+   "pos": [
+    0.0,
+    -0.004,
+    -2.8
+   ],
+   "rotY": 180.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steg_W",
+   "pos": [
+    -3.1,
+    -0.004,
+    0.0
+   ],
+   "rotY": 270.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steg_O",
+   "pos": [
+    3.1,
+    -0.004,
+    0.0
+   ],
+   "rotY": 90.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steg_NW",
+   "pos": [
+    -3.565,
+    -0.004,
+    3.04
+   ],
+   "rotY": 38.495,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steg_SO",
+   "pos": [
+    3.565,
+    -0.004,
+    -3.04
+   ],
+   "rotY": 218.495,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steinplatte",
+   "pos": [
+    -1.45,
+    0,
+    1.05
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kessel",
+   "pos": [
+    -1.45,
+    0,
+    1.05
+   ],
+   "rotY": 225,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Steinplatte",
+   "pos": [
+    1.45,
+    0,
+    -1.05
+   ],
+   "rotY": 30,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kessel",
+   "pos": [
+    1.45,
+    0,
+    -1.05
+   ],
+   "rotY": 45,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Herd",
+   "pos": [
+    -1.8,
+    0,
+    6.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Herd",
+   "pos": [
+    -0.6,
+    0,
+    6.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Herdplatte",
+   "pos": [
+    -1.2,
+    0,
+    6.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Schneidebrett",
+   "pos": [
+    0.6,
+    0,
+    6.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Schneidebrett",
+   "pos": [
+    1.8,
+    0,
+    6.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Turm_Arbeitsplatte",
+   "pos": [
+    1.2,
+    0,
+    6.0
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Tafelpfosten",
+   "pos": [
+    0,
+    0,
+    6.74
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Bestelltafel",
+   "pos": [
+    -1.23,
+    1.9,
+    6.66
+   ],
+   "rotY": 180,
+   "scale": 0.9,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Bestelltafel",
+   "pos": [
+    1.23,
+    1.9,
+    6.66
+   ],
+   "rotY": 180,
+   "scale": 0.9,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kiste_pilz",
+   "pos": [
+    -6.2,
+    0,
+    0.75
+   ],
+   "rotY": 90,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kiste_kristall",
+   "pos": [
+    -6.2,
+    0,
+    -0.75
+   ],
+   "rotY": 90,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Kiste_kraut",
+   "pos": [
+    6.2,
+    0,
+    0.85
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Flaschenregal",
+   "pos": [
+    6.38,
+    0,
+    -0.68
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Regalwand",
+   "pos": [
+    6.38,
+    0,
+    -0.68
+   ],
+   "rotY": 270,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Abgabe",
+   "pos": [
+    0.0,
+    0,
+    -6.02
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schild",
+   "pos": [
+    0.0,
+    1.85,
+    -6.5
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schildpfosten",
+   "pos": [
+    -0.78,
+    0,
+    -6.52
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schildpfosten",
+   "pos": [
+    0.78,
+    0,
+    -6.52
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Tisch",
+   "pos": [
+    -1.75,
+    0,
+    -5.85
+   ],
+   "rotY": 180,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Boot",
+   "pos": [
+    0.9,
+    -0.54,
+    -7.55
+   ],
+   "rotY": 172,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    -2.3,
+    0,
+    -1.82
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    -2.6253,
+    2.03,
+    -2.1453
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    2.3,
+    0,
+    1.82
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    2.6253,
+    2.03,
+    2.1453
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    -2.62,
+    0,
+    5.9
+   ],
+   "rotY": 0.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    -3.08,
+    2.03,
+    5.9
+   ],
+   "rotY": 0.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    2.62,
+    0,
+    5.9
+   ],
+   "rotY": 180.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    3.08,
+    2.03,
+    5.9
+   ],
+   "rotY": 180.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    -2.55,
+    0,
+    -6.62
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    -2.8753,
+    2.03,
+    -6.9453
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    2.55,
+    0,
+    -6.62
+   ],
+   "rotY": 225.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    2.8753,
+    2.03,
+    -6.9453
+   ],
+   "rotY": 225.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    -6.95,
+    0,
+    -1.75
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    -7.2753,
+    2.03,
+    -2.0753
+   ],
+   "rotY": 315.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    -6.95,
+    0,
+    1.75
+   ],
+   "rotY": 45.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    -7.2753,
+    2.03,
+    2.0753
+   ],
+   "rotY": 45.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    6.95,
+    0,
+    -1.75
+   ],
+   "rotY": 225.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    7.2753,
+    2.03,
+    -2.0753
+   ],
+   "rotY": 225.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Laternenpfahl",
+   "pos": [
+    6.95,
+    0,
+    1.75
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Laterne_2",
+   "pos": [
+    7.2753,
+    2.03,
+    2.0753
+   ],
+   "rotY": 135.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_1",
+   "pos": [
+    -10.8,
+    -0.5,
+    5.0
+   ],
+   "rotY": 45.4,
+   "scale": 1.15,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_2",
+   "pos": [
+    -9.6,
+    -0.5,
+    -7.0
+   ],
+   "rotY": 245.8,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_3",
+   "pos": [
+    -12.8,
+    -0.5,
+    -1.2
+   ],
+   "rotY": 226.0,
+   "scale": 1.3,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_2",
+   "pos": [
+    11.0,
+    -0.5,
+    3.8
+   ],
+   "rotY": 111.6,
+   "scale": 1.1,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_1",
+   "pos": [
+    9.8,
+    -0.5,
+    -7.4
+   ],
+   "rotY": 236.8,
+   "scale": 0.95,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_3",
+   "pos": [
+    13.0,
+    -0.5,
+    -2.0
+   ],
+   "rotY": 87.0,
+   "scale": 1.2,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_3",
+   "pos": [
+    -1.2,
+    -0.5,
+    13.0
+   ],
+   "rotY": 176.6,
+   "scale": 1.1,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_1",
+   "pos": [
+    7.6,
+    -0.5,
+    10.4
+   ],
+   "rotY": 98.0,
+   "scale": 1.25,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_1",
+   "pos": [
+    -2.4,
+    -0.5,
+    -12.2
+   ],
+   "rotY": 63.8,
+   "scale": 0.9,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_2",
+   "pos": [
+    5.0,
+    -0.5,
+    -12.6
+   ],
+   "rotY": 330.8,
+   "scale": 1.15,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_2",
+   "pos": [
+    -14.0,
+    -0.5,
+    9.5
+   ],
+   "rotY": 3.5,
+   "scale": 1.35,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_3",
+   "pos": [
+    13.6,
+    -0.5,
+    9.6
+   ],
+   "rotY": 306.4,
+   "scale": 1.3,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_3",
+   "pos": [
+    -11.6,
+    -0.5,
+    -11.6
+   ],
+   "rotY": 93.6,
+   "scale": 1.1,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_1",
+   "pos": [
+    12.4,
+    -0.5,
+    -11.8
+   ],
+   "rotY": 258.2,
+   "scale": 1.2,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Baum_2",
+   "pos": [
+    -11.0,
+    -0.5,
+    8.0
+   ],
+   "rotY": 89.0,
+   "scale": 0.8,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    -3.25,
+    -0.5,
+    -2.75
+   ],
+   "rotY": 102.5,
+   "scale": 0.9,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    3.2,
+    -0.5,
+    3.15
+   ],
+   "rotY": 267.25,
+   "scale": 0.95,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    -8.0,
+    -0.5,
+    2.9
+   ],
+   "rotY": 25.9,
+   "scale": 1.1,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    -8.3,
+    -0.5,
+    -2.6
+   ],
+   "rotY": 199.5,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    8.2,
+    -0.5,
+    2.5
+   ],
+   "rotY": 152.1,
+   "scale": 1.05,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    8.0,
+    -0.5,
+    -3.4
+   ],
+   "rotY": 318.6,
+   "scale": 0.95,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    -4.0,
+    -0.5,
+    7.5
+   ],
+   "rotY": 20.5,
+   "scale": 1.1,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    3.9,
+    -0.5,
+    7.3
+   ],
+   "rotY": 73.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    -3.6,
+    -0.5,
+    -7.7
+   ],
+   "rotY": 290.5,
+   "scale": 1.05,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    4.1,
+    -0.5,
+    -7.9
+   ],
+   "rotY": 332.4,
+   "scale": 1.1,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    -6.9,
+    -0.5,
+    6.0
+   ],
+   "rotY": 180.3,
+   "scale": 1.25,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    6.9,
+    -0.5,
+    -6.2
+   ],
+   "rotY": 173.5,
+   "scale": 1.2,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_1",
+   "pos": [
+    6.3,
+    -0.5,
+    6.7
+   ],
+   "rotY": 181.6,
+   "scale": 1.1,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schilf_2",
+   "pos": [
+    -7.0,
+    -0.5,
+    -5.8
+   ],
+   "rotY": 169.2,
+   "scale": 1.15,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_1",
+   "pos": [
+    -2.95,
+    -0.5,
+    2.45
+   ],
+   "rotY": 310.1,
+   "scale": 0.9,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_2",
+   "pos": [
+    2.75,
+    -0.5,
+    -2.35
+   ],
+   "rotY": 44.6,
+   "scale": 0.8,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_2",
+   "pos": [
+    -4.6,
+    -0.5,
+    -3.5
+   ],
+   "rotY": 69.9,
+   "scale": 1.15,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_1",
+   "pos": [
+    4.5,
+    -0.5,
+    3.2
+   ],
+   "rotY": 277.3,
+   "scale": 1.1,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_3",
+   "pos": [
+    -1.9,
+    -0.5,
+    -2.9
+   ],
+   "rotY": 198.0,
+   "scale": 0.7,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_3",
+   "pos": [
+    1.85,
+    -0.5,
+    2.85
+   ],
+   "rotY": 158.5,
+   "scale": 0.7,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_3",
+   "pos": [
+    -8.0,
+    -0.5,
+    -0.2
+   ],
+   "rotY": 26.2,
+   "scale": 1.1,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_1",
+   "pos": [
+    8.1,
+    -0.5,
+    0.5
+   ],
+   "rotY": 346.6,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_2",
+   "pos": [
+    1.0,
+    -0.5,
+    8.4
+   ],
+   "rotY": 284.6,
+   "scale": 0.9,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_1",
+   "pos": [
+    2.4,
+    -0.5,
+    -8.9
+   ],
+   "rotY": 200.3,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_3",
+   "pos": [
+    -5.6,
+    -0.5,
+    4.7
+   ],
+   "rotY": 266.7,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Seerosen_3",
+   "pos": [
+    5.6,
+    -0.5,
+    -4.8
+   ],
+   "rotY": 90.4,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_1",
+   "pos": [
+    -3.85,
+    -0.5,
+    5.3
+   ],
+   "rotY": 329.75,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_2",
+   "pos": [
+    4.15,
+    -0.5,
+    -5.6
+   ],
+   "rotY": 33.85,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_2",
+   "pos": [
+    -3.35,
+    -0.5,
+    -5.5
+   ],
+   "rotY": 222.45,
+   "scale": 0.85,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_1",
+   "pos": [
+    3.35,
+    -0.5,
+    5.75
+   ],
+   "rotY": 140.3,
+   "scale": 0.85,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_1",
+   "pos": [
+    -8.35,
+    -0.5,
+    1.2
+   ],
+   "rotY": 181.15,
+   "scale": 1.1,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_2",
+   "pos": [
+    8.45,
+    -0.5,
+    -1.35
+   ],
+   "rotY": 179.5,
+   "scale": 1.1,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Pilzstumpf_2",
+   "pos": [
+    3.0,
+    -0.5,
+    9.0
+   ],
+   "rotY": 168.0,
+   "scale": 1.15,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wurzel_1",
+   "pos": [
+    -7.4,
+    -0.5,
+    -3.9
+   ],
+   "rotY": 168.7,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wurzel_2",
+   "pos": [
+    7.5,
+    -0.5,
+    4.2
+   ],
+   "rotY": 197.1,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wurzel_2",
+   "pos": [
+    -1.9,
+    -0.5,
+    9.3
+   ],
+   "rotY": 84.8,
+   "scale": 1.2,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wurzel_1",
+   "pos": [
+    5.4,
+    -0.5,
+    -9.2
+   ],
+   "rotY": 343.0,
+   "scale": 1.1,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wurzel_1",
+   "pos": [
+    -10.0,
+    -0.5,
+    1.8
+   ],
+   "rotY": 193.4,
+   "scale": 1.3,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Wurzel_2",
+   "pos": [
+    10.2,
+    -0.5,
+    -3.6
+   ],
+   "rotY": 147.0,
+   "scale": 1.3,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Frosch",
+   "pos": [
+    -2.9,
+    -0.485,
+    2.5
+   ],
+   "rotY": 140,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Frosch",
+   "pos": [
+    4.55,
+    -0.485,
+    3.15
+   ],
+   "rotY": 230,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schaedel",
+   "pos": [
+    -2.85,
+    0,
+    -6.35
+   ],
+   "rotY": 20,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Schaedel",
+   "pos": [
+    2.8,
+    0,
+    3.75
+   ],
+   "rotY": 205,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    -3.6,
+    0.65,
+    2.9
+   ],
+   "rotY": 0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    3.7,
+    0.75,
+    -2.7
+   ],
+   "rotY": 71,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    -7.9,
+    1.0,
+    -4.2
+   ],
+   "rotY": 142,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    8.3,
+    0.9,
+    4.7
+   ],
+   "rotY": 213,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    1.2,
+    1.2,
+    8.2
+   ],
+   "rotY": 284,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    -4.8,
+    0.8,
+    -6.8
+   ],
+   "rotY": 355,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Irrlicht",
+   "pos": [
+    -9.2,
+    1.4,
+    6.4
+   ],
+   "rotY": 426,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": true
+  },
+  {
+   "model": "Sumpf_Haus",
+   "pos": [
+    -6.3,
+    0.0,
+    9.8
+   ],
+   "rotY": 147.265,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    15.1613,
+    -0.65,
+    3.2226
+   ],
+   "rotY": 258.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    9.5428,
+    -0.65,
+    12.2142
+   ],
+   "rotY": 218.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    -0.5409,
+    -0.65,
+    15.4906
+   ],
+   "rotY": 178.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    -10.3715,
+    -0.65,
+    11.5187
+   ],
+   "rotY": 138.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    -15.3492,
+    -0.65,
+    2.1572
+   ],
+   "rotY": 98.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    -13.1447,
+    -0.65,
+    -8.2137
+   ],
+   "rotY": 58.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    -4.7898,
+    -0.65,
+    -14.7414
+   ],
+   "rotY": 18.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    5.8064,
+    -0.65,
+    -14.3713
+   ],
+   "rotY": 338.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Nebel",
+   "pos": [
+    13.6857,
+    -0.65,
+    -7.2768
+   ],
+   "rotY": 298.0,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    -6.3,
+    0,
+    -1.584
+   ],
+   "rotY": 37.762,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    6.4,
+    0,
+    -1.518
+   ],
+   "rotY": 100.419,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  },
+  {
+   "model": "Kerzen",
+   "pos": [
+    -6.0,
+    0,
+    1.584
+   ],
+   "rotY": 151.333,
+   "scale": 1.0,
+   "shadow": false,
+   "floating": false
+  }
+ ]
+}

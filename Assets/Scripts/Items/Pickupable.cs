@@ -36,6 +36,7 @@ public class Pickupable : NetworkBehaviour
     bool localHeld;
     float cookTimer;
     float portalReady;
+    float baseAngularDamping;
     readonly List<Material> tinted = new List<Material>();
     readonly List<Color> tintedBase = new List<Color>();
     Vector3 baseScale;
@@ -43,6 +44,7 @@ public class Pickupable : NetworkBehaviour
     void Awake()
     {
         Body = GetComponent<Rigidbody>();
+        baseAngularDamping = Body.angularDamping;
         colliders = GetComponentsInChildren<Collider>();
         if (IsIngredient)
         {
@@ -171,10 +173,27 @@ public class Pickupable : NetworkBehaviour
         Refresh();
         if (!Body.isKinematic)
         {
+            Body.angularDamping = SoftLanding ? 5f : baseAngularDamping;
             Body.linearVelocity = velocity;
             Body.angularVelocity = Vector3.zero;
         }
         ReleaseRpc();
+    }
+
+    static bool SoftLanding => Maps.Current != null && Maps.Current.softLanding;
+
+    // Auf schmalen Stegen beim Aufkommen abbremsen, damit nicht alles gleich ins Moor rollt
+    void OnCollisionEnter(Collision collision)
+    {
+        if (!IsSpawned || !IsOwner || localHeld || Body.isKinematic || !SoftLanding) return;
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y < 0.7f) continue;
+            var v = Body.linearVelocity;
+            Body.linearVelocity = new Vector3(v.x * 0.2f, v.y, v.z * 0.2f);
+            Body.angularVelocity *= 0.2f;
+            return;
+        }
     }
 
     // Durch ein Portal fliegen. Nur wer das Item gerade bewegt (Owner), setzt es um.
@@ -214,7 +233,7 @@ public class Pickupable : NetworkBehaviour
     // ----- Server -----
     void FixedUpdate()
     {
-        if (!IsSpawned || !IsServer || IsHeld || itemName != "Pilze") return;
+        if (!IsSpawned || !IsServer || IsHeld || SankInWater() || itemName != "Pilze") return;
         if (state.Value != IngredientState.Roh && state.Value != IngredientState.Gebraten) return;
         var st = StationBelow();
         if (st == null || st.type != StationType.Herd) return;
@@ -229,6 +248,17 @@ public class Pickupable : NetworkBehaviour
         {
             state.Value = IngredientState.Verbrannt;
         }
+    }
+
+    // Ins Moor gefallen: weg damit
+    bool SankInWater()
+    {
+        var map = Maps.Current;
+        if (map == null || !map.water || transform.position.y > map.waterLevel - 0.15f) return false;
+        if (GameManager.Instance != null)
+            GameManager.Instance.Splash(new Vector3(transform.position.x, map.waterLevel, transform.position.z));
+        NetworkObject.Despawn(true);
+        return true;
     }
 
     [Rpc(SendTo.Server)]
