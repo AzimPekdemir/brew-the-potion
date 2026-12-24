@@ -90,6 +90,7 @@ public static class BrewGameplaySetup
         EditorSceneManager.MarkSceneDirty(gmGo.scene);
         EditorSceneManager.SaveOpenScenes();
         Debug.Log("Brew The Potion: Gameplay eingerichtet.");
+        BrewHutBuilder.ApplyIfPresent();
     }
 
     static TextMesh MakeText(GameObject go, string text, float size)

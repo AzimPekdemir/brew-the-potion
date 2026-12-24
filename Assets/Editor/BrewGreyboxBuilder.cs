@@ -53,6 +53,7 @@ public static class BrewGreyboxBuilder
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
         Debug.Log("Brew The Potion: Greybox Level 1 gebaut.");
+        BrewHutBuilder.ApplyIfPresent();
     }
 
     // ---------- Raum ----------

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -14,6 +15,10 @@ public class Pickupable : NetworkBehaviour
     public float burnTime = 7f;     // gebraten -> verbrannt
     public float chopPerPress = 0.2f;
 
+    // Setzt "Hütte einrichten": Modell ganz und gehackt
+    public GameObject wholeVisual;
+    public GameObject choppedVisual;
+
     public readonly NetworkVariable<ulong> holder = new NetworkVariable<ulong>(NoHolder);
     public readonly NetworkVariable<IngredientState> state = new NetworkVariable<IngredientState>(IngredientState.Roh);
     public readonly NetworkVariable<float> chopProgress = new NetworkVariable<float>(0f);
@@ -29,19 +34,22 @@ public class Pickupable : NetworkBehaviour
     Transform followTarget;
     bool localHeld;
     float cookTimer;
-    Renderer rend;
-    Color baseColor = Color.white;
+    readonly List<Material> tinted = new List<Material>();
+    readonly List<Color> tintedBase = new List<Color>();
     Vector3 baseScale;
 
     void Awake()
     {
         Body = GetComponent<Rigidbody>();
         colliders = GetComponentsInChildren<Collider>();
-        rend = GetComponentInChildren<Renderer>();
-        if (rend != null)
+        if (IsIngredient)
         {
-            var m = rend.material;
-            baseColor = m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor") : m.color;
+            foreach (var r in GetComponentsInChildren<Renderer>(true))
+                foreach (var m in r.materials)
+                {
+                    tinted.Add(m);
+                    tintedBase.Add(m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor") : m.color);
+                }
         }
         baseScale = transform.localScale;
         if (GetComponent<ItemFeedback>() == null) gameObject.AddComponent<ItemFeedback>();
@@ -64,6 +72,12 @@ public class Pickupable : NetworkBehaviour
         state.OnValueChanged -= OnVisualChanged;
         chopProgress.OnValueChanged -= OnChopChanged;
         if (IsServer && NetworkManager != null) NetworkManager.OnClientDisconnectCallback -= OnClientDisconnected;
+    }
+
+    public override void OnDestroy()
+    {
+        foreach (var m in tinted) Destroy(m);
+        base.OnDestroy();
     }
 
     public override void OnGainedOwnership() => Refresh();
@@ -91,14 +105,24 @@ public class Pickupable : NetworkBehaviour
 
     void UpdateVisual()
     {
-        if (!IsIngredient || rend == null) return;
-        Color c = baseColor;
-        if (state.Value == IngredientState.Gebraten) c = Color.Lerp(baseColor, new Color(0.45f, 0.22f, 0.05f), 0.6f);
-        else if (state.Value == IngredientState.Verbrannt) c = new Color(0.08f, 0.07f, 0.06f);
-        var m = rend.material;
-        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c); else m.color = c;
+        if (!IsIngredient) return;
+        for (int i = 0; i < tinted.Count; i++)
+        {
+            Color c = tintedBase[i];
+            if (state.Value == IngredientState.Gebraten) c = Color.Lerp(c, new Color(0.45f, 0.22f, 0.05f), 0.6f);
+            else if (state.Value == IngredientState.Verbrannt) c = new Color(0.08f, 0.07f, 0.06f);
+            var m = tinted[i];
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c); else m.color = c;
+        }
 
-        float f = state.Value == IngredientState.Geschnitten ? 0.4f : 1f - 0.5f * chopProgress.Value;
+        bool chopped = state.Value == IngredientState.Geschnitten;
+        bool swap = wholeVisual != null && choppedVisual != null;
+        if (swap)
+        {
+            wholeVisual.SetActive(!chopped);
+            choppedVisual.SetActive(chopped);
+        }
+        float f = chopped ? (swap ? 1f : 0.4f) : 1f - 0.5f * chopProgress.Value;
         transform.localScale = new Vector3(baseScale.x * (2f - f), baseScale.y * f, baseScale.z * (2f - f));
     }
 
@@ -161,8 +185,10 @@ public class Pickupable : NetworkBehaviour
     {
         get
         {
-            var r = GetComponentInChildren<Renderer>();
-            return r != null ? r.bounds.extents.y : 0.1f;
+            float bottom = float.MaxValue;
+            foreach (var r in GetComponentsInChildren<Renderer>())
+                bottom = Mathf.Min(bottom, r.bounds.min.y);
+            return bottom < float.MaxValue ? transform.position.y - bottom : 0.1f;
         }
     }
 

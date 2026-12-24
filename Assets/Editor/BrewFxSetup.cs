@@ -34,6 +34,9 @@ public static class BrewFxSetup
         }
         liquid.SetColor("_BaseColor", new Color(0.35f, 0.42f, 0.3f));
         liquid.SetFloat("_Smoothness", 0.85f);
+        liquid.EnableKeyword("_EMISSION"); // der Kessel setzt im Spiel eine Leuchtfarbe
+        liquid.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        liquid.SetColor("_EmissionColor", Color.black);
         EditorUtility.SetDirty(liquid);
 
         AssetDatabase.SaveAssets();

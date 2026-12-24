@@ -95,6 +95,7 @@ public static class BrewNetworkSetup
         EditorSceneManager.MarkSceneDirty(nmGo.scene);
         EditorSceneManager.SaveOpenScenes();
         Debug.Log("Brew The Potion: Multiplayer eingerichtet.");
+        BrewHutBuilder.ApplyIfPresent();
     }
 
     [MenuItem("Brew The Potion/Netzwerk-Prefabs aufräumen")]
