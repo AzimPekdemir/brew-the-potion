@@ -27,6 +27,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: soot
+    second: {fileID: 2100000, guid: 269841092ce9d4917a9ca1b51b542b9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: steel
     second: {fileID: 2100000, guid: 169dabe3cb12c456f86e5c3e935b97c3, type: 2}
   - first:
@@ -34,6 +39,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: wood
     second: {fileID: 2100000, guid: 4a1e41e27c50b462c8af5d706dccbc07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_board
+    second: {fileID: 2100000, guid: a0f1cceae08784e7d9cfb5fb87343f3d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

@@ -56,6 +56,7 @@ public static class BrewHutBuilder
         var solids = PlaceModels(data, root);
         HideGreybox(greybox);
         Colliders(root, solids);
+        Boards(data, root);
         Lights(data, root, greybox);
         var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
         var textMat = TextMaterial(font);
@@ -272,6 +273,22 @@ public static class BrewHutBuilder
         for (int i = 0; i < solids.Count; i++) Box(group, "Deko_" + i, solids[i].center, solids[i].size);
         Box(group, "Decke", new Vector3(0f, 3.1f, 0f), new Vector3(14.6f, 0.2f, 10.6f));
         Box(group, "Fenster_hinten", new Vector3(4.5f, 1.5f, -5.4f), new Vector3(2.4f, 1.6f, 0.1f));
+    }
+
+    // Die Bretter liegen 4,5 cm über der Theke: eigene Ablagefläche, damit nichts im Holz steckt
+    static void Boards(HutData data, GameObject root)
+    {
+        var group = root.transform.Find("Collider").gameObject;
+        int number = 0;
+        foreach (var p in data.placements)
+        {
+            if (p.model != "Schneidebrett") continue;
+            var rotation = Quaternion.Euler(0f, 180f - p.rz, 0f);
+            var go = Child(group, "Brett_" + (++number));
+            go.transform.SetPositionAndRotation(V(p.pos) + rotation * new Vector3(0.04f, 0.9225f, 0.04f), rotation);
+            go.AddComponent<BoxCollider>().size = new Vector3(0.56f, 0.045f, 0.4f);
+            go.AddComponent<StationMarker>().type = StationType.Schneidebrett;
+        }
     }
 
     static void Box(GameObject parent, string name, Vector3 center, Vector3 size)

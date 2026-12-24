@@ -297,18 +297,17 @@
    "max": [
     0.6150000095367432,
     0.44749999046325684,
-    0.9289999604225159
+    0.9494999647140503
    ],
-   "tris": 3118,
+   "tris": 3810,
    "materials": [
     "wood",
     "wood_dark",
     "brass",
     "iron",
-    "wood_light",
-    "steel",
-    "leaf_dark",
-    "leaf"
+    "wood_board",
+    "soot",
+    "steel"
    ]
   },
   {
@@ -2124,6 +2123,20 @@
    "color": "",
    "tint": "",
    "rough": 0.5,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "wood_board",
+   "tex": "wood_light.jpg",
+   "normal": "wood_light_n.png",
+   "color": "",
+   "tint": "#e6d8c4",
+   "rough": 0.55,
    "metal": 0.0,
    "emit": "",
    "emitTex": false,
