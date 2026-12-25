@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 // Platzhalter-HUD: Zeit, Punkte, Bestellungen, Meldungen. Host startet die Runde mit Enter.
 public class GameHUD : MonoBehaviour
 {
-    GUIStyle big, normal, small, box, sub;
+    GUIStyle big, sub;
+    OrderCards cards;
     bool alone;
 
     static Color flashColor;
@@ -24,9 +25,15 @@ public class GameHUD : MonoBehaviour
         flashUntil = Time.time + duration;
     }
 
+    // Ohne Domain Reload bliebe der Blitz sonst im Editor bis in den nächsten Start hängen
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => flashUntil = 0f;
+
     void Update()
     {
         var gm = GameManager.Instance;
+        if (cards == null && gm != null && gm.IsSpawned) cards = OrderCards.Create();
+        cards?.Show(gm);
         if (gm == null || !gm.IsSpawned) { tracking = false; return; }
         UpdateSounds(gm);
         alone = gm.phase.Value != GameManager.Phase.Laeuft && PlayerNetwork.Alone;
@@ -35,6 +42,8 @@ public class GameHUD : MonoBehaviour
         if (kb != null && kb.enterKey.wasPressedThisFrame && gm.phase.Value != GameManager.Phase.Laeuft)
             gm.StartRoundRpc();
     }
+
+    void OnDestroy() => cards?.Destroy();
 
     void UpdateSounds(GameManager gm)
     {
@@ -105,25 +114,6 @@ public class GameHUD : MonoBehaviour
             GUI.Label(new Rect(w / 2f - 380, 50, 760, 70), line, sub);
         }
 
-        // Rechts: Bestellungen
-        if (gm.phase.Value == GameManager.Phase.Laeuft)
-        {
-            float y = 60;
-            foreach (var o in gm.orders)
-            {
-                var r = Recipes.All[o.recipe];
-                int secs = Mathf.CeilToInt((float)System.Math.Max(0, o.expires - gm.Now));
-                var prev = GUI.color;
-                bool blink = secs <= 10 && Mathf.Repeat(Time.time, 0.6f) < 0.3f;
-                GUI.color = blink ? new Color(1f, 0.3f, 0.3f) : secs <= 15 ? new Color(1f, 0.55f, 0.5f) : Color.white;
-                GUI.Box(new Rect(w - 330, y, 310, 62), GUIContent.none, box);
-                GUI.Label(new Rect(w - 320, y + 4, 290, 26), $"{r.name}   {secs}s", normal);
-                GUI.Label(new Rect(w - 320, y + 32, 290, 24), r.IngredientList, small);
-                GUI.color = prev;
-                y += 68;
-            }
-        }
-
         // Mitte: Meldung
         if (!string.IsNullOrEmpty(gm.Message) && Time.time < gm.MessageUntil)
             GUI.Label(new Rect(0, Screen.height * 0.3f, w, 50), gm.Message, big);
@@ -144,11 +134,6 @@ public class GameHUD : MonoBehaviour
         if (big != null) return;
         big = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
         big.normal.textColor = Color.white;
-        normal = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
-        normal.normal.textColor = Color.white;
-        small = new GUIStyle(GUI.skin.label) { fontSize = 14 };
-        small.normal.textColor = new Color(0.9f, 0.9f, 0.9f);
-        box = new GUIStyle(GUI.skin.box);
         sub = new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.UpperCenter, wordWrap = true };
         sub.normal.textColor = new Color(0.9f, 0.9f, 0.9f);
     }

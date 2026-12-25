@@ -18,6 +18,8 @@ public class KesselStation : NetworkBehaviour
     public readonly NetworkVariable<double> brewDone = new NetworkVariable<double>(0);
     public readonly NetworkVariable<int> result = new NetworkVariable<int>(PotionBottle.Empty);
 
+    KesselIcons icons;
+
     void Awake()
     {
         if (GetComponent<KesselFeedback>() == null) gameObject.AddComponent<KesselFeedback>();
@@ -41,7 +43,10 @@ public class KesselStation : NetworkBehaviour
     {
         if (!IsSpawned) return;
         if (IsServer) ServerTick();
-        if (label != null) label.text = BuildLabel();
+        if (label == null) return;
+        if (icons == null) icons = KesselIcons.On(label);
+        label.text = BuildLabel();
+        icons.Show(contents, kesselState.Value != KesselState.Fertig);
     }
 
     void ServerTick()
@@ -101,23 +106,16 @@ public class KesselStation : NetworkBehaviour
         {
             case KesselState.Braut:
                 double left = brewDone.Value - NetworkManager.ServerTime.Time;
-                return "Braut... " + Mathf.CeilToInt((float)System.Math.Max(0, left)) + "s\n" + ContentText();
+                return "Braut... " + Mathf.CeilToInt((float)System.Math.Max(0, left)) + "s";
             case KesselState.Fertig:
                 return result.Value >= 0
                     ? Recipes.Name(result.Value) + "\nmit Flasche abfuellen"
                     : "Matsch!\nmit leerer Hand auskippen";
             default:
                 if (contents.Count == 0) return "Kessel 0/" + maxIngredients;
-                string text = "Kessel " + contents.Count + "/" + maxIngredients + "\n" + ContentText();
+                string text = "Kessel " + contents.Count + "/" + maxIngredients;
                 if (!Recipes.CanStillMatch(ContentList())) text += "\npasst zu keinem Rezept!\nmit leerer Hand auskippen";
                 return text;
         }
-    }
-
-    string ContentText()
-    {
-        var parts = new List<string>();
-        foreach (var c in contents) parts.Add(Ingredients.Describe(c));
-        return string.Join("\n", parts);
     }
 }

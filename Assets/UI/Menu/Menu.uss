@@ -243,3 +243,60 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* Bestellungen im Spiel, oben rechts (OrderCards) */
+.orders {
+    position: absolute;
+    top: 64px;
+    right: 24px;
+    width: 300px;
+}
+
+.order {
+    background-color: rgb(24, 18, 14); /* deckend: sonst scheint die Schrift der Rezepttafel durch */
+    border-width: 1px;
+    border-color: var(--c-line);
+    border-radius: 8px;
+    padding: 4px 12px 10px 12px;
+    margin-bottom: 8px;
+}
+
+.order__head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order__name {
+    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglishSC_400Regular.ttf");
+    font-size: 26px;
+}
+
+.order__time {
+    -unity-font: url("project://database/Assets/UI/Fonts/Inter_600SemiBold.ttf");
+    font-size: 19px;
+}
+
+.order__icons {
+    flex-direction: row;
+}
+
+.order__icon {
+    width: 72px;
+    height: 72px;
+    margin-right: 9px;
+}
+
+.order--late .order__name,
+.order--late .order__time {
+    color: rgb(255, 140, 120);
+}
+
+.order--blink {
+    border-color: rgb(255, 70, 60);
+}
+
+.order--blink .order__name,
+.order--blink .order__time {
+    color: rgb(255, 70, 60);
+}

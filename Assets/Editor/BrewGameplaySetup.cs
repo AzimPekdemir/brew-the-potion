@@ -68,11 +68,14 @@ public static class BrewGameplaySetup
             }
             rt.transform.position = tafel.transform.position + new Vector3(0.08f, 0f, 0f);
             rt.transform.rotation = Quaternion.LookRotation(Vector3.left);
-            string text = "";
-            foreach (var r in Recipes.All) text += r.name + ":\n  " + r.IngredientList + "\n";
-            var tm = MakeText(rt, text.TrimEnd(), 0.018f);
-            tm.anchor = TextAnchor.MiddleCenter;
-            tm.alignment = TextAlignment.Left;
+            if (rt.transform.childCount == 0) // sonst hängt dort schon die Tafel mit Bildern
+            {
+                string text = "";
+                foreach (var r in Recipes.All) text += r.name + ":\n  " + r.IngredientList + "\n";
+                var tm = MakeText(rt, text.TrimEnd(), 0.018f);
+                tm.anchor = TextAnchor.MiddleCenter;
+                tm.alignment = TextAlignment.Left;
+            }
         }
 
         // GameManager

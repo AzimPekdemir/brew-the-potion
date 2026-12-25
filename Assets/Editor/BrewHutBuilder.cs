@@ -24,6 +24,7 @@ public static class BrewHutBuilder
     const string DataPath = Folder + "/hut.json";
     const string RootName = "Huette_Optik";
     const string FontPath = "Assets/UI/Fonts/IMFellEnglishSC_400Regular.ttf";
+    const string IconFolder = "Assets/Resources/Icons";
 
     internal static readonly Color Cream = new Color(0.91f, 0.89f, 0.81f);
 
@@ -456,23 +457,109 @@ public static class BrewHutBuilder
         }
     }
 
-    // Alle Rezepte, eingepasst in die freie Fläche zwischen den Zetteln
+    // Alle Rezepte auf der freien Fläche zwischen den Zetteln: links der Trank, rechts die Zutaten als Bilder
     internal static void RecipeBoard(GameObject board, Font font, Material material, float width, float height)
     {
-        var lines = new StringBuilder("<size=84>Rezepte</size>\n");
-        foreach (var r in Recipes.All)
-            lines.Append("\n<size=62>").Append(r.name).Append("</size>\n<size=46><color=#c8bca4>")
-                 .Append(Wrap(r.IngredientList, 30)).Append("</color></size>");
-        var tm = Write(board, font, material, lines.ToString(), 0.016f, Cream);
-        var size = board.GetComponent<MeshRenderer>().localBounds.size;
-        if (size.x > 0f && size.y > 0f) tm.characterSize *= Mathf.Min(1f, width / size.x, height / size.y);
+        // Alten Inhalt weg (früher eine einzige Textfläche auf der Tafel selbst)
+        if (board.TryGetComponent<TextMesh>(out var oldText)) Object.DestroyImmediate(oldText);
+        if (board.TryGetComponent<FontAtlasSync>(out var oldSync)) Object.DestroyImmediate(oldSync);
+        if (board.TryGetComponent<MeshRenderer>(out var oldRenderer)) Object.DestroyImmediate(oldRenderer);
+        for (int i = board.transform.childCount - 1; i >= 0; i--)
+            Object.DestroyImmediate(board.transform.GetChild(i).gameObject);
+
+        float titleHeight = height * 0.15f;
+        float row = (height - titleHeight) / Recipes.All.Length;
+        float icon = Mathf.Min(row * 0.95f, width * 0.14f);
+        float step = icon * 1.04f;
+        float iconsLeft = width / 2f - 3f * step;
+
+        var title = Child(board, "Titel");
+        title.transform.localPosition = new Vector3(0f, height / 2f - titleHeight / 2f, 0f);
+        Fit(Write(title, font, material, "Rezepte", 0.019f, Cream), width, titleHeight);
+
+        for (int r = 0; r < Recipes.All.Length; r++)
+        {
+            var recipe = Recipes.All[r];
+            float y = height / 2f - titleHeight - row * (r + 0.5f);
+            var name = Child(board, "Trank_" + (r + 1));
+            name.transform.localPosition = new Vector3(-width / 2f, y, 0f);
+            var text = Write(name, font, material, recipe.name, 0.0135f, Cream);
+            text.anchor = TextAnchor.MiddleLeft;
+            Fit(text, iconsLeft + width / 2f - icon * 0.2f, row);
+
+            for (int i = 0; i < recipe.codes.Length; i++)
+                Picture(board, recipe.codes[i], new Vector3(iconsLeft + step * (i + 0.5f), y, 0f), icon);
+        }
     }
 
-    static string Wrap(string text, int max)
+    // Schrift verkleinern, falls sie nicht in das Feld passt
+    static void Fit(TextMesh text, float width, float height)
     {
-        if (text.Length <= max) return text;
-        int cut = text.LastIndexOf(", ", max, StringComparison.Ordinal);
-        return cut < 0 ? text : text.Substring(0, cut + 1) + "\n" + text.Substring(cut + 2);
+        var size = text.GetComponent<MeshRenderer>().localBounds.size;
+        if (size.x > 0f && size.y > 0f) text.characterSize *= Mathf.Min(1f, width / size.x, height / size.y);
+    }
+
+    static void Picture(GameObject parent, int code, Vector3 local, float size)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        go.name = IngredientIcons.Name(code);
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.transform.SetParent(parent.transform, false);
+        go.transform.localPosition = local;
+        go.transform.localScale = new Vector3(size, size, 1f);
+        var r = go.GetComponent<MeshRenderer>();
+        r.sharedMaterial = IconMaterial(code);
+        r.shadowCastingMode = ShadowCastingMode.Off;
+        r.receiveShadows = false;
+    }
+
+    // Bild und Material zu einer Zutat; das Bild wird dabei passend importiert
+    static Material IconMaterial(int code)
+    {
+        string path = IconFolder + "/" + IngredientIcons.Name(code);
+        var imp = AssetImporter.GetAtPath(path + ".png") as TextureImporter;
+        if (imp == null) { Debug.LogWarning("Brew The Potion: Bild fehlt: " + path + ".png"); return null; }
+        if (!imp.alphaIsTransparency || imp.wrapMode != TextureWrapMode.Clamp || imp.maxTextureSize != 256 ||
+            imp.textureCompression != TextureImporterCompression.CompressedHQ)
+        {
+            imp.alphaIsTransparency = true;
+            imp.wrapMode = TextureWrapMode.Clamp;
+            imp.filterMode = FilterMode.Trilinear;
+            imp.maxTextureSize = 256;
+            imp.textureCompression = TextureImporterCompression.CompressedHQ;
+            imp.SaveAndReimport();
+        }
+        var m = GetMaterial(path + ".mat", Shader.Find("BrewThePotion/Icon"));
+        m.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(path + ".png");
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    // Nur die Rezepttafeln aller Maps neu, ohne Hütte und Maps neu aufzubauen
+    [MenuItem("Brew The Potion/Rezepttafeln neu aufbauen")]
+    public static int RebuildRecipeBoards()
+    {
+        // Auch die Bilder, die nur am Kessel vorkommen (roh, verbrannt), brauchen ein Material
+        foreach (var code in IngredientIcons.Codes) IconMaterial(code);
+        var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
+        var material = TextMaterial(font);
+        int done = 0;
+        foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (t == null) continue;
+            var size = t.name == "Rezepte_Text" ? new Vector2(1.42f, 1f)
+                     : t.name.StartsWith("Turm_Rezepte") ? new Vector2(1.3f, 0.92f)
+                     : t.name.StartsWith("Sumpf_Rezepte") ? new Vector2(1.27f, 0.9f) : Vector2.zero;
+            if (size == Vector2.zero) continue;
+            RecipeBoard(t.gameObject, font, material, size.x, size.y);
+            done++;
+        }
+        var scene = EditorSceneManager.GetActiveScene();
+        EditorSceneManager.MarkSceneDirty(scene);
+        AssetDatabase.SaveAssets();
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("Brew The Potion: " + done + " Rezepttafeln mit Bildern.");
+        return done;
     }
 
     // ---------- Kessel ----------
