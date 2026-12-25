@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Platzhalter-HUD: Zeit, Punkte, Bestellungen, Meldungen. Host startet die Runde mit Enter.
+// Verbindet die Anzeige (RoundHud, OrderCards) mit der Runde, spielt die Rundentöne und färbt bei
+// Strafen kurz den Bildschirm. Der Host startet die Runde mit Enter.
 public class GameHUD : MonoBehaviour
 {
-    GUIStyle big, sub;
     OrderCards cards;
-    bool alone;
+    RoundHud hud;
 
     static Color flashColor;
     static float flashUntil, flashDuration = 1f;
@@ -32,18 +32,24 @@ public class GameHUD : MonoBehaviour
     void Update()
     {
         var gm = GameManager.Instance;
-        if (cards == null && gm != null && gm.IsSpawned) cards = OrderCards.Create();
+        bool running = gm != null && gm.IsSpawned;
+        if (running && cards == null) cards = OrderCards.Create();
+        if (running && hud == null) hud = RoundHud.Create();
         cards?.Show(gm);
-        if (gm == null || !gm.IsSpawned) { tracking = false; return; }
+        hud?.Show(gm, running && gm.phase.Value == GameManager.Phase.Warten && PlayerNetwork.Alone);
+        if (!running) { tracking = false; return; }
         UpdateSounds(gm);
-        alone = gm.phase.Value != GameManager.Phase.Laeuft && PlayerNetwork.Alone;
         if (!gm.IsServer) return;
         var kb = Keyboard.current;
-        if (kb != null && kb.enterKey.wasPressedThisFrame && gm.phase.Value != GameManager.Phase.Laeuft)
+        if (kb != null && kb.enterKey.wasPressedThisFrame && gm.phase.Value != GameManager.Phase.Laeuft && !MenuController.IsOpen)
             gm.StartRoundRpc();
     }
 
-    void OnDestroy() => cards?.Destroy();
+    void OnDestroy()
+    {
+        cards?.Destroy();
+        hud?.Destroy();
+    }
 
     void UpdateSounds(GameManager gm)
     {
@@ -60,7 +66,8 @@ public class GameHUD : MonoBehaviour
         if (phase != lastPhase)
         {
             if (phase == GameManager.Phase.Laeuft) { Sfx.Play2D("runde_start", 0.8f); knownOrders.Clear(); lastTickSecond = -1; }
-            else if (phase == GameManager.Phase.Ende) Sfx.Play2D(gm.delivered.Value >= gm.target ? "runde_gewonnen" : "runde_verloren", 0.9f);
+            else if (phase == GameManager.Phase.Ende)
+                Sfx.Play2D(GameManager.Stars(gm.delivered.Value, gm.target) > 0 ? "runde_gewonnen" : "runde_verloren", 0.9f);
             lastPhase = phase;
         }
         if (phase != GameManager.Phase.Laeuft) return;
@@ -78,48 +85,8 @@ public class GameHUD : MonoBehaviour
         }
     }
 
+    // Strafen-Blitz über allem, auch über der Anzeige
     void OnGUI()
-    {
-        DrawFlash();
-        var gm = GameManager.Instance;
-        if (gm == null || !gm.IsSpawned || MenuController.IsOpen) return; // Pausemenü bleibt frei
-        InitStyles();
-
-        float w = Screen.width;
-
-        // Oben Mitte: Status
-        string top;
-        switch (gm.phase.Value)
-        {
-            case GameManager.Phase.Laeuft:
-                double left = System.Math.Max(0, gm.roundEnd.Value - gm.Now);
-                int s = Mathf.CeilToInt((float)left);
-                top = $"{s / 60}:{s % 60:00}     Traenke {gm.delivered.Value}/{gm.target}     Verpasst {gm.missed.Value}";
-                break;
-            case GameManager.Phase.Ende:
-                top = $"Ende: {gm.delivered.Value}/{gm.target} Traenke" + (gm.IsServer ? "   (Enter = nochmal)" : "");
-                break;
-            default:
-                top = gm.IsServer ? "Enter = Runde starten" : "Warte auf den Host...";
-                break;
-        }
-        GUI.Label(new Rect(0, 12, w, 40), top, big);
-
-        // Darunter vor der Runde: welche Map und was ist hier anders
-        var map = Maps.Current;
-        if (map != null && gm.phase.Value != GameManager.Phase.Laeuft)
-        {
-            string line = map.title + ": " + map.hint;
-            if (alone && !string.IsNullOrEmpty(map.soloHint)) line += "\n" + map.soloHint;
-            GUI.Label(new Rect(w / 2f - 380, 50, 760, 70), line, sub);
-        }
-
-        // Mitte: Meldung
-        if (!string.IsNullOrEmpty(gm.Message) && Time.time < gm.MessageUntil)
-            GUI.Label(new Rect(0, Screen.height * 0.3f, w, 50), gm.Message, big);
-    }
-
-    static void DrawFlash()
     {
         if (Time.time >= flashUntil) return;
         float a = (flashUntil - Time.time) / flashDuration * 0.35f;
@@ -127,14 +94,5 @@ public class GameHUD : MonoBehaviour
         GUI.color = new Color(flashColor.r, flashColor.g, flashColor.b, a);
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
         GUI.color = prev;
-    }
-
-    void InitStyles()
-    {
-        if (big != null) return;
-        big = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-        big.normal.textColor = Color.white;
-        sub = new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.UpperCenter, wordWrap = true };
-        sub.normal.textColor = new Color(0.9f, 0.9f, 0.9f);
     }
 }

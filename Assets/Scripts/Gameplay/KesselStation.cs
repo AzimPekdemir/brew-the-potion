@@ -115,7 +115,7 @@ public class KesselStation : NetworkBehaviour
                 return "Braut... " + Mathf.CeilToInt((float)System.Math.Max(0, left)) + "s";
             case KesselState.Fertig:
                 return result.Value >= 0
-                    ? Recipes.Name(result.Value) + "\nmit Flasche abfuellen"
+                    ? Recipes.Name(result.Value) + "\nmit Flasche abfüllen"
                     : "Matsch!\nmit leerer Hand auskippen";
             default:
                 if (contents.Count == 0) return "Kessel 0/" + maxIngredients;

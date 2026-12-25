@@ -34,10 +34,10 @@ public class GameMap : MonoBehaviour
     public Vector3 lobbyTarget;
     public float lobbyFov = 55f;
 
-    [Header("Moor")]
-    public bool water;        // wer unter die Oberfläche fällt, ist hineingefallen
+    [Header("Boden")]
+    public bool water;        // wer unter die Oberfläche fällt, ist hineingefallen (Moor)
     public float waterLevel;  // Höhe der Wasseroberfläche in der Welt
-    public bool softLanding;  // Zutaten bleiben auf schmalen Stegen liegen, statt weiterzurollen
+    public bool softLanding;  // Zutaten bleiben beim Aufkommen liegen (schmale Stege, Schnee), statt weiterzurollen
 }
 
 // Welche Maps es gibt und welche gerade gilt

@@ -27,13 +27,14 @@ public static class Sfx
     }
 
     // Ohne Raumklang, z. B. für Rundenstart oder Strafen
-    public static void Play2D(string name, float volume = 1f)
+    public static void Play2D(string name, float volume = 1f, float pitch = 1f)
     {
         var src = Create(name, Vector3.zero, null, volume, false);
         if (src == null) return;
         src.spatialBlend = 0f;
+        src.pitch = pitch;
         src.Play();
-        Object.Destroy(src.gameObject, src.clip.length + 0.1f);
+        Object.Destroy(src.gameObject, src.clip.length / pitch + 0.1f);
     }
 
     public static AudioSource Loop(string name, Transform parent, Vector3 position, float volume)

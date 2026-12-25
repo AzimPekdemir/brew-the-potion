@@ -11,6 +11,10 @@ public class FirstPersonController : MonoBehaviour
     public float jumpHeight = 1.0f;
     public float gravity = -20f;
 
+    [Header("Eis")]
+    public float iceGrip = 2.0f;   // wie schnell man auf Eis in die gedrückte Richtung kommt
+    public float iceGlide = 1.2f;  // wie schnell man ohne Taste ausgleitet
+
     // Werden von PlayerEffects (Trank-Strafen) gesetzt
     [HideInInspector] public float speedMultiplier = 1f;
     [HideInInspector] public float cameraRoll;
@@ -20,6 +24,9 @@ public class FirstPersonController : MonoBehaviour
     CharacterController cc;
     float pitch;
     float verticalVelocity;
+    Vector3 planar;        // Laufgeschwindigkeit ohne Fallen; auf Eis bleibt ein Rest davon erhalten
+    Collider ground;       // worauf man zuletzt stand
+    bool onIce;
 
     void Awake()
     {
@@ -59,7 +66,16 @@ public class FirstPersonController : MonoBehaviour
         input = Vector2.ClampMagnitude(input + inputDrift, 1f);
 
         float speed = (kb.leftShiftKey.isPressed ? sprintSpeed : walkSpeed) * speedMultiplier;
-        Vector3 move = (transform.right * input.x + transform.forward * input.y) * speed;
+        Vector3 wanted = (transform.right * input.x + transform.forward * input.y) * speed;
+
+        // Auf Eis folgt die Bewegung der Eingabe nur träge. In der Luft gilt weiter, wovon man abgesprungen ist.
+        if (cc.isGrounded) onIce = ground != null && ground.TryGetComponent<Slippery>(out _);
+        if (onIce)
+        {
+            float grip = input.sqrMagnitude > 0.01f ? iceGrip : iceGlide;
+            planar = Vector3.Lerp(planar, wanted, 1f - Mathf.Exp(-grip * Time.deltaTime));
+        }
+        else planar = wanted;
 
         // Schwerkraft und Springen
         if (cc.isGrounded)
@@ -68,13 +84,33 @@ public class FirstPersonController : MonoBehaviour
             if ((!menuOpen && kb.spaceKey.wasPressedThisFrame) || autoJump) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
         verticalVelocity += gravity * Time.deltaTime;
-        move.y = verticalVelocity;
 
+        Vector3 move = planar;
+        move.y = verticalVelocity;
         cc.Move(move * Time.deltaTime);
+
+        // Wer gegen etwas rutscht, verliert den Schwung in diese Richtung
+        if (onIce && Time.deltaTime > 0f)
+        {
+            Vector3 v = cc.velocity;
+            planar = new Vector3(v.x, 0f, v.z);
+        }
     }
 
-    // Nach dem Zurücksetzen auf den Startpunkt: nicht mit altem Fallschwung weiter
-    public void StopFall() => verticalVelocity = -2f;
+    // Merkt sich den Boden unter den Füßen
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.moveDirection.y < -0.3f && hit.normal.y > 0.6f) ground = hit.collider;
+    }
+
+    // Nach dem Versetzen (Startpunkt, Sturz ins Moor): nicht mit altem Schwung weiter
+    public void StopFall()
+    {
+        verticalVelocity = -2f;
+        planar = Vector3.zero;
+        ground = null;
+        onIce = false;
+    }
 
     public static int LastLockFrame { get; private set; } = -1;
 

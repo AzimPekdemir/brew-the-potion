@@ -39,10 +39,10 @@ public class PlayerEffects : MonoBehaviour
         {
             float now = Time.time;
             string t = "";
-            if (now < slowUntil) t += $"Langsam {Mathf.CeilToInt(slowUntil - now)}s  ";
-            if (now < drunkUntil) t += $"Betrunken {Mathf.CeilToInt(drunkUntil - now)}s  ";
-            if (now < hopUntil) t += $"Huepfen {Mathf.CeilToInt(hopUntil - now)}s";
-            return t;
+            if (now < slowUntil) t += $"Langsam {Mathf.CeilToInt(slowUntil - now)} s    ";
+            if (now < drunkUntil) t += $"Betrunken {Mathf.CeilToInt(drunkUntil - now)} s    ";
+            if (now < hopUntil) t += $"Hüpfen {Mathf.CeilToInt(hopUntil - now)} s";
+            return t.TrimEnd();
         }
     }
 }

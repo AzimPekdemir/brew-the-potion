@@ -14,7 +14,10 @@ public class PlayerInteractor : NetworkBehaviour
 
     Pickupable held;
     string hint;
-    GUIStyle style;
+
+    // Für die Anzeige (RoundHud)
+    public Pickupable Held => held;
+    public string Hint => hint;
 
     void Update()
     {
@@ -157,7 +160,7 @@ public class PlayerInteractor : NetworkBehaviour
         if (held == null)
         {
             if (item != null) return item.CanChopHere ? "Klick: hacken" : "Klick: " + item.DisplayName + " nehmen";
-            if (station != null && station.type == StationType.Zutatenkiste) return "Klick: " + station.zutat + " nehmen";
+            if (station != null && station.type == StationType.Zutatenkiste) return "Klick: " + Ingredients.Label(station.zutat) + " nehmen";
             if (station != null && station.type == StationType.Flaschenregal) return "Klick: Flasche nehmen";
             if (station != null && station.type == StationType.Kessel)
             {
@@ -173,7 +176,7 @@ public class PlayerInteractor : NetworkBehaviour
             {
                 var kessel = station.GetComponent<KesselStation>();
                 if (held.GetComponent<PotionBottle>() != null)
-                    return kessel != null && kessel.IsReady ? "Klick: Flasche fuellen" : "Kessel ist noch nicht fertig";
+                    return kessel != null && kessel.IsReady ? "Klick: Flasche füllen" : "Kessel ist noch nicht fertig";
                 return "Klick: in den Kessel   Rechtsklick: werfen";
             }
             if (station.type == StationType.Abgabe) return "Klick: abgeben";
@@ -197,29 +200,5 @@ public class PlayerInteractor : NetworkBehaviour
         var go = Instantiate(prefab, position, Quaternion.identity);
         go.GetComponent<Pickupable>().holder.Value = sender; // vor dem Spawn setzen, damit es sofort in der Hand ist
         go.GetComponent<NetworkObject>().SpawnWithOwnership(sender);
-    }
-
-    void OnGUI()
-    {
-        if (!IsSpawned || !IsOwner || Cursor.lockState != CursorLockMode.Locked) return;
-        if (style == null)
-        {
-            style = new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleCenter };
-            style.normal.textColor = Color.white;
-        }
-
-        float s = 6f;
-        GUI.color = held != null ? Color.yellow : Color.white;
-        GUI.DrawTexture(new Rect(Screen.width / 2f - s / 2f, Screen.height / 2f - s / 2f, s, s), Texture2D.whiteTexture);
-        GUI.color = Color.white;
-
-        if (!string.IsNullOrEmpty(hint))
-            GUI.Label(new Rect(0, Screen.height / 2f + 20, Screen.width, 30), hint, style);
-
-        float y = Screen.height - 70;
-        if (held != null) GUI.Label(new Rect(0, y, Screen.width, 30), "In der Hand: " + held.DisplayName, style);
-        var fx = GetComponent<PlayerEffects>();
-        if (fx != null && !string.IsNullOrEmpty(fx.ActiveText))
-            GUI.Label(new Rect(0, y - 34, Screen.width, 30), fx.ActiveText, style);
     }
 }

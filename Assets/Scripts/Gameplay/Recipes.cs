@@ -11,6 +11,8 @@ public static class Ingredients
     static readonly string[] Singular = { "Pilz", "Kraut", "Kristall" };
 
     public static int KindIndex(string itemName) => Array.IndexOf(Kinds, itemName);
+    // Anzeigename einer Sorte (die Namen in Kinds sind Kennungen und bleiben ohne Umlaut)
+    public static string Label(string kind) => kind == "Kraeuter" ? "Kräuter" : kind;
     public static int Code(int kind, IngredientState state) => kind * 10 + (int)state;
 
     public static string StateName(IngredientState s)
@@ -77,9 +79,9 @@ public static class Recipes
         },
         new Recipe
         {
-            name = "Huepftrank",
+            name = "Hüpftrank",
             codes = new[] { C(2, IngredientState.Roh), C(2, IngredientState.Roh), C(0, IngredientState.Gebraten) },
-            penalty = PenaltyEffect.Huepfen, penaltyName = "Dauerhuepfen", penaltyDuration = 10f,
+            penalty = PenaltyEffect.Huepfen, penaltyName = "Dauerhüpfen", penaltyDuration = 10f,
             color = new Color(0.3f, 0.6f, 1f)
         },
         new Recipe

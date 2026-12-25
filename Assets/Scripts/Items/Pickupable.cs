@@ -197,10 +197,12 @@ public class Pickupable : NetworkBehaviour
 
     static bool SoftLanding => Maps.Current != null && Maps.Current.softLanding;
 
-    // Auf schmalen Stegen beim Aufkommen abbremsen, damit nicht alles gleich ins Moor rollt
+    // Beim Aufkommen abbremsen: auf schmalen Stegen (Sumpf), damit nicht alles ins Moor rollt,
+    // und im Schnee (Eishöhle). Auf dem Eis selbst rutscht es weiter.
     void OnCollisionEnter(Collision collision)
     {
         if (!IsSpawned || !IsOwner || localHeld || Body.isKinematic || !SoftLanding) return;
+        if (collision.collider.TryGetComponent<Slippery>(out _)) return;
         for (int i = 0; i < collision.contactCount; i++)
         {
             if (collision.GetContact(i).normal.y < 0.7f) continue;

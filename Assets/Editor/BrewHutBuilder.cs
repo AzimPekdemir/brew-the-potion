@@ -93,7 +93,7 @@ public static class BrewHutBuilder
             var imp = AssetImporter.GetAtPath(TextureFolder + "/" + file) as TextureImporter;
             if (imp == null) { Debug.LogWarning("Brew The Potion: Textur fehlt: " + file); continue; }
             var type = normals.Contains(file) ? TextureImporterType.NormalMap : TextureImporterType.Default;
-            int size = file.StartsWith("himmel") ? 4096 : 1024;
+            int size = file.StartsWith("himmel") ? 4096 : file.StartsWith("eis_see") ? 2048 : 1024;
             var wrap = file.StartsWith("portal") ? TextureWrapMode.Mirror : TextureWrapMode.Repeat;
             var wrapV = file.StartsWith("himmel") ? TextureWrapMode.Clamp : wrap;
             if (imp.textureType == type && imp.anisoLevel == 8 && imp.maxTextureSize == size &&
@@ -127,6 +127,7 @@ public static class BrewHutBuilder
             else if (d.name == "nebel") m.SetColor("_Color", Hex(d.color, Color.white));
             else SetupLit(m, d);
             if (d.name == "wasser") SetupWater(m);
+            if (d.name == "eis_see") SetupIce(m);
             if (isSky)
             {
                 m.SetColor("_BaseColor", Color.white * 1.1f);
@@ -226,6 +227,14 @@ public static class BrewHutBuilder
         m.SetFloat("_DetailNormalMapScale", 0.4f);
         m.SetTextureScale("_DetailAlbedoMap", new Vector2(2f, 2f));
         Keyword(m, "_DETAIL_MULX2", normal != null);
+    }
+
+    // Zugefrorener See: blankes Eis spiegelt, Reif bleibt matt (Glätte aus dem Alphakanal der Farbtextur)
+    static void SetupIce(Material m)
+    {
+        m.SetFloat("_SmoothnessTextureChannel", 1f);
+        Keyword(m, "_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A", true);
+        m.SetFloat("_Smoothness", 0.92f);
     }
 
     static void Keyword(Material m, string keyword, bool on)

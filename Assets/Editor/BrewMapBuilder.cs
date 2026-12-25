@@ -15,7 +15,7 @@ using static BrewHutBuilder;
 
 // Menü: Brew The Potion > Maps einrichten
 // Jede Map ist ein Objekt mit GameMap. Die Hütte bleibt, wie sie ist; die anderen Maps werden aus
-// ihren Dateien in Assets/BrewHut daneben gebaut (turm.json, sumpf.json). Nochmal ausführen ersetzt alles.
+// ihren Dateien in Assets/BrewHut daneben gebaut (turm.json, sumpf.json, eis.json). Nochmal ausführen ersetzt alles.
 public static class BrewMapBuilder
 {
     const string Folder = "Assets/BrewHut";
@@ -38,6 +38,9 @@ public static class BrewMapBuilder
         new Source { file = "sumpf.json", root = "Map_Sumpf", prefix = "S_", order = 2,
                      profile = "SumpfProfile", reflection = "SpiegelungSumpf",
                      bloom = 1.1f, exposure = 0.35f, contrast = 10f, saturation = 6f, vignette = 0.25f },
+        new Source { file = "eis.json", root = "Map_Eis", prefix = "E_", order = 3,
+                     profile = "EisProfile", reflection = "SpiegelungEis",
+                     bloom = 0.9f, exposure = 0.15f, contrast = 10f, saturation = 6f, vignette = 0.24f },
     };
 
     // ----- Daten aus den Map-Dateien (Positionen relativ zur Kartenmitte) -----
@@ -46,7 +49,7 @@ public static class BrewMapBuilder
         public string title, hint, soloHint;
         public float[] origin;
         public RuleData rules;
-        public BoxData[] stations, blockers;
+        public BoxData[] stations, blockers, ice;
         public BoxData barrier;
         public KettleData[] kettles;
         public PortalData[] portals;
@@ -57,6 +60,7 @@ public static class BrewMapBuilder
         public AmbientData ambient;
         public WaterData water;
         public bool softLanding;
+        public string environment; // Rundumbild für die Spiegelungen (Höhle); ohne: der Himmel
         public ParticleData[] particles;
         public BrewHutBuilder.ModelData[] models;
         public BrewHutBuilder.MaterialData[] materials;
@@ -72,7 +76,7 @@ public static class BrewMapBuilder
     [Serializable] public class LobbyData { public float[] pos, target; public float fov; }
     [Serializable] public class AmbientData { public string sky, equator, ground; }
     [Serializable] public class WaterData { public bool on; public float level; }
-    [Serializable] public class ParticleData { public string name, kind; public float[] pos, size; public float rate; }
+    [Serializable] public class ParticleData { public string name, kind, color; public float[] pos, size; public float rate; }
     [Serializable] public class ObjectData { public string model; public float[] pos; public float rotY, scale; public bool shadow, floating; }
 
     static MapData Load(Source source)
@@ -135,6 +139,20 @@ public static class BrewMapBuilder
         map.lobbyTarget = new Vector3(-1.5f, 0.85f, -4.6f);
         map.lobbyFov = 55f;
         LinkHut();
+        UpdateRecipeNames();
+    }
+
+    // Die Tafeln der Hütte sind fertig gebaut: hier bekommen sie die aktuellen Trank-Namen
+    static void UpdateRecipeNames()
+    {
+        var look = GameObject.Find("Huette_Optik");
+        if (look == null) return;
+        foreach (var text in look.GetComponentsInChildren<TextMesh>(true))
+            if (text.name.StartsWith("Trank_") && int.TryParse(text.name.Substring(6), out int n) && n >= 1 && n <= Recipes.All.Length)
+            {
+                text.text = Recipes.All[n - 1].name;
+                EditorUtility.SetDirty(text);
+            }
     }
 
     // Auch von "Hütte einrichten" aufgerufen: dort werden Optik und Greybox neu angelegt
@@ -202,6 +220,11 @@ public static class BrewMapBuilder
 
         var walls = Child(logic, "Waende");
         foreach (var b in data.blockers) Box(walls, b);
+        if (data.ice != null && data.ice.Length > 0)
+        {
+            var ice = Child(logic, "Eis");
+            foreach (var b in data.ice) Box(ice, b).AddComponent<Slippery>();
+        }
         // Barriere und Portale gibt es nicht auf jeder Map (fehlende Angaben kommen leer an)
         if (data.barrier?.center != null && data.barrier.center.Length == 3)
         {
@@ -334,19 +357,19 @@ public static class BrewMapBuilder
         }
     }
 
-    // Glühwürmchen in der Luft und Blasen auf dem Wasser
+    // Glühwürmchen, Blasen auf dem Wasser, Schnee und Eisfunkeln
     static void Particles(MapData data, GameObject look)
     {
         if (data.particles == null) return;
         foreach (var d in data.particles)
         {
-            bool bubbles = d.kind == "blasen";
+            bool bubbles = d.kind == "blasen", snow = d.kind == "schnee", sparks = d.kind == "funkeln";
             var go = Child(look, d.name);
             go.transform.localPosition = V(d.pos);
             var ps = go.AddComponent<ParticleSystem>();
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var renderer = go.GetComponent<ParticleSystemRenderer>();
-            renderer.sharedMaterial = Resources.Load<Material>(bubbles ? "Fx/ParticleAlpha" : "Fx/ParticleAdd");
+            renderer.sharedMaterial = Resources.Load<Material>(bubbles || snow ? "Fx/ParticleAlpha" : "Fx/ParticleAdd");
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
 
@@ -354,13 +377,21 @@ public static class BrewMapBuilder
             main.playOnAwake = true;
             main.loop = true;
             main.prewarm = true;
-            main.duration = 8f;
+            main.duration = snow ? 14f : 8f;
             main.startSpeed = 0f;
-            main.maxParticles = 120;
+            main.maxParticles = snow ? 400 : 120;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.startLifetime = bubbles ? new ParticleSystem.MinMaxCurve(0.6f, 1.4f) : new ParticleSystem.MinMaxCurve(5f, 8f);
-            main.startSize = bubbles ? new ParticleSystem.MinMaxCurve(0.04f, 0.11f) : new ParticleSystem.MinMaxCurve(0.03f, 0.065f);
-            main.startColor = bubbles ? new Color(0.55f, 0.85f, 0.7f, 0.5f) : Hex("#dcff86");
+            main.startLifetime = bubbles ? new ParticleSystem.MinMaxCurve(0.6f, 1.4f)
+                               : snow ? new ParticleSystem.MinMaxCurve(11f, 15f)
+                               : sparks ? new ParticleSystem.MinMaxCurve(1.5f, 3.5f)
+                               : new ParticleSystem.MinMaxCurve(5f, 8f);
+            main.startSize = bubbles ? new ParticleSystem.MinMaxCurve(0.04f, 0.11f)
+                           : snow ? new ParticleSystem.MinMaxCurve(0.018f, 0.04f)
+                           : sparks ? new ParticleSystem.MinMaxCurve(0.015f, 0.045f)
+                           : new ParticleSystem.MinMaxCurve(0.03f, 0.065f);
+            var tint = bubbles ? new Color(0.55f, 0.85f, 0.7f, 0.5f) : Hex(string.IsNullOrEmpty(d.color) ? "#dcff86" : d.color);
+            if (snow) tint.a = 0.85f;
+            main.startColor = tint;
 
             var emission = ps.emission;
             emission.rateOverTime = d.rate;
@@ -368,10 +399,12 @@ public static class BrewMapBuilder
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = V(d.size);
 
+            // Einblenden und Ausblenden; Schnee ist fast die ganze Zeit zu sehen
+            float inTime = snow ? 0.07f : 0.25f, outTime = snow ? 0.92f : 0.7f;
             var fade = new Gradient();
             fade.SetKeys(
                 new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.25f), new GradientAlphaKey(1f, 0.7f), new GradientAlphaKey(0f, 1f) });
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, inTime), new GradientAlphaKey(1f, outTime), new GradientAlphaKey(0f, 1f) });
             var color = ps.colorOverLifetime;
             color.enabled = true;
             color.color = fade;
@@ -381,15 +414,22 @@ public static class BrewMapBuilder
                 var size = ps.sizeOverLifetime;
                 size.enabled = true;
                 size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.4f, 1f, 1f));
+                continue;
             }
-            else
+            if (snow)
             {
-                var noise = ps.noise;
-                noise.enabled = true;
-                noise.strength = 0.35f;
-                noise.frequency = 0.35f;
-                noise.scrollSpeed = 0.2f;
+                var fall = ps.velocityOverLifetime;
+                fall.enabled = true;
+                fall.space = ParticleSystemSimulationSpace.World;
+                fall.x = new ParticleSystem.MinMaxCurve(-0.06f, 0.06f);
+                fall.y = new ParticleSystem.MinMaxCurve(-0.52f, -0.36f);
+                fall.z = new ParticleSystem.MinMaxCurve(-0.06f, 0.06f);
             }
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = snow ? 0.12f : sparks ? 0.08f : 0.35f;
+            noise.frequency = 0.35f;
+            noise.scrollSpeed = 0.2f;
         }
     }
 
@@ -483,22 +523,25 @@ public static class BrewMapBuilder
         return found;
     }
 
-    // Spiegelungen auf Metall, Kristall, Glas und Wasser
+    // Spiegelungen auf Metall, Kristall, Glas, Wasser und Eis
     static Cubemap Reflection(Source source, MapData data)
     {
         string path = Folder + "/" + source.reflection + ".cubemap";
         var cube = AssetDatabase.LoadAssetAtPath<Cubemap>(path);
         if (cube != null) return cube;
 
+        // In der Höhle spiegelt sich die Umgebung selbst, sonst der Himmel
         var sky = data.materials.FirstOrDefault(m => m.name.StartsWith("himmel_"));
+        bool around = !string.IsNullOrEmpty(data.environment);
+        string file = around ? data.environment : sky?.tex;
         Texture2D image = null;
-        if (sky != null)
+        if (file != null)
         {
             image = new Texture2D(2, 2);
-            image.LoadImage(File.ReadAllBytes(Folder + "/Textures/" + sky.tex));
+            image.LoadImage(File.ReadAllBytes(Folder + "/Textures/" + file));
         }
 
-        int size = image != null ? 128 : 16;
+        int size = around ? 256 : image != null ? 128 : 16;
         // Das Himmelsbild ist sRGB: die Spiegelung muss es auch sein, sonst spiegelt das Wasser viel zu hell
         cube = image != null
             ? new Cubemap(size, UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_SRGB,
@@ -515,7 +558,8 @@ public static class BrewMapBuilder
                     var d = FaceDirection((CubemapFace)face, 2f * (i % size + 0.5f) / size - 1f,
                                           2f * (i / size + 0.5f) / size - 1f).normalized;
                     float u = Mathf.Repeat(Mathf.Atan2(d.z, d.x) / (2f * Mathf.PI), 1f);
-                    float v = Mathf.Max(Mathf.Asin(d.y) / Mathf.PI + 0.5f, 0.39f);
+                    float v = Mathf.Asin(d.y) / Mathf.PI + 0.5f;
+                    if (!around) v = Mathf.Max(v, 0.39f); // unter dem Horizont hat das Himmelsbild nichts
                     pixels[i] = image.GetPixelBilinear(u, v);
                 }
                 else
@@ -571,7 +615,9 @@ public static class BrewMapBuilder
             report.AppendLine("Map " + map.order + " " + map.title + ": Starts " + (map.spawnPoints?.Length ?? 0) +
                               ", Abgabe " + (map.delivery != null ? map.delivery.name : "FEHLT") +
                               ", Optik " + map.visuals.Count(v => v != null) +
-                              (map.water ? ", Wasser bei " + map.waterLevel : ""));
+                              (map.water ? ", Wasser bei " + map.waterLevel : "") +
+                              (map.GetComponentsInChildren<Slippery>(true).Length > 0
+                                  ? ", Eisflächen " + map.GetComponentsInChildren<Slippery>(true).Length : ""));
 
         var ids = new List<string>();
         var hashes = new HashSet<uint>();

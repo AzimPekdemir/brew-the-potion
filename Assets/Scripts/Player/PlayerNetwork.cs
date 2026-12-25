@@ -119,7 +119,6 @@ public class PlayerNetwork : NetworkBehaviour
         var splash = new Vector3(transform.position.x, map.waterLevel, transform.position.z);
         if (TryGetComponent<PlayerInteractor>(out var interactor)) interactor.LoseHeld();
         Warp(startPosition, startRotation);
-        if (TryGetComponent<FirstPersonController>(out var mover)) mover.StopFall();
         if (TryGetComponent<PlayerEffects>(out var effects)) effects.Apply(PenaltyEffect.Langsamkeit, 3f);
         if (GameManager.Instance != null) GameManager.Instance.FellRpc(splash);
     }
@@ -131,5 +130,6 @@ public class PlayerNetwork : NetworkBehaviour
         cc.enabled = false;
         GetComponent<NetworkTransform>().Teleport(position, rotation, transform.localScale);
         cc.enabled = true;
+        if (TryGetComponent<FirstPersonController>(out var mover)) mover.StopFall();
     }
 }

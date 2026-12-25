@@ -49,9 +49,21 @@ public class GameManager : NetworkBehaviour
 
     void Awake() => Instance = this;
 
-    void OnDestroy()
+    public override void OnDestroy()
     {
         if (Instance == this) Instance = null;
+        base.OnDestroy();
+    }
+
+    // Sterne am Rundenende: 3 = Ziel der Map erreicht, 2 = 80 %, 1 = 60 %
+    public static int StarGoal(int star, int target) =>
+        star >= 3 ? target : Mathf.Max(star, (target * (star == 2 ? 4 : 3) + 4) / 5);
+
+    public static int Stars(int delivered, int target)
+    {
+        int stars = 0;
+        while (stars < 3 && delivered >= StarGoal(stars + 1, target)) stars++;
+        return stars;
     }
 
     public override void OnNetworkSpawn()
@@ -120,8 +132,7 @@ public class GameManager : NetworkBehaviour
         {
             phase.Value = Phase.Ende;
             orders.Clear();
-            MessageRpc(delivered.Value >= target ? "Geschafft! " + delivered.Value + " Traenke" : "Zeit um! " + delivered.Value + "/" + target);
-            return;
+            return; // das Ergebnis mit Sternen zeigt die Anzeige (RoundHud)
         }
 
         for (int i = orders.Count - 1; i >= 0; i--)
@@ -208,7 +219,7 @@ public class GameManager : NetworkBehaviour
     void PenaltyRpc(int recipe)
     {
         var r = Recipes.All[recipe];
-        ShowMessage("Zu spaet! Strafe: " + r.penaltyName);
+        ShowMessage("Zu spät! Strafe: " + r.penaltyName);
         Sfx.Play2D("strafe", 0.9f);
         GameHUD.Flash(r.color, 1.2f);
         var player = NetworkManager.LocalClient?.PlayerObject;
