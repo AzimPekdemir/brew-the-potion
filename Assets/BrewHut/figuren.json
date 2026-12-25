@@ -20,16 +20,16 @@
   {
    "name": "Figur_Hexe_Kopf",
    "min": [
-    -0.3586,
-    -0.3683,
-    -0.2192
+    -0.4088,
+    -0.4199,
+    -0.2899
    ],
    "max": [
-    0.3839,
-    0.3639,
-    0.7025
+    0.4377,
+    0.4149,
+    0.7609
    ],
-   "tris": 64488,
+   "tris": 64520,
    "materials": [
     "fig_hexe_gesicht",
     "fig_hexe_haar",
@@ -124,16 +124,16 @@
   {
    "name": "Figur_Hexenmeister_Kopf",
    "min": [
-    -0.353,
-    -0.3232,
-    -0.2917
+    -0.4025,
+    -0.3685,
+    -0.3655
    ],
    "max": [
-    0.3523,
-    0.34,
-    0.7467
+    0.4016,
+    0.3876,
+    0.8113
    ],
-   "tris": 77808,
+   "tris": 78076,
    "materials": [
     "fig_meister_gesicht",
     "fig_meister_haar",
@@ -464,7 +464,7 @@
   },
   {
    "name": "fig_meister2_gesicht",
-   "tex": "fig_meister2_gesicht.jpg",
+   "tex": "fig_meister_gesicht.jpg",
    "normal": "fig_meister_gesicht_n.png",
    "color": "",
    "tint": "",
