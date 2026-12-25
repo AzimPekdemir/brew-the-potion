@@ -25,6 +25,12 @@
                     <ui:Label name="mapLabel" text="-" class="choice" />
                     <ui:Button name="mapNextButton" class="arrow arrow--right" />
                 </ui:VisualElement>
+                <ui:VisualElement name="mapProgress" class="progress">
+                    <ui:VisualElement name="mapStar1" class="progress__star" />
+                    <ui:VisualElement name="mapStar2" class="progress__star" />
+                    <ui:VisualElement name="mapStar3" class="progress__star" />
+                    <ui:Label name="mapRecord" class="progress__record" />
+                </ui:VisualElement>
                 <ui:Label name="mapHint" class="note" />
                 <ui:Button name="hostButton" text="Spiel hosten" class="plank plank--primary" />
                 <ui:Button name="hostBackButton" text="Zurück" class="plank plank--back" />
@@ -75,10 +81,19 @@
                     <ui:Label name="volumeValue" class="line__value" />
                 </ui:VisualElement>
                 <ui:VisualElement class="line">
+                    <ui:Label text="Musik" class="line__label" />
+                    <ui:Slider name="musicSlider" low-value="0" high-value="1" class="slider" />
+                    <ui:Label name="musicValue" class="line__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="line">
                     <ui:Label text="Mikrofon" class="line__label" />
                     <ui:Button name="micPrevButton" class="arrow" />
                     <ui:Label name="micLabel" text="-" class="choice choice--small" />
                     <ui:Button name="micNextButton" class="arrow arrow--right" />
+                </ui:VisualElement>
+                <ui:VisualElement class="line">
+                    <ui:Label text="Alle Maps offen" class="line__label" />
+                    <ui:Button name="allMapsButton" text="Nein" class="plank plank--small" />
                 </ui:VisualElement>
                 <ui:VisualElement class="actions">
                     <ui:Button name="backButton" text="Zurück" class="plank" />

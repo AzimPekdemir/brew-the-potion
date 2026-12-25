@@ -1198,9 +1198,9 @@
    "name": "Turm_Schild_Abgabe",
    "kind": "text",
    "pos": [
-    1.45,
-    1.8,
-    -6.42
+    1.33,
+    2.42,
+    -6.41
    ],
    "facing": [
     0,
@@ -1331,6 +1331,25 @@
     3.005000114440918
    ],
    "tris": 9576,
+   "materials": [
+    "turm_stein",
+    "turm_stein_dunkel",
+    "turm_fuge"
+   ]
+  },
+  {
+   "name": "Turm_Mauer_Theke",
+   "min": [
+    -2.6923882961273193,
+    -0.07999999821186066,
+    0.0
+   ],
+   "max": [
+    2.6923880577087402,
+    0.42000001668930054,
+    3.005000114440918
+   ],
+   "tris": 8796,
    "materials": [
     "turm_stein",
     "turm_stein_dunkel",
@@ -2153,7 +2172,7 @@
    "floating": false
   },
   {
-   "model": "Turm_Mauer",
+   "model": "Turm_Mauer_Theke",
    "pos": [
     -0.0,
     0,

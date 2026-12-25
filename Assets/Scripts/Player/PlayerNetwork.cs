@@ -91,6 +91,8 @@ public class PlayerNetwork : NetworkBehaviour
     {
         if (!IsSpawned || IsOwner || nameTag == null) return;
         nameTag.text = playerName.Value.ToString();
+        bool tiny = TryGetComponent<PlayerAvatar>(out var avatar) && avatar.IsTiny;
+        nameTag.transform.localPosition = new Vector3(0f, tiny ? 1.55f : 2.38f, 0f);
         bool speaking = VoiceChat.Instance != null && VoiceChat.Instance.IsSpeaking(voiceId.Value.ToString());
         nameTag.color = speaking ? SpeakingColor : Color.white;
         var cam = Camera.main;

@@ -1,0 +1,367 @@
+{
+ "models": [
+  {
+   "name": "Katze_Koerper",
+   "min": [
+    -0.11679894477128983,
+    -0.26540106534957886,
+    -0.1053600013256073
+   ],
+   "max": [
+    0.11679892987012863,
+    0.25300002098083496,
+    0.16206620633602142
+   ],
+   "tris": 2676,
+   "materials": [
+    "k_katze",
+    "k_katze_bauch"
+   ]
+  },
+  {
+   "name": "Katze_Kopf",
+   "min": [
+    -0.12029838562011719,
+    -0.16960002481937408,
+    -0.08000001311302185
+   ],
+   "max": [
+    0.12026385217905045,
+    0.06259995698928833,
+    0.22366538643836975
+   ],
+   "tris": 3856,
+   "materials": [
+    "k_katze",
+    "k_katze_bauch",
+    "k_katze_rosa",
+    "k_katze_auge",
+    "k_katze_pupille",
+    "eye_shine",
+    "k_schnurr",
+    "k_katze_band",
+    "gold"
+   ]
+  },
+  {
+   "name": "Katze_Schwanz",
+   "min": [
+    -0.056999996304512024,
+    -0.012622356414794922,
+    -0.04005809128284454
+   ],
+   "max": [
+    0.05207706242799759,
+    0.1835654228925705,
+    0.3776983916759491
+   ],
+   "tris": 1148,
+   "materials": [
+    "k_katze"
+   ]
+  },
+  {
+   "name": "Katze_Bein_VR",
+   "min": [
+    -0.045961588621139526,
+    -0.08300000429153442,
+    -0.23080000281333923
+   ],
+   "max": [
+    0.045961588621139526,
+    0.04547255486249924,
+    0.006945982575416565
+   ],
+   "tris": 772,
+   "materials": [
+    "k_katze",
+    "k_katze_bauch"
+   ]
+  },
+  {
+   "name": "Katze_Bein_VL",
+   "min": [
+    -0.045961588621139526,
+    -0.08300000429153442,
+    -0.23080000281333923
+   ],
+   "max": [
+    0.045961588621139526,
+    0.04547255486249924,
+    0.006945982575416565
+   ],
+   "tris": 772,
+   "materials": [
+    "k_katze",
+    "k_katze_bauch"
+   ]
+  },
+  {
+   "name": "Katze_Bein_HR",
+   "min": [
+    -0.04549999535083771,
+    -0.06260000169277191,
+    -0.20080000162124634
+   ],
+   "max": [
+    0.05350000038743019,
+    0.08834096044301987,
+    0.07920001447200775
+   ],
+   "tris": 1060,
+   "materials": [
+    "k_katze",
+    "k_katze_bauch"
+   ]
+  },
+  {
+   "name": "Katze_Bein_HL",
+   "min": [
+    -0.05349999666213989,
+    -0.06260000169277191,
+    -0.20080000162124634
+   ],
+   "max": [
+    0.04549999535083771,
+    0.08834096044301987,
+    0.07920001447200775
+   ],
+   "tris": 1060,
+   "materials": [
+    "k_katze",
+    "k_katze_bauch"
+   ]
+  },
+  {
+   "name": "Eiszapfen",
+   "min": [
+    -0.08927080035209656,
+    -0.09355673938989639,
+    0.0
+   ],
+   "max": [
+    0.11300000548362732,
+    0.09355673938989639,
+    0.6399999856948853
+   ],
+   "tris": 234,
+   "materials": [
+    "eis_klar"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "eis_klar",
+   "tex": "eis_zapfen.jpg",
+   "normal": "eis_zapfen_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.12,
+   "metal": 0.0,
+   "emit": "#1a5880",
+   "emitTex": false,
+   "power": 0.35,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "eye_shine",
+   "tex": "",
+   "normal": "",
+   "color": "#ffffff",
+   "tint": "",
+   "rough": 0.2,
+   "metal": 0.0,
+   "emit": "#ffffff",
+   "emitTex": false,
+   "power": 0.5,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "gold",
+   "tex": "",
+   "normal": "",
+   "color": "#c59a3e",
+   "tint": "",
+   "rough": 0.32,
+   "metal": 1.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_katze",
+   "tex": "",
+   "normal": "",
+   "color": "#1d1a24",
+   "tint": "",
+   "rough": 0.62,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_katze_auge",
+   "tex": "",
+   "normal": "",
+   "color": "#ffcc1e",
+   "tint": "",
+   "rough": 0.2,
+   "metal": 0.0,
+   "emit": "#ffb000",
+   "emitTex": false,
+   "power": 1.1,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_katze_band",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#7a3fb0",
+   "rough": 0.8,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_katze_bauch",
+   "tex": "",
+   "normal": "",
+   "color": "#2b2733",
+   "tint": "",
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_katze_pupille",
+   "tex": "",
+   "normal": "",
+   "color": "#0a0806",
+   "tint": "",
+   "rough": 0.15,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_katze_rosa",
+   "tex": "",
+   "normal": "",
+   "color": "#d9808e",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "k_schnurr",
+   "tex": "",
+   "normal": "",
+   "color": "#cfc8da",
+   "tint": "",
+   "rough": 0.6,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  }
+ ],
+ "teile": [
+  {
+   "figur": "Katze",
+   "teil": "Koerper",
+   "model": "Katze_Koerper",
+   "pos": [
+    0,
+    0.23,
+    0
+   ]
+  },
+  {
+   "figur": "Katze",
+   "teil": "Kopf",
+   "model": "Katze_Kopf",
+   "pos": [
+    0,
+    0.345,
+    0.21
+   ]
+  },
+  {
+   "figur": "Katze",
+   "teil": "Schwanz",
+   "model": "Katze_Schwanz",
+   "pos": [
+    0,
+    0.27,
+    -0.21
+   ]
+  },
+  {
+   "figur": "Katze",
+   "teil": "Bein_VR",
+   "model": "Katze_Bein_VR",
+   "pos": [
+    0.062,
+    0.23,
+    0.13
+   ]
+  },
+  {
+   "figur": "Katze",
+   "teil": "Bein_VL",
+   "model": "Katze_Bein_VL",
+   "pos": [
+    -0.062,
+    0.23,
+    0.13
+   ]
+  },
+  {
+   "figur": "Katze",
+   "teil": "Bein_HR",
+   "model": "Katze_Bein_HR",
+   "pos": [
+    0.074,
+    0.2,
+    -0.12
+   ]
+  },
+  {
+   "figur": "Katze",
+   "teil": "Bein_HL",
+   "model": "Katze_Bein_HL",
+   "pos": [
+    -0.074,
+    0.2,
+    -0.12
+   ]
+  }
+ ]
+}

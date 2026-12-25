@@ -17,11 +17,11 @@ public static class Sfx
         return clip;
     }
 
-    public static void Play(string name, Vector3 position, float volume = 1f, float pitchVariation = 0.08f)
+    public static void Play(string name, Vector3 position, float volume = 1f, float pitchVariation = 0.08f, float pitch = 1f)
     {
         var src = Create(name, position, null, volume, false);
         if (src == null) return;
-        src.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+        src.pitch = pitch + Random.Range(-pitchVariation, pitchVariation);
         src.Play();
         Object.Destroy(src.gameObject, src.clip.length / src.pitch + 0.1f);
     }

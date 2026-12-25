@@ -15,6 +15,12 @@ public static class GameSettings
         set { PlayerPrefs.SetFloat("volume", value); PlayerPrefs.Save(); Apply(); }
     }
 
+    public static float MusicVolume
+    {
+        get => PlayerPrefs.GetFloat("musicVolume", 0.5f);
+        set { PlayerPrefs.SetFloat("musicVolume", value); PlayerPrefs.Save(); }
+    }
+
     public static string PlayerName
     {
         get

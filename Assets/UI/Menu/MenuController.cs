@@ -17,8 +17,11 @@ public class MenuController : MonoBehaviour
     VisualElement mainMenu, hostMenu, joinMenu, pauseMenu, settingsMenu, pauseMapBox;
     TextField nameField, codeField;
     Label statusLabel, codeLabel, micLabel, sensitivityValue, volumeValue, mapLabel, mapHint, pauseMapLabel, pauseMapHint;
-    Button hostButton, joinButton, copyButton, mapPrev, mapNext, pauseMapPrev, pauseMapNext;
-    Slider sensitivitySlider, volumeSlider;
+    Button hostButton, joinButton, copyButton, mapPrev, mapNext, pauseMapPrev, pauseMapNext, allMapsButton;
+    Slider sensitivitySlider, volumeSlider, musicSlider;
+    VisualElement mapProgress;
+    readonly VisualElement[] mapStars = new VisualElement[3];
+    Label mapRecord, musicValue;
 
     enum Screen { Main, Host, Join, Pause, Settings, None }
     Screen current = Screen.Main;
@@ -53,6 +56,12 @@ public class MenuController : MonoBehaviour
         copyButton = root.Q<Button>("copyButton");
         sensitivitySlider = root.Q<Slider>("sensitivitySlider");
         volumeSlider = root.Q<Slider>("volumeSlider");
+        musicSlider = root.Q<Slider>("musicSlider");
+        musicValue = root.Q<Label>("musicValue");
+        allMapsButton = root.Q<Button>("allMapsButton");
+        mapProgress = root.Q("mapProgress");
+        mapRecord = root.Q<Label>("mapRecord");
+        for (int i = 0; i < 3; i++) mapStars[i] = root.Q("mapStar" + (i + 1));
         mapLabel = root.Q<Label>("mapLabel");
         mapHint = root.Q<Label>("mapHint");
         mapPrev = root.Q<Button>("mapPrevButton");
@@ -106,6 +115,10 @@ public class MenuController : MonoBehaviour
         volumeSlider.value = GameSettings.Volume;
         AddFill(sensitivitySlider);
         AddFill(volumeSlider);
+        musicSlider.value = GameSettings.MusicVolume;
+        AddFill(musicSlider);
+        musicSlider.RegisterValueChangedCallback(e => GameSettings.MusicVolume = e.newValue);
+        allMapsButton.clicked += () => Progress.AllOpen = !Progress.AllOpen;
         sensitivitySlider.RegisterValueChangedCallback(e => GameSettings.MouseSensitivity = e.newValue);
         volumeSlider.RegisterValueChangedCallback(e => GameSettings.Volume = e.newValue);
         root.Q<Button>("micPrevButton").clicked += () => CycleMic(-1);
@@ -129,7 +142,8 @@ public class MenuController : MonoBehaviour
         {
             statusLabel.text = net.Status;
             bool canAct = net.Ready && !net.Busy && !inSession;
-            hostButton.SetEnabled(canAct);
+            var chosen = Maps.Current;
+            hostButton.SetEnabled(canAct && (chosen == null || Progress.Unlocked(chosen.order)));
             joinButton.SetEnabled(canAct);
         }
         Toggle(statusLabel, current != Screen.None && !string.IsNullOrEmpty(statusLabel.text));
@@ -151,6 +165,8 @@ public class MenuController : MonoBehaviour
         UpdateMapRows(net, inSession);
         sensitivityValue.text = (GameSettings.MouseSensitivity * 10f).ToString("0.0").Replace('.', ',');
         volumeValue.text = Mathf.RoundToInt(GameSettings.Volume * 100f) + " %";
+        musicValue.text = Mathf.RoundToInt(GameSettings.MusicVolume * 100f) + " %";
+        allMapsButton.text = Progress.AllOpen ? "Ja" : "Nein";
         if (current == Screen.Settings) micLabel.text = MicText();
     }
 
@@ -234,6 +250,23 @@ public class MenuController : MonoBehaviour
         pauseMapNext.SetEnabled(!running && Maps.All.Count > 1);
         pauseMapHint.text = running ? "Wechseln geht nach der Runde." : "";
         Toggle(pauseMapHint, running);
+        if (current == Screen.Host && map != null) UpdateProgress(map);
+    }
+
+    // Sterne und Rekord der gewählten Map, oder was zum Freischalten fehlt
+    void UpdateProgress(GameMap map)
+    {
+        bool open = Progress.Unlocked(map.order);
+        mapProgress.EnableInClassList("progress--locked", !open);
+        if (!open)
+        {
+            int need = Progress.Needed(map.order) - Progress.Total;
+            mapRecord.text = need == 1 ? "Gesperrt: noch 1 Stern" : "Gesperrt: noch " + need + " Sterne";
+            return;
+        }
+        int stars = Progress.Stars(map.order), best = Progress.Best(map.order);
+        for (int i = 0; i < 3; i++) mapStars[i].EnableInClassList("progress__star--on", i < stars);
+        mapRecord.text = best > 0 ? "Rekord: " + best : "noch nicht gespielt";
     }
 
     static void CycleMap(int dir)
@@ -244,6 +277,8 @@ public class MenuController : MonoBehaviour
         bool spawned = gm != null && gm.IsSpawned;
         if (spawned && (!gm.IsServer || gm.phase.Value == GameManager.Phase.Laeuft)) return;
         int index = (Maps.Index + dir + count) % count;
+        // Im laufenden Spiel kommen nur freigeschaltete Maps (im Hauptmenü darf man alle ansehen)
+        while (spawned && index != Maps.Index && !Progress.Unlocked(Maps.All[index].order)) index = (index + dir + count) % count;
         GameSettings.Map = index;
         if (spawned) gm.SetMap(index);
         else Maps.Apply(index);

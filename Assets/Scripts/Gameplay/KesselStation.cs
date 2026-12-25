@@ -30,7 +30,9 @@ public class KesselStation : NetworkBehaviour
 
     // Mit leerer Hand auskippen: Matsch, oder Zutaten, die zu keinem Rezept mehr passen
     public bool CanEmpty => IsMatsch ||
-        (kesselState.Value == KesselState.Leer && contents.Count > 0 && !Recipes.CanStillMatch(ContentList()));
+        (kesselState.Value == KesselState.Leer && contents.Count > 0 && !Recipes.CanStillMatch(ContentList(), RecipeCount));
+
+    static int RecipeCount => Recipes.Count(Maps.Current);
 
     List<int> ContentList()
     {
@@ -77,7 +79,7 @@ public class KesselStation : NetworkBehaviour
 
         if (kesselState.Value == KesselState.Braut && NetworkManager.ServerTime.Time >= brewDone.Value)
         {
-            result.Value = Recipes.Match(ContentList());
+            result.Value = Recipes.Match(ContentList(), RecipeCount);
             kesselState.Value = KesselState.Fertig;
         }
     }
@@ -120,7 +122,7 @@ public class KesselStation : NetworkBehaviour
             default:
                 if (contents.Count == 0) return "Kessel 0/" + maxIngredients;
                 string text = "Kessel " + contents.Count + "/" + maxIngredients;
-                if (!Recipes.CanStillMatch(ContentList())) text += "\npasst zu keinem Rezept!\nmit leerer Hand auskippen";
+                if (!Recipes.CanStillMatch(ContentList(), RecipeCount)) text += "\npasst zu keinem Rezept!\nmit leerer Hand auskippen";
                 return text;
         }
     }

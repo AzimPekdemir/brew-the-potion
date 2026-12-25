@@ -28,6 +28,7 @@ public class NetworkUI : MonoBehaviour
     {
         Instance = this;
         if (GetComponent<VoiceChat>() == null) gameObject.AddComponent<VoiceChat>();
+        if (GetComponent<Music>() == null) gameObject.AddComponent<Music>();
     }
 
     async void Start()

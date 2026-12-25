@@ -38,6 +38,16 @@ public class GameMap : MonoBehaviour
     public bool water;        // wer unter die Oberfläche fällt, ist hineingefallen (Moor)
     public float waterLevel;  // Höhe der Wasseroberfläche in der Welt
     public bool softLanding;  // Zutaten bleiben beim Aufkommen liegen (schmale Stege, Schnee), statt weiterzurollen
+
+    [Header("Kundschaft")]
+    public Vector3[] customerSpots;      // Standplätze hinter der Theke (Welt), die Kunden schauen nach +z
+    public Vector3 customerEntry;        // von dort kommen sie, gerechnet ab dem Standplatz
+    public Vector3 customerBubble;       // Sprechblase über dem Kopf, gerechnet ab dem Standplatz
+    public float customerScale = 1f;
+
+    [Header("Besonderheiten")]
+    public int recipes = 4;   // so viele Rezepte (vom Anfang der Liste) gibt es hier
+    public bool icicles;      // Eiszapfen fallen von der Decke
 }
 
 // Welche Maps es gibt und welche gerade gilt

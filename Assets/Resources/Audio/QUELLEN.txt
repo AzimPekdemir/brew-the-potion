@@ -1,2 +1,4 @@
 Sounds: SFX Kit by Wyzowl (https://github.com/wyzowl/sfx-kit), CC0 1.0.
 Kessel-Blubbern, Herd-Brutzeln, Pilz-verbrannt und Portal: selbst erzeugt fuer Brew The Potion.
+Musik (musik_menue, musik_runde, musik_hektik) sowie Kunden, Katze und Eiszapfen (kunde_froh, kunde_sauer,
+miau, puff, knack, klirr, getroffen): selbst erzeugt fuer Brew The Potion.

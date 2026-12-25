@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum IngredientState : byte { Roh, Gebraten, Geschnitten, Verbrannt }
-public enum PenaltyEffect : byte { Langsamkeit, Betrunken, Huepfen, Stumm }
+public enum PenaltyEffect : byte { Langsamkeit, Betrunken, Huepfen, Stumm, Verdreht, Dunkel, Winzig }
 
 public static class Ingredients
 {
@@ -91,14 +91,40 @@ public static class Recipes
             penalty = PenaltyEffect.Stumm, penaltyName = "Stumm", penaltyDuration = 12f,
             color = new Color(0.9f, 0.9f, 0.85f)
         },
+        // ab hier nur auf den weiteren Maps (GameMap.recipes)
+        new Recipe
+        {
+            name = "Spiegeltrank",
+            codes = new[] { C(0, IngredientState.Roh), C(0, IngredientState.Gebraten), C(2, IngredientState.Roh) },
+            penalty = PenaltyEffect.Verdreht, penaltyName = "Verdrehte Steuerung", penaltyDuration = 10f,
+            color = new Color(1f, 0.55f, 0.15f)
+        },
+        new Recipe
+        {
+            name = "Nachttrank",
+            codes = new[] { C(0, IngredientState.Gebraten), C(0, IngredientState.Gebraten), C(1, IngredientState.Geschnitten) },
+            penalty = PenaltyEffect.Dunkel, penaltyName = "Finsternis", penaltyDuration = 10f,
+            color = new Color(0.45f, 0.3f, 0.9f)
+        },
+        new Recipe
+        {
+            name = "Schrumpftrank",
+            codes = new[] { C(1, IngredientState.Roh), C(1, IngredientState.Geschnitten), C(2, IngredientState.Roh) },
+            penalty = PenaltyEffect.Winzig, penaltyName = "Winzig", penaltyDuration = 12f,
+            color = new Color(1f, 0.85f, 0.2f)
+        },
     };
 
-    // Index des passenden Rezepts oder -1 (Matsch)
-    public static int Match(IList<int> contents)
+    public const int Basis = 4; // so viele Rezepte gibt es mindestens auf jeder Map
+
+    public static int Count(GameMap map) => Mathf.Clamp(map != null ? map.recipes : Basis, 1, All.Length);
+
+    // Index des passenden Rezepts oder -1 (Matsch). count: nur die ersten so vielen Rezepte der Map
+    public static int Match(IList<int> contents, int count)
     {
         var sorted = new List<int>(contents);
         sorted.Sort();
-        for (int i = 0; i < All.Length; i++)
+        for (int i = 0; i < count && i < All.Length; i++)
         {
             var need = new List<int>(All[i].codes);
             need.Sort();
@@ -111,11 +137,11 @@ public static class Recipes
     }
 
     // Kann aus diesen (noch unvollständigen) Zutaten noch ein Rezept werden?
-    public static bool CanStillMatch(IList<int> contents)
+    public static bool CanStillMatch(IList<int> contents, int count)
     {
-        foreach (var r in All)
+        for (int i = 0; i < count && i < All.Length; i++)
         {
-            var need = new List<int>(r.codes);
+            var need = new List<int>(All[i].codes);
             bool ok = true;
             foreach (var c in contents)
             {

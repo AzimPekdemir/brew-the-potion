@@ -461,13 +461,13 @@ public static class BrewHutBuilder
                 var board = GameObject.Find("Rezepte_Text");
                 if (board == null) board = Child(group, "Rezepte_Text");
                 board.transform.SetPositionAndRotation(V(p.pos) + front * 0.032f, Quaternion.LookRotation(-front));
-                RecipeBoard(board, font, material, 1.42f, 1f);
+                RecipeBoard(board, font, material, 1.42f, 1f, Recipes.Basis);
             }
         }
     }
 
-    // Alle Rezepte auf der freien Fläche zwischen den Zetteln: links der Trank, rechts die Zutaten als Bilder
-    internal static void RecipeBoard(GameObject board, Font font, Material material, float width, float height)
+    // Die Rezepte der Map auf der freien Fläche zwischen den Zetteln: links der Trank, rechts die Zutaten als Bilder
+    internal static void RecipeBoard(GameObject board, Font font, Material material, float width, float height, int count)
     {
         // Alten Inhalt weg (früher eine einzige Textfläche auf der Tafel selbst)
         if (board.TryGetComponent<TextMesh>(out var oldText)) Object.DestroyImmediate(oldText);
@@ -477,7 +477,7 @@ public static class BrewHutBuilder
             Object.DestroyImmediate(board.transform.GetChild(i).gameObject);
 
         float titleHeight = height * 0.15f;
-        float row = (height - titleHeight) / Recipes.All.Length;
+        float row = (height - titleHeight) / count;
         float icon = Mathf.Min(row * 0.95f, width * 0.14f);
         float step = icon * 1.04f;
         float iconsLeft = width / 2f - 3f * step;
@@ -486,7 +486,7 @@ public static class BrewHutBuilder
         title.transform.localPosition = new Vector3(0f, height / 2f - titleHeight / 2f, 0f);
         Fit(Write(title, font, material, "Rezepte", 0.019f, Cream), width, titleHeight);
 
-        for (int r = 0; r < Recipes.All.Length; r++)
+        for (int r = 0; r < count; r++)
         {
             var recipe = Recipes.All[r];
             float y = height / 2f - titleHeight - row * (r + 0.5f);
@@ -558,9 +558,10 @@ public static class BrewHutBuilder
             if (t == null) continue;
             var size = t.name == "Rezepte_Text" ? new Vector2(1.42f, 1f)
                      : t.name.StartsWith("Turm_Rezepte") ? new Vector2(1.3f, 0.92f)
-                     : t.name.StartsWith("Sumpf_Rezepte") ? new Vector2(1.27f, 0.9f) : Vector2.zero;
+                     : t.name.StartsWith("Sumpf_Rezepte") || t.name.StartsWith("Eis_Rezepte") ? new Vector2(1.27f, 0.9f)
+                     : Vector2.zero;
             if (size == Vector2.zero) continue;
-            RecipeBoard(t.gameObject, font, material, size.x, size.y);
+            RecipeBoard(t.gameObject, font, material, size.x, size.y, Recipes.Count(t.GetComponentInParent<GameMap>(true)));
             done++;
         }
         var scene = EditorSceneManager.GetActiveScene();

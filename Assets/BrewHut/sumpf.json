@@ -2127,6 +2127,26 @@
    ]
   },
   {
+   "name": "Sumpf_Kundensteg",
+   "min": [
+    -1.5853999853134155,
+    -0.4103999733924866,
+    -1.3548811674118042
+   ],
+   "max": [
+    1.5853999853134155,
+    0.4103999733924866,
+    0.09289973229169846
+   ],
+   "tris": 4864,
+   "materials": [
+    "sumpf_planke_dunkel",
+    "sumpf_rinde",
+    "sumpf_moos",
+    "sumpf_seil"
+   ]
+  },
+  {
    "name": "Sumpf_Laternenpfahl",
    "min": [
     -0.09396480023860931,
@@ -3370,6 +3390,18 @@
     -7.55
    ],
    "rotY": 172,
+   "scale": 1.0,
+   "shadow": true,
+   "floating": false
+  },
+  {
+   "model": "Sumpf_Kundensteg",
+   "pos": [
+    0,
+    0,
+    -6.77
+   ],
+   "rotY": 180,
    "scale": 1.0,
    "shadow": true,
    "floating": false

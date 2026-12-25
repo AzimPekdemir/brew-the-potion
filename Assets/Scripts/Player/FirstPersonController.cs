@@ -20,6 +20,10 @@ public class FirstPersonController : MonoBehaviour
     [HideInInspector] public float cameraRoll;
     [HideInInspector] public Vector2 inputDrift;
     [HideInInspector] public bool autoJump;
+    [HideInInspector] public bool inverted;         // verdrehte Steuerung: W läuft rückwärts, A nach rechts
+    [HideInInspector] public float heightFactor = 1f; // Augenhöhe (Schrumpftrank)
+
+    float eyeHeight = -1f;
 
     CharacterController cc;
     float pitch;
@@ -52,7 +56,14 @@ public class FirstPersonController : MonoBehaviour
             transform.Rotate(0f, d.x, 0f);
             pitch = Mathf.Clamp(pitch - d.y, -85f, 85f);
         }
-        if (cameraRoot != null) cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, cameraRoll);
+        if (cameraRoot != null)
+        {
+            cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, cameraRoll);
+            var eye = cameraRoot.localPosition;
+            if (eyeHeight < 0f) eyeHeight = eye.y;
+            eye.y = Mathf.MoveTowards(eye.y, eyeHeight * heightFactor, 1.6f * Time.deltaTime);
+            cameraRoot.localPosition = eye;
+        }
 
         // Laufen
         Vector2 input = Vector2.zero;
@@ -63,6 +74,7 @@ public class FirstPersonController : MonoBehaviour
             if (kb.dKey.isPressed) input.x += 1f;
             if (kb.aKey.isPressed) input.x -= 1f;
         }
+        if (inverted) input = -input;
         input = Vector2.ClampMagnitude(input + inputDrift, 1f);
 
         float speed = (kb.leftShiftKey.isPressed ? sprintSpeed : walkSpeed) * speedMultiplier;

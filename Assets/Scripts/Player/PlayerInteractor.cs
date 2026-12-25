@@ -50,6 +50,12 @@ public class PlayerInteractor : NetworkBehaviour
 
     void Interact()
     {
+        // Die Katze lässt sich auch mit vollen Händen verscheuchen
+        if (Chaos.CatUnderCursor(cam, reach))
+        {
+            GameManager.Instance.ShooCatRpc();
+            return;
+        }
         bool hasHit = Look(out RaycastHit hit);
 
         if (held == null)
@@ -142,6 +148,15 @@ public class PlayerInteractor : NetworkBehaviour
             cam.transform.forward * throwForce + Vector3.up * throwUpForce);
     }
 
+    // Fallen lassen, z. B. wenn ein Eiszapfen trifft
+    public void DropHeld()
+    {
+        if (held == null) return;
+        var item = held;
+        held = null;
+        item.LocalRelease(item.transform.position, item.transform.rotation, Vector3.zero);
+    }
+
     // Weg mit dem, was in der Hand ist (Mülleimer, oder ins Wasser gefallen)
     public void LoseHeld()
     {
@@ -154,6 +169,7 @@ public class PlayerInteractor : NetworkBehaviour
 
     string BuildHint()
     {
+        if (Chaos.CatUnderCursor(cam, reach)) return "Klick: Katze verscheuchen";
         if (!Look(out RaycastHit hit)) return held != null ? "Klick: fallen lassen   Rechtsklick: werfen" : null;
         var item = hit.collider.GetComponentInParent<Pickupable>();
         var station = hit.collider.GetComponentInParent<StationMarker>();

@@ -326,6 +326,11 @@
     border-color: rgba(46, 24, 10, 0.3);
 }
 
+/* fünf Zeilen in den Einstellungen: etwas enger */
+.scroll--wide .line {
+    min-height: 82px;
+}
+
 .line__label {
     width: 320px;
     flex-shrink: 0;
@@ -583,4 +588,44 @@
 
 .order--blink {
     -unity-background-image-tint-color: rgb(255, 160, 140);
+}
+
+/* ---------------------------------------------------------------- Sterne und Rekord der gewählten Map */
+.progress {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    height: 46px;
+    margin-top: 6px;
+}
+
+.progress__star {
+    width: 42px;
+    height: 42px;
+    margin: 0 1px;
+    background-image: url("project://database/Assets/UI/Menu/Art/star_empty_klein.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.progress__star--on {
+    background-image: url("project://database/Assets/UI/Menu/Art/star_gold_klein.png");
+}
+
+.progress__record {
+    margin: 0 0 0 14px;
+    padding: 0;
+    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglish_400Regular.ttf");
+    color: var(--c-ink-soft);
+    font-size: 28px;
+}
+
+.progress--locked .progress__star {
+    display: none;
+}
+
+.progress--locked .progress__record {
+    margin: 0;
+    color: var(--c-red-ink);
+    font-size: 30px;
 }

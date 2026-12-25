@@ -7,19 +7,22 @@ public struct OrderNet : INetworkSerializable, IEquatable<OrderNet>
     public int id;
     public int recipe;
     public double expires;
+    public byte slot; // Platz des Kunden an der Theke
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
         serializer.SerializeValue(ref id);
         serializer.SerializeValue(ref recipe);
         serializer.SerializeValue(ref expires);
+        serializer.SerializeValue(ref slot);
     }
 
-    public bool Equals(OrderNet other) => id == other.id && recipe == other.recipe && expires.Equals(other.expires);
+    public bool Equals(OrderNet other) =>
+        id == other.id && recipe == other.recipe && expires.Equals(other.expires) && slot == other.slot;
 }
 
 // Runde, Bestellungen, Abgabe und Strafen. Läuft auf dem Host, alle sehen den Stand.
-public class GameManager : NetworkBehaviour
+public partial class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }
 
@@ -69,7 +72,11 @@ public class GameManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         map.OnValueChanged += OnMapChanged;
-        if (IsServer) map.Value = Maps.Index; // die Wahl des Hosts aus dem Menü
+        if (IsServer)
+        {
+            map.Value = Maps.Index; // die Wahl des Hosts aus dem Menü
+            ResetChaos();
+        }
         UseMap(map.Value);
     }
 
@@ -103,6 +110,7 @@ public class GameManager : NetworkBehaviour
     public void SetMap(int index)
     {
         if (!IsSpawned || !IsServer || index == map.Value || phase.Value == Phase.Laeuft) return;
+        ResetChaos();
         ClearTables();
         orders.Clear();
         delivered.Value = 0;
@@ -132,6 +140,7 @@ public class GameManager : NetworkBehaviour
         {
             phase.Value = Phase.Ende;
             orders.Clear();
+            ResetChaos();
             return; // das Ergebnis mit Sternen zeigt die Anzeige (RoundHud)
         }
 
@@ -139,6 +148,7 @@ public class GameManager : NetworkBehaviour
         {
             if (Now < orders[i].expires) continue;
             int recipe = orders[i].recipe;
+            OrderGoneRpc(orders[i].id, false);
             orders.RemoveAt(i);
             missed.Value++;
             PenaltyRpc(recipe);
@@ -151,6 +161,7 @@ public class GameManager : NetworkBehaviour
         }
 
         CheckDelivery();
+        UpdateChaos();
     }
 
     void AddOrder()
@@ -158,9 +169,22 @@ public class GameManager : NetworkBehaviour
         orders.Add(new OrderNet
         {
             id = nextId++,
-            recipe = UnityEngine.Random.Range(0, Recipes.All.Length),
-            expires = Now + orderDuration
+            recipe = UnityEngine.Random.Range(0, Recipes.Count(Maps.Current)),
+            expires = Now + orderDuration,
+            slot = FreeSlot()
         });
+    }
+
+    // Der erste Platz an der Theke, an dem gerade niemand wartet
+    byte FreeSlot()
+    {
+        for (byte slot = 0; ; slot++)
+        {
+            bool used = false;
+            foreach (var order in orders)
+                if (order.slot == slot) { used = true; break; }
+            if (!used) return slot;
+        }
     }
 
     void CheckDelivery()
@@ -183,6 +207,7 @@ public class GameManager : NetworkBehaviour
 
             if (idx >= 0)
             {
+                OrderGoneRpc(orders[idx].id, true);
                 orders.RemoveAt(idx);
                 delivered.Value++;
                 MessageRpc(Recipes.Name(bottle.recipe.Value) + " abgegeben!");
@@ -203,6 +228,7 @@ public class GameManager : NetworkBehaviour
         if (rpcParams.Receive.SenderClientId != NetworkManager.ServerClientId) return;
         if (phase.Value == Phase.Laeuft) return;
 
+        ResetChaos();
         ClearTables();
         orders.Clear();
         delivered.Value = 0;
@@ -230,6 +256,10 @@ public class GameManager : NetworkBehaviour
 
     [Rpc(SendTo.Everyone)]
     void MessageRpc(string message) => ShowMessage(message);
+
+    // Warum eine Bestellung verschwindet: der Kunde freut sich oder geht sauer
+    [Rpc(SendTo.Everyone)]
+    void OrderGoneRpc(int id, bool delivered) => Customers.Gone(id, delivered);
 
     [Rpc(SendTo.Everyone)]
     void DeliveryFxRpc(bool correct, Vector3 position)

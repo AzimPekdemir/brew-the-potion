@@ -23,6 +23,16 @@ public class PlayerAvatar : NetworkBehaviour
     public readonly NetworkVariable<int> figur = new NetworkVariable<int>(-1);
     readonly NetworkVariable<sbyte> blick = new NetworkVariable<sbyte>(0,
         NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    readonly NetworkVariable<bool> winzig = new NetworkVariable<bool>(false,
+        NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+    public bool IsTiny => IsSpawned && winzig.Value;
+
+    // Besitzer: Schrumpftrank an oder aus, die anderen sehen eine kleine Figur
+    public void SetTiny(bool on)
+    {
+        if (IsSpawned && IsOwner && winzig.Value != on) winzig.Value = on;
+    }
 
     PlayerNetwork player;
     Figur aktiv;
@@ -89,6 +99,12 @@ public class PlayerAvatar : NetworkBehaviour
     void LateUpdate()
     {
         if (!IsSpawned || IsOwner) return;
+        if (aktiv != null)
+        {
+            var scale = aktiv.root.transform.localScale;
+            float size = Mathf.MoveTowards(scale.y, winzig.Value ? 0.6f : 1f, 1.5f * Time.deltaTime);
+            aktiv.root.transform.localScale = new Vector3(size, size, size);
+        }
         var item = Pickupable.HeldBy(OwnerClientId);
         Animate(Time.deltaTime, blick.Value, item != null ? item.transform.position : (Vector3?)null);
     }

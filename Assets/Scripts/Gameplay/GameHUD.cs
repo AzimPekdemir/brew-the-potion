@@ -2,12 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Verbindet die Anzeige (RoundHud, OrderCards) mit der Runde, spielt die Rundentöne und färbt bei
-// Strafen kurz den Bildschirm. Der Host startet die Runde mit Enter.
+// Verbindet die Anzeige (RoundHud, OrderCards), die Kunden und die Störenfriede mit der Runde, spielt die
+// Rundentöne, merkt sich das Ergebnis und färbt bei Strafen kurz den Bildschirm.
+// Der Host startet die Runde mit Enter.
 public class GameHUD : MonoBehaviour
 {
     OrderCards cards;
     RoundHud hud;
+    Customers customers;
+    Chaos chaos;
 
     static Color flashColor;
     static float flashUntil, flashDuration = 1f;
@@ -35,7 +38,11 @@ public class GameHUD : MonoBehaviour
         bool running = gm != null && gm.IsSpawned;
         if (running && cards == null) cards = OrderCards.Create();
         if (running && hud == null) hud = RoundHud.Create();
+        if (running && customers == null) customers = Customers.Create();
+        if (running && chaos == null) chaos = Chaos.Create();
         cards?.Show(gm);
+        if (customers != null) customers.Show(gm);
+        if (chaos != null) chaos.Show(gm);
         hud?.Show(gm, running && gm.phase.Value == GameManager.Phase.Warten && PlayerNetwork.Alone);
         if (!running) { tracking = false; return; }
         UpdateSounds(gm);
@@ -49,6 +56,25 @@ public class GameHUD : MonoBehaviour
     {
         cards?.Destroy();
         hud?.Destroy();
+        if (customers != null) Destroy(customers.gameObject);
+        if (chaos != null) Destroy(chaos.gameObject);
+    }
+
+    // Sterne und Rekord speichern (bei jedem Spieler für sich), dazu der Zettel-Hinweis
+    void Record(GameManager gm)
+    {
+        var map = Maps.Current;
+        if (map == null) return;
+        var locked = new List<GameMap>();
+        foreach (var m in Maps.All)
+            if (!Progress.Unlocked(m.order)) locked.Add(m);
+
+        int delivered = gm.delivered.Value;
+        bool record = Progress.Record(map.order, delivered, GameManager.Stars(delivered, gm.target));
+        string note = record && delivered > 0 ? "Neuer Rekord!" : "";
+        foreach (var m in locked)
+            if (Progress.Unlocked(m.order)) { note = m.title + " ist freigeschaltet!"; break; }
+        hud?.SetEndNote(note);
     }
 
     void UpdateSounds(GameManager gm)
@@ -58,6 +84,7 @@ public class GameHUD : MonoBehaviour
         {
             tracking = true;
             lastPhase = phase;
+            hud?.SetEndNote("");
             knownOrders.Clear();
             foreach (var o in gm.orders) knownOrders.Add(o.id);
             return;
@@ -67,7 +94,10 @@ public class GameHUD : MonoBehaviour
         {
             if (phase == GameManager.Phase.Laeuft) { Sfx.Play2D("runde_start", 0.8f); knownOrders.Clear(); lastTickSecond = -1; }
             else if (phase == GameManager.Phase.Ende)
+            {
+                Record(gm);
                 Sfx.Play2D(GameManager.Stars(gm.delivered.Value, gm.target) > 0 ? "runde_gewonnen" : "runde_verloren", 0.9f);
+            }
             lastPhase = phase;
         }
         if (phase != GameManager.Phase.Laeuft) return;

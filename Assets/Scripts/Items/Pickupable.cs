@@ -10,6 +10,7 @@ using UnityEngine;
 public class Pickupable : NetworkBehaviour
 {
     public const ulong NoHolder = ulong.MaxValue;
+    public const ulong CatHolder = ulong.MaxValue - 1; // die Katze trägt es (GameManager.Chaos)
 
     public string itemName = "Zutat";
     public float fryTime = 4f;      // roh -> gebraten
@@ -39,7 +40,7 @@ public class Pickupable : NetworkBehaviour
 
     public Rigidbody Body { get; private set; }
     public bool IsHeld => holder.Value != NoHolder;
-    public bool IsLocallyHeld => IsOwner ? localHeld : IsHeld;
+    public bool IsLocallyHeld => holder.Value == CatHolder || (IsOwner ? localHeld : IsHeld);
     public int Kind => Ingredients.KindIndex(itemName);
     public bool IsIngredient => Kind >= 0;
     public int IngredientCode => Ingredients.Code(Kind, state.Value);
@@ -117,7 +118,7 @@ public class Pickupable : NetworkBehaviour
 
     void Refresh()
     {
-        bool held = IsOwner ? localHeld : IsHeld;
+        bool held = holder.Value == CatHolder || (IsOwner ? localHeld : IsHeld);
         foreach (var c in colliders) c.enabled = !held;
         Body.isKinematic = held || !IsOwner;
     }

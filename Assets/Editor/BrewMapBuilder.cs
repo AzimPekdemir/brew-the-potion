@@ -28,19 +28,31 @@ public static class BrewMapBuilder
         public string file, root, prefix, profile, reflection;
         public int order;
         public float bloom, exposure, contrast, saturation, vignette;
+        // Kundschaft: Standplätze hinter der Theke (ab Kartenmitte), Auftritt, Sprechblase, Größe
+        public Vector3[] spots;
+        public Vector3 entry, bubble;
+        public float scale;
+        public int recipes;
+        public bool icicles;
     }
 
     static readonly Source[] Sources =
     {
         new Source { file = "turm.json", root = "Map_Turm", prefix = "T_", order = 1,
                      profile = "TurmProfile", reflection = "SpiegelungTurm",
-                     bloom = 1f, exposure = 0.25f, contrast = 8f, saturation = 8f, vignette = 0.22f },
+                     bloom = 1f, exposure = 0.25f, contrast = 8f, saturation = 8f, vignette = 0.22f,
+                     spots = new[] { new Vector3(0.72f, 0.4f, -7.15f), new Vector3(1.35f, 0.4f, -7.25f), new Vector3(1.98f, 0.4f, -7.15f) },
+                     entry = new Vector3(0f, -1.2f, 0f), bubble = new Vector3(0f, 1.55f, 0.85f), scale = 0.85f, recipes = 5 },
         new Source { file = "sumpf.json", root = "Map_Sumpf", prefix = "S_", order = 2,
                      profile = "SumpfProfile", reflection = "SpiegelungSumpf",
-                     bloom = 1.1f, exposure = 0.35f, contrast = 10f, saturation = 6f, vignette = 0.25f },
+                     bloom = 1.1f, exposure = 0.35f, contrast = 10f, saturation = 6f, vignette = 0.25f,
+                     spots = new[] { new Vector3(-1.18f, 0f, -6.8f), new Vector3(0f, 0f, -6.75f), new Vector3(1.18f, 0f, -6.8f) },
+                     entry = new Vector3(0f, 0f, -0.9f), bubble = new Vector3(0f, 1.55f, 0.4f), scale = 0.9f, recipes = 6 },
         new Source { file = "eis.json", root = "Map_Eis", prefix = "E_", order = 3,
                      profile = "EisProfile", reflection = "SpiegelungEis",
-                     bloom = 0.9f, exposure = 0.15f, contrast = 10f, saturation = 6f, vignette = 0.24f },
+                     bloom = 0.9f, exposure = 0.15f, contrast = 10f, saturation = 6f, vignette = 0.24f,
+                     spots = new[] { new Vector3(-1.25f, 0.08f, -6.65f), new Vector3(0f, 0.17f, -6.72f), new Vector3(1.2f, 0.12f, -6.65f) },
+                     entry = new Vector3(0f, 0f, -1.3f), bubble = new Vector3(0f, 1.6f, 0.35f), scale = 0.95f, recipes = 7, icicles = true },
     };
 
     // ----- Daten aus den Map-Dateien (Positionen relativ zur Kartenmitte) -----
@@ -138,6 +150,12 @@ public static class BrewMapBuilder
         map.lobbyPosition = new Vector3(0.9f, 1.9f, 0f);
         map.lobbyTarget = new Vector3(-1.5f, 0.85f, -4.6f);
         map.lobbyFov = 55f;
+        map.customerSpots = new[] { new Vector3(3.8f, 0.45f, -5.17f), new Vector3(4.27f, 0.45f, -5.25f),
+                                    new Vector3(4.73f, 0.45f, -5.17f), new Vector3(5.2f, 0.45f, -5.25f) };
+        map.customerEntry = new Vector3(0f, -1.1f, 0f);
+        map.customerBubble = new Vector3(0f, 1.45f, 0.3f);
+        map.customerScale = 0.72f;
+        map.recipes = Recipes.Basis;
         LinkHut();
         UpdateRecipeNames();
     }
@@ -251,7 +269,7 @@ public static class BrewMapBuilder
         var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
         var textMaterial = TextMaterial(font);
         Kettles(data, root, lights, font, textMaterial);
-        Texts(data, root, look, font, textMaterial);
+        Texts(data, root, look, font, textMaterial, source.recipes);
         PostProcessing(source, look);
 
         map.order = source.order;
@@ -274,6 +292,12 @@ public static class BrewMapBuilder
         map.water = data.water != null && data.water.on;
         map.waterLevel = map.water ? root.transform.position.y + data.water.level : 0f;
         map.softLanding = data.softLanding;
+        map.customerSpots = source.spots.Select(p => root.transform.position + p).ToArray();
+        map.customerEntry = source.entry;
+        map.customerBubble = source.bubble;
+        map.customerScale = source.scale;
+        map.recipes = source.recipes;
+        map.icicles = source.icicles;
     }
 
     static void Place(Source source, MapData data, GameObject look)
@@ -474,14 +498,14 @@ public static class BrewMapBuilder
         return go;
     }
 
-    static void Texts(MapData data, GameObject root, GameObject look, Font font, Material material)
+    static void Texts(MapData data, GameObject root, GameObject look, Font font, Material material, int recipes)
     {
         var group = Child(look, "Schrift");
         foreach (var t in data.texts)
         {
             var go = Child(group, t.name);
             go.transform.SetPositionAndRotation(root.transform.position + V(t.pos), Quaternion.LookRotation(-V(t.facing)));
-            if (t.kind == "rezepte") RecipeBoard(go, font, material, t.width, t.height);
+            if (t.kind == "rezepte") RecipeBoard(go, font, material, t.width, t.height, recipes);
             else Write(go, font, material, t.text, 0.022f, Cream);
         }
     }
@@ -615,6 +639,8 @@ public static class BrewMapBuilder
             report.AppendLine("Map " + map.order + " " + map.title + ": Starts " + (map.spawnPoints?.Length ?? 0) +
                               ", Abgabe " + (map.delivery != null ? map.delivery.name : "FEHLT") +
                               ", Optik " + map.visuals.Count(v => v != null) +
+                              ", Kundenplätze " + (map.customerSpots?.Length ?? 0) + "/" + map.maxOrders +
+                              ", Rezepte " + map.recipes + (map.icicles ? ", Eiszapfen" : "") +
                               (map.water ? ", Wasser bei " + map.waterLevel : "") +
                               (map.GetComponentsInChildren<Slippery>(true).Length > 0
                                   ? ", Eisflächen " + map.GetComponentsInChildren<Slippery>(true).Length : ""));

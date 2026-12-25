@@ -40,6 +40,13 @@ public class RoundHud
     readonly VisualElement crosshair, effectsBox, heldBox, heldIcon;
     readonly Label hint, effectsText, heldText;
 
+    // Finsternis (Strafe des Nachttranks): nur ein Lichtkreis bleibt
+    readonly VisualElement darkness;
+    Texture2D darkTexture;
+
+    // Was nur auf dieser Map vorkommt, und was am Rundenende freigeschaltet wurde
+    readonly Label lobbyNews, endNote;
+
     // Nutzt dieselben Panel-Einstellungen wie das Menü; ohne Menü gibt es keine Anzeige
     public static RoundHud Create()
     {
@@ -56,6 +63,11 @@ public class RoundHud
         root = doc.rootVisualElement;
         root.pickingMode = PickingMode.Ignore;
         root.AddToClassList("hud");
+
+        darkness = Box("hud-dark", root); // zuerst angelegt, liegt also unter allem anderen
+        darkTexture = DarkTexture();
+        darkness.style.backgroundImage = new StyleBackground(darkTexture);
+        Display(darkness, false);
 
         // Schild oben
         sign = Box("hud-sign", root);
@@ -86,6 +98,7 @@ public class RoundHud
         lobbyTitle = Text("hud-title", lobby);
         lobbyHint = Text("hud-text", lobby);
         lobbySolo = Text("hud-text hud-text--red", lobby);
+        lobbyNews = Text("hud-text hud-news", lobby);
         var goals = Box("hud-goals", lobby);
         for (int i = 0; i < 3; i++)
         {
@@ -105,6 +118,7 @@ public class RoundHud
         for (int i = 0; i < 3; i++) endGold[i] = Box("hud-star__gold", Box(places[i], row3));
         endDelivered = Line("Abgegeben", endPanel);
         endMissed = Line("Verpasst", endPanel);
+        endNote = Text("hud-text hud-text--red hud-note", endPanel);
         endNext = Text("hud-text hud-next", endPanel);
         endKeys = Text("hud-text hud-keys", endPanel);
 
@@ -123,6 +137,13 @@ public class RoundHud
         heldText = Text("hud-held__text", heldBox);
 
         Display(root, false);
+    }
+
+    // z. B. "Neuer Rekord!", leer = nichts
+    public void SetEndNote(string note)
+    {
+        endNote.text = note ?? "";
+        Display(endNote, !string.IsNullOrEmpty(note));
     }
 
     public void Show(GameManager gm, bool alone)
@@ -149,6 +170,25 @@ public class RoundHud
     public void Destroy()
     {
         if (host != null) Object.Destroy(host);
+        if (darkTexture != null) Object.Destroy(darkTexture);
+    }
+
+    // Durchsichtige Mitte, außen fast schwarz
+    static Texture2D DarkTexture()
+    {
+        const int size = 256;
+        var pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float r = new Vector2(x + 0.5f - size / 2f, y + 0.5f - size / 2f).magnitude / size;
+                float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((r - 0.11f) / 0.23f));
+                pixels[y * size + x] = new Color32(9, 5, 20, (byte)(249f * a));
+            }
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        texture.SetPixels32(pixels);
+        texture.Apply();
+        return texture;
     }
 
     void UpdateSign(GameManager gm)
@@ -204,8 +244,23 @@ public class RoundHud
         string solo = map != null && alone ? map.soloHint : "";
         lobbySolo.text = solo;
         Display(lobbySolo, !string.IsNullOrEmpty(solo));
+        lobbyNews.text = News(map);
         for (int i = 0; i < 3; i++) goalTexts[i].text = "ab " + GameManager.StarGoal(i + 1, gm.target) + " Tränken";
         lobbyStart.text = gm.IsServer ? "Enter: Runde starten" : "Warte, bis der Host startet";
+    }
+
+    static string News(GameMap map)
+    {
+        string news = "Vorsicht, die Hexenkatze klaut Zutaten!";
+        if (map == null) return news;
+        int count = Recipes.Count(map);
+        if (count > Recipes.Basis)
+        {
+            var added = Recipes.All[count - 1];
+            news = "Neu hier: " + added.name + " (" + added.penaltyName + ")\n" + news;
+        }
+        if (map.icicles) news += "\nAchtung, von der Decke fallen Eiszapfen!";
+        return news;
     }
 
     void UpdateEnd(GameManager gm)
@@ -260,7 +315,8 @@ public class RoundHud
             toastSince = Time.time;
         }
         toastText.text = gm.Message;
-        toast.EnableInClassList("hud-toast--bad", gm.Message.StartsWith("Zu spät") || gm.Message.StartsWith("Falsch"));
+        toast.EnableInClassList("hud-toast--bad", gm.Message.StartsWith("Zu spät") || gm.Message.StartsWith("Falsch")
+                                                || gm.Message.StartsWith("Die Katze ist") || gm.Message.StartsWith("Autsch"));
         Grow(toast, Mathf.Lerp(0.8f, 1f, (Time.time - toastSince) / 0.18f));
         toast.style.opacity = Mathf.Clamp01((gm.MessageUntil - Time.time) / 0.3f);
     }
@@ -281,7 +337,13 @@ public class RoundHud
         hint.text = tip ?? "";
         Display(hint, !string.IsNullOrEmpty(tip));
 
-        string penalties = aiming && player.TryGetComponent<PlayerEffects>(out var effects) ? effects.ActiveText : "";
+        PlayerEffects effects = null;
+        if (player != null) player.TryGetComponent(out effects);
+        float dark = effects != null && phase == GameManager.Phase.Laeuft ? effects.Darkness : 0f;
+        Display(darkness, dark > 0.001f);
+        darkness.style.opacity = dark;
+
+        string penalties = aiming && effects != null ? effects.ActiveText : "";
         effectsText.text = penalties;
         Display(effectsBox, !string.IsNullOrEmpty(penalties));
 
