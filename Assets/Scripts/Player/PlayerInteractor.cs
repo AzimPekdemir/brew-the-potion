@@ -56,7 +56,11 @@ public class PlayerInteractor : NetworkBehaviour
             var item = hit.collider.GetComponentInParent<Pickupable>();
             if (item != null)
             {
-                if (item.CanChopHere) item.ChopRpc();
+                if (item.CanChopHere)
+                {
+                    item.ChopRpc();
+                    if (TryGetComponent<PlayerAvatar>(out var figure)) figure.ChopRpc();
+                }
                 else item.RequestPickupRpc();
                 return;
             }
@@ -130,6 +134,7 @@ public class PlayerInteractor : NetworkBehaviour
         var item = held;
         held = null;
         Sfx.Play("werfen", cam.transform.position + cam.transform.forward * 0.5f, 0.5f, 0.1f);
+        if (TryGetComponent<PlayerAvatar>(out var avatar)) avatar.ThrowRpc();
         item.LocalRelease(item.transform.position, item.transform.rotation,
             cam.transform.forward * throwForce + Vector3.up * throwUpForce);
     }

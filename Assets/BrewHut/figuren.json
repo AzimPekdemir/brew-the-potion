@@ -1,0 +1,925 @@
+{
+ "models": [
+  {
+   "name": "Figur_Hexe_Koerper",
+   "min": [
+    -0.35679924488067627,
+    -0.3626488149166107,
+    -0.21155717968940735
+   ],
+   "max": [
+    0.362377792596817,
+    0.3548088073730469,
+    0.6999999284744263
+   ],
+   "tris": 8306,
+   "materials": [
+    "robe_violet",
+    "robe_violet_dark",
+    "leather_brown",
+    "gold",
+    "glass",
+    "liq_green",
+    "cork",
+    "string",
+    "liq_magenta",
+    "stocking_green",
+    "sack",
+    "leaf_dark",
+    "leaf",
+    "skin"
+   ]
+  },
+  {
+   "name": "Figur_Hexe_Kopf",
+   "min": [
+    -0.39940112829208374,
+    -0.3787780702114105,
+    -0.18173372745513916
+   ],
+   "max": [
+    0.3980238139629364,
+    0.4042750895023346,
+    0.7193458080291748
+   ],
+   "tris": 14884,
+   "materials": [
+    "skin",
+    "eye_white",
+    "eye_dark",
+    "eye_shine",
+    "hair_copper",
+    "blush",
+    "lips",
+    "robe_violet",
+    "leather_brown",
+    "gold",
+    "sack",
+    "robe_violet_dark",
+    "string"
+   ]
+  },
+  {
+   "name": "Figur_Hexe_Arm_R",
+   "min": [
+    -0.18793658912181854,
+    -0.11151857674121857,
+    -0.5434311032295227
+   ],
+   "max": [
+    0.0729999840259552,
+    0.07551857829093933,
+    0.07299995422363281
+   ],
+   "tris": 2670,
+   "materials": [
+    "robe_violet",
+    "robe_violet_dark",
+    "skin"
+   ]
+  },
+  {
+   "name": "Figur_Hexe_Bein_R",
+   "min": [
+    -0.08400000631809235,
+    -0.24240559339523315,
+    -0.6000000238418579
+   ],
+   "max": [
+    0.08400000631809235,
+    0.08800000697374344,
+    0.022000014781951904
+   ],
+   "tris": 3224,
+   "materials": [
+    "stocking_green",
+    "stocking_dark",
+    "leather_brown",
+    "wood_dark",
+    "gold"
+   ]
+  },
+  {
+   "name": "Figur_Hexe_Arm_L",
+   "min": [
+    -0.072999969124794,
+    -0.11151857674121857,
+    -0.5434311032295227
+   ],
+   "max": [
+    0.18793658912181854,
+    0.07551857829093933,
+    0.07299995422363281
+   ],
+   "tris": 2670,
+   "materials": [
+    "robe_violet",
+    "robe_violet_dark",
+    "skin"
+   ]
+  },
+  {
+   "name": "Figur_Hexe_Bein_L",
+   "min": [
+    -0.08400000631809235,
+    -0.24240559339523315,
+    -0.6000000238418579
+   ],
+   "max": [
+    0.08400000631809235,
+    0.08800000697374344,
+    0.022000014781951904
+   ],
+   "tris": 3224,
+   "materials": [
+    "stocking_green",
+    "stocking_dark",
+    "leather_brown",
+    "wood_dark",
+    "gold"
+   ]
+  },
+  {
+   "name": "Figur_Hexenmeister_Koerper",
+   "min": [
+    -0.3329641819000244,
+    -0.32582205533981323,
+    -0.4130000174045563
+   ],
+   "max": [
+    0.32668861746788025,
+    0.33209899067878723,
+    0.6999999284744263
+   ],
+   "tris": 8080,
+   "materials": [
+    "robe_teal",
+    "gold",
+    "string",
+    "leather_red",
+    "paper",
+    "leather_brown",
+    "sack",
+    "robe_teal_dark",
+    "skin_warm"
+   ]
+  },
+  {
+   "name": "Figur_Hexenmeister_Kopf",
+   "min": [
+    -0.3223518133163452,
+    -0.3193895220756531,
+    -0.29046767950057983
+   ],
+   "max": [
+    0.3240697383880615,
+    0.34206920862197876,
+    0.9003047943115234
+   ],
+   "tris": 16386,
+   "materials": [
+    "skin_warm",
+    "eye_white",
+    "eye_dark",
+    "eye_shine",
+    "beard_white",
+    "brass",
+    "robe_teal_dark",
+    "robe_teal",
+    "gold"
+   ]
+  },
+  {
+   "name": "Figur_Hexenmeister_Arm_R",
+   "min": [
+    -0.19652940332889557,
+    -0.12016523629426956,
+    -0.5434311032295227
+   ],
+   "max": [
+    0.0729999840259552,
+    0.08416523784399033,
+    0.07299995422363281
+   ],
+   "tris": 2670,
+   "materials": [
+    "robe_teal",
+    "robe_teal_dark",
+    "gold",
+    "skin_warm"
+   ]
+  },
+  {
+   "name": "Figur_Hexenmeister_Bein_R",
+   "min": [
+    -0.07024495303630829,
+    -0.3108043074607849,
+    -0.6023485660552979
+   ],
+   "max": [
+    0.06624495983123779,
+    0.07000000029802322,
+    0.019999980926513672
+   ],
+   "tris": 1888,
+   "materials": [
+    "robe_teal_dark",
+    "leather_red",
+    "wood_dark",
+    "gold"
+   ]
+  },
+  {
+   "name": "Figur_Hexenmeister_Arm_L",
+   "min": [
+    -0.072999969124794,
+    -0.12016523629426956,
+    -0.5434311032295227
+   ],
+   "max": [
+    0.19652940332889557,
+    0.08416523784399033,
+    0.07299995422363281
+   ],
+   "tris": 2670,
+   "materials": [
+    "robe_teal",
+    "robe_teal_dark",
+    "gold",
+    "skin_warm"
+   ]
+  },
+  {
+   "name": "Figur_Hexenmeister_Bein_L",
+   "min": [
+    -0.06624495983123779,
+    -0.3108043074607849,
+    -0.6023485660552979
+   ],
+   "max": [
+    0.07024495303630829,
+    0.07000000029802322,
+    0.019999980926513672
+   ],
+   "tris": 1888,
+   "materials": [
+    "robe_teal_dark",
+    "leather_red",
+    "wood_dark",
+    "gold"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "beard_white",
+   "tex": "",
+   "normal": "",
+   "color": "#d8d2c6",
+   "tint": "",
+   "rough": 0.75,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "blush",
+   "tex": "",
+   "normal": "",
+   "color": "#dc7a66",
+   "tint": "",
+   "rough": 0.7,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "brass",
+   "tex": "brass.jpg",
+   "normal": "brass_n.png",
+   "color": "",
+   "tint": "",
+   "rough": 0.34,
+   "metal": 0.9,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "cork",
+   "tex": "",
+   "normal": "",
+   "color": "#8f6436",
+   "tint": "",
+   "rough": 0.95,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "eye_dark",
+   "tex": "",
+   "normal": "",
+   "color": "#1a100c",
+   "tint": "",
+   "rough": 0.15,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "eye_shine",
+   "tex": "",
+   "normal": "",
+   "color": "#ffffff",
+   "tint": "",
+   "rough": 0.2,
+   "metal": 0.0,
+   "emit": "#ffffff",
+   "emitTex": false,
+   "power": 0.5,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "eye_white",
+   "tex": "",
+   "normal": "",
+   "color": "#ece7dc",
+   "tint": "",
+   "rough": 0.28,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "glass",
+   "tex": "",
+   "normal": "",
+   "color": "#4f7f7c",
+   "tint": "",
+   "rough": 0.03,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 0.36
+  },
+  {
+   "name": "gold",
+   "tex": "",
+   "normal": "",
+   "color": "#c59a3e",
+   "tint": "",
+   "rough": 0.32,
+   "metal": 1.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "hair_black",
+   "tex": "",
+   "normal": "",
+   "color": "#2c1e38",
+   "tint": "",
+   "rough": 0.45,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "hair_copper",
+   "tex": "",
+   "normal": "",
+   "color": "#b4521c",
+   "tint": "",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leaf",
+   "tex": "",
+   "normal": "",
+   "color": "#6cb53a",
+   "tint": "",
+   "rough": 0.55,
+   "metal": 0.0,
+   "emit": "#4f9a28",
+   "emitTex": false,
+   "power": 0.06,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leaf_dark",
+   "tex": "",
+   "normal": "",
+   "color": "#438a30",
+   "tint": "",
+   "rough": 0.65,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leather_brown",
+   "tex": "leather.jpg",
+   "normal": "leather_n.png",
+   "color": "",
+   "tint": "#5c3a20",
+   "rough": 0.55,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "leather_red",
+   "tex": "leather.jpg",
+   "normal": "leather_n.png",
+   "color": "",
+   "tint": "#6d1d18",
+   "rough": 0.5,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "lips",
+   "tex": "",
+   "normal": "",
+   "color": "#8e3530",
+   "tint": "",
+   "rough": 0.45,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "liq_green",
+   "tex": "",
+   "normal": "",
+   "color": "#0f6e22",
+   "tint": "",
+   "rough": 0.12,
+   "metal": 0.0,
+   "emit": "#14c22c",
+   "emitTex": false,
+   "power": 0.5,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "liq_magenta",
+   "tex": "",
+   "normal": "",
+   "color": "#8c0f74",
+   "tint": "",
+   "rough": 0.12,
+   "metal": 0.0,
+   "emit": "#e010b8",
+   "emitTex": false,
+   "power": 0.6,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "paper",
+   "tex": "",
+   "normal": "",
+   "color": "#b89c66",
+   "tint": "",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_gruen",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#47772f",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_gruen_dark",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#2a491f",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_rot",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#932a2b",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_rot_dark",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#5c181c",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_teal",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#206576",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_teal_dark",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#154350",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_violet",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#6d2e8a",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "robe_violet_dark",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#41205a",
+   "rough": 0.92,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "sack",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#8d7147",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "skin",
+   "tex": "",
+   "normal": "",
+   "color": "#e6ad86",
+   "tint": "",
+   "rough": 0.62,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "skin_warm",
+   "tex": "",
+   "normal": "",
+   "color": "#cf956f",
+   "tint": "",
+   "rough": 0.62,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "stocking_dark",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#221f2a",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "stocking_green",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#7fba4c",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "stocking_violet",
+   "tex": "fabric.jpg",
+   "normal": "fabric_n.png",
+   "color": "",
+   "tint": "#8443a4",
+   "rough": 0.9,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "string",
+   "tex": "",
+   "normal": "",
+   "color": "#b7945f",
+   "tint": "",
+   "rough": 1.0,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  },
+  {
+   "name": "wood_dark",
+   "tex": "wood.jpg",
+   "normal": "wood_n.png",
+   "color": "",
+   "tint": "#9a857c",
+   "rough": 0.66,
+   "metal": 0.0,
+   "emit": "",
+   "emitTex": false,
+   "power": 0.0,
+   "nstrength": 1.0,
+   "alpha": 1.0
+  }
+ ],
+ "teile": [
+  {
+   "figur": "Hexe",
+   "teil": "Koerper",
+   "model": "Figur_Hexe_Koerper",
+   "pos": [
+    0,
+    0.6,
+    0
+   ]
+  },
+  {
+   "figur": "Hexe",
+   "teil": "Kopf",
+   "model": "Figur_Hexe_Kopf",
+   "pos": [
+    0,
+    1.24,
+    0
+   ]
+  },
+  {
+   "figur": "Hexe",
+   "teil": "Arm_R",
+   "model": "Figur_Hexe_Arm_R",
+   "pos": [
+    0.205,
+    1.11,
+    0
+   ]
+  },
+  {
+   "figur": "Hexe",
+   "teil": "Bein_R",
+   "model": "Figur_Hexe_Bein_R",
+   "pos": [
+    0.09,
+    0.6,
+    0
+   ]
+  },
+  {
+   "figur": "Hexe",
+   "teil": "Arm_L",
+   "model": "Figur_Hexe_Arm_L",
+   "pos": [
+    -0.205,
+    1.11,
+    0
+   ]
+  },
+  {
+   "figur": "Hexe",
+   "teil": "Bein_L",
+   "model": "Figur_Hexe_Bein_L",
+   "pos": [
+    -0.09,
+    0.6,
+    0
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "teil": "Koerper",
+   "model": "Figur_Hexenmeister_Koerper",
+   "pos": [
+    0,
+    0.6,
+    0
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "teil": "Kopf",
+   "model": "Figur_Hexenmeister_Kopf",
+   "pos": [
+    0,
+    1.24,
+    0
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "teil": "Arm_R",
+   "model": "Figur_Hexenmeister_Arm_R",
+   "pos": [
+    0.205,
+    1.11,
+    0
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "teil": "Bein_R",
+   "model": "Figur_Hexenmeister_Bein_R",
+   "pos": [
+    0.09,
+    0.6,
+    0
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "teil": "Arm_L",
+   "model": "Figur_Hexenmeister_Arm_L",
+   "pos": [
+    -0.205,
+    1.11,
+    0
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "teil": "Bein_L",
+   "model": "Figur_Hexenmeister_Bein_L",
+   "pos": [
+    -0.09,
+    0.6,
+    0
+   ]
+  }
+ ],
+ "varianten": [
+  {
+   "figur": "Hexe",
+   "von": [],
+   "nach": []
+  },
+  {
+   "figur": "Hexenmeister",
+   "von": [],
+   "nach": []
+  },
+  {
+   "figur": "Hexe",
+   "von": [
+    "robe_violet",
+    "robe_violet_dark",
+    "hair_copper",
+    "stocking_green"
+   ],
+   "nach": [
+    "robe_gruen",
+    "robe_gruen_dark",
+    "hair_black",
+    "stocking_violet"
+   ]
+  },
+  {
+   "figur": "Hexenmeister",
+   "von": [
+    "robe_teal",
+    "robe_teal_dark"
+   ],
+   "nach": [
+    "robe_rot",
+    "robe_rot_dark"
+   ]
+  }
+ ]
+}

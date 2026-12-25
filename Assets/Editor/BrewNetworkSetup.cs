@@ -211,6 +211,7 @@ public static class BrewNetworkSetup
 
         var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabFolder + "/Player.prefab");
         Object.DestroyImmediate(root);
+        BrewFigureBuilder.Build(); // Platzhalter durch Hexe und Hexenmeister ersetzen
         return prefab;
     }
 

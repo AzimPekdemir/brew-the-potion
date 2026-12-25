@@ -25,7 +25,7 @@ public class PlayerNetwork : NetworkBehaviour
     {
         var go = new GameObject("NameTag");
         go.transform.SetParent(transform, false);
-        go.transform.localPosition = new Vector3(0f, 2.2f, 0f);
+        go.transform.localPosition = new Vector3(0f, 2.38f, 0f); // über den Hutspitzen
         nameTag = go.AddComponent<TextMesh>();
         var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         nameTag.font = font;

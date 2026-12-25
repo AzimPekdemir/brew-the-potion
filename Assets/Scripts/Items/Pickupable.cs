@@ -24,6 +24,19 @@ public class Pickupable : NetworkBehaviour
     public readonly NetworkVariable<IngredientState> state = new NetworkVariable<IngredientState>(IngredientState.Roh);
     public readonly NetworkVariable<float> chopProgress = new NetworkVariable<float>(0f);
 
+    static readonly List<Pickupable> spawned = new List<Pickupable>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() => spawned.Clear();
+
+    // Was dieser Spieler gerade trägt (oder null)
+    public static Pickupable HeldBy(ulong client)
+    {
+        foreach (var p in spawned)
+            if (p != null && p.IsSpawned && p.holder.Value == client) return p;
+        return null;
+    }
+
     public Rigidbody Body { get; private set; }
     public bool IsHeld => holder.Value != NoHolder;
     public bool IsLocallyHeld => IsOwner ? localHeld : IsHeld;
@@ -61,6 +74,7 @@ public class Pickupable : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        spawned.Add(this);
         holder.OnValueChanged += OnHolderChanged;
         state.OnValueChanged += OnVisualChanged;
         chopProgress.OnValueChanged += OnChopChanged;
@@ -72,6 +86,7 @@ public class Pickupable : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        spawned.Remove(this);
         holder.OnValueChanged -= OnHolderChanged;
         state.OnValueChanged -= OnVisualChanged;
         chopProgress.OnValueChanged -= OnChopChanged;
