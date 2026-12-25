@@ -3,7 +3,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 // Hauptmenü (mit Hosten und Beitreten), Pausemenü (Esc) und Einstellungen.
-// Im Hauptmenü hängt alles als Ladenschild links, in der Pause hängt die Rolle in der Mitte.
+// Das Hauptmenü ist ein Ladenschild. Jede Unterseite ist eine Rolle an Ketten:
+// Hosten und Beitreten links, Pause und Einstellungen in der Mitte.
 [RequireComponent(typeof(UIDocument))]
 public class MenuController : MonoBehaviour
 {
@@ -23,7 +24,6 @@ public class MenuController : MonoBehaviour
     Screen current = Screen.Main;
     Screen settingsReturn = Screen.Main;
     bool wasInSession;
-    bool centered; // Pause: Rolle in der Mitte statt Ladenschild links
 
     void OnEnable()
     {
@@ -104,6 +104,8 @@ public class MenuController : MonoBehaviour
 
         sensitivitySlider.value = GameSettings.MouseSensitivity;
         volumeSlider.value = GameSettings.Volume;
+        AddFill(sensitivitySlider);
+        AddFill(volumeSlider);
         sensitivitySlider.RegisterValueChangedCallback(e => GameSettings.MouseSensitivity = e.newValue);
         volumeSlider.RegisterValueChangedCallback(e => GameSettings.Volume = e.newValue);
         root.Q<Button>("micPrevButton").clicked += () => CycleMic(-1);
@@ -142,12 +144,12 @@ public class MenuController : MonoBehaviour
             else Show(Screen.Pause);
         }
 
-        // Das Schild pendelt ganz leicht, in der Pause hängt alles still
-        float angle = centered ? 0f : Mathf.Sin(Time.unscaledTime * 1.1f) * Sway;
+        // Nur das Ladenschild pendelt ganz leicht, auf den Zetteln hält alles still
+        float angle = current == Screen.Main ? Mathf.Sin(Time.unscaledTime * 1.1f) * Sway : 0f;
         column.style.rotate = new Rotate(new Angle(angle, AngleUnit.Degree));
 
         UpdateMapRows(net, inSession);
-        sensitivityValue.text = (GameSettings.MouseSensitivity * 10f).ToString("0.0");
+        sensitivityValue.text = (GameSettings.MouseSensitivity * 10f).ToString("0.0").Replace('.', ',');
         volumeValue.text = Mathf.RoundToInt(GameSettings.Volume * 100f) + " %";
         if (current == Screen.Settings) micLabel.text = MicText();
     }
@@ -164,15 +166,21 @@ public class MenuController : MonoBehaviour
         bool inSession = NetworkUI.Instance != null && NetworkUI.Instance.InSession;
         bool open = screen != Screen.None;
         // Beim Verlassen läuft die Session noch kurz: das Hauptmenü sieht trotzdem gleich richtig aus
-        centered = inSession && screen != Screen.Main;
+        bool centered = screen == Screen.Settings || (inSession && screen != Screen.Main);
+        // Alles außer dem Hauptmenü ist ein Zettel an langen Ketten, ohne das große Schild
+        bool side = screen == Screen.Host || screen == Screen.Join;
+        bool hanging = centered || side;
         column.EnableInClassList("column--center", centered);
+        column.EnableInClassList("column--hang", side && !centered);
+        hang.EnableInClassList("hang--wide", screen == Screen.Settings || screen == Screen.Pause);
+        hang.EnableInClassList("hang--side", side);
         Toggle(column, open);
-        Toggle(sign, !centered);
-        Toggle(hang, centered);
-        Toggle(hangSpacer, centered);
+        Toggle(sign, !hanging);
+        Toggle(hang, hanging);
+        Toggle(hangSpacer, hanging);
         Toggle(scrim, open && !centered);
         Toggle(dim, open && centered);
-        Toggle(nameTag, open && !centered && screen != Screen.Settings);
+        Toggle(nameTag, open && !centered);
         IsOpen = inSession && open;
         FirstPersonController.LockCursor(inSession && !open);
 
@@ -185,6 +193,17 @@ public class MenuController : MonoBehaviour
     }
 
     static void Toggle(VisualElement e, bool visible) => e.EnableInClassList("hidden", !visible);
+
+    // Roter Balken bis zum Knopf, damit man auf einen Blick sieht, wie hoch der Regler steht
+    static void AddFill(Slider slider)
+    {
+        var fill = new VisualElement { pickingMode = PickingMode.Ignore };
+        fill.AddToClassList("slider__fill");
+        slider.Q(className: "unity-base-slider__tracker").Add(fill);
+        void Set(float v) => fill.style.width = Length.Percent(100f * Mathf.InverseLerp(slider.lowValue, slider.highValue, v));
+        Set(slider.value);
+        slider.RegisterValueChangedCallback(e => Set(e.newValue));
+    }
 
     void OpenSettings(Screen returnTo)
     {
@@ -214,6 +233,7 @@ public class MenuController : MonoBehaviour
         pauseMapPrev.SetEnabled(!running && Maps.All.Count > 1);
         pauseMapNext.SetEnabled(!running && Maps.All.Count > 1);
         pauseMapHint.text = running ? "Wechseln geht nach der Runde." : "";
+        Toggle(pauseMapHint, running);
     }
 
     static void CycleMap(int dir)
@@ -247,8 +267,14 @@ public class MenuController : MonoBehaviour
         var vc = VoiceChat.Instance;
         if (vc == null || !vc.IsReady) return "Voice nicht bereit";
         if (vc.InputDevices.Count == 0) return "Kein Mikrofon gefunden";
-        string n = vc.ActiveInputDeviceName;
-        return string.IsNullOrEmpty(n) ? "Standard" : n;
+        // Vivox nennt seine eigenen Einträge auf Englisch
+        return vc.ActiveInputDeviceName switch
+        {
+            null or "" or "Default System Device" => "Standard (System)",
+            "Default Communication Device" => "Standard (Anrufe)",
+            "No Device" => "Kein Mikrofon",
+            string name => name
+        };
     }
 
     static void Quit()

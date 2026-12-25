@@ -65,6 +65,12 @@
     width: auto;
 }
 
+/* Hosten und Beitreten: die Rolle haengt links an langen Ketten, rechts sieht man die Map */
+.column--hang {
+    bottom: 0;
+    width: 560px;
+}
+
 .hang {
     flex-grow: 1;
     flex-direction: row;
@@ -72,6 +78,14 @@
     width: 480px;
     padding: 0 50px;
     margin-bottom: -8px;
+}
+
+.hang--side {
+    width: 560px;
+}
+
+.hang--wide {
+    width: 840px;
 }
 
 .hang__chain {
@@ -134,8 +148,8 @@
 }
 
 .plank {
-    width: 320px;
-    height: 76px;
+    width: 340px;
+    height: 80px;
     flex-shrink: 0;
     margin: 14px 0 0 0;
     padding: 0 0 4px 0;
@@ -150,7 +164,7 @@
     -unity-slice-scale: 0.5px;
     -unity-background-image-tint-color: rgb(228, 222, 216);
     color: var(--c-cream);
-    font-size: 32px;
+    font-size: 36px;
     -unity-text-align: middle-center;
     text-shadow: 2px 2px 0 var(--c-shadow);
     transition-duration: 0.12s;
@@ -158,14 +172,21 @@
 
 .plank--primary {
     background-image: url("project://database/Assets/UI/Menu/Art/plank_red.png");
-    font-size: 36px;
+    font-size: 40px;
+}
+
+.plank--back {
+    width: 240px;
+    height: 66px;
+    margin-top: 10px;
+    font-size: 30px;
 }
 
 .plank--small {
-    width: 150px;
-    height: 58px;
+    width: 180px;
+    height: 64px;
     margin: 0;
-    font-size: 24px;
+    font-size: 28px;
 }
 
 .plank:hover {
@@ -216,7 +237,7 @@
     background-color: rgba(0, 0, 0, 0);
     border-width: 0;
     color: var(--c-ink);
-    font-size: 28px;
+    font-size: 32px;
     transition-duration: 0.12s;
 }
 
@@ -238,10 +259,10 @@
 
 /* ---------------------------------------------------------------- Pergamentrolle */
 .scroll {
-    width: 480px;
+    width: 560px;
     flex-shrink: 0;
     margin-top: -16px;
-    padding: 90px 56px 76px 56px;
+    padding: 88px 58px 76px 58px;
     align-items: center;
     background-image: url("project://database/Assets/UI/Menu/Art/scroll.png");
     -unity-slice-left: 160;
@@ -251,33 +272,88 @@
     -unity-slice-scale: 0.5px;
 }
 
+.scroll--wide {
+    width: 840px;
+    padding-left: 70px;
+    padding-right: 70px;
+}
+
 .heading {
-    margin: 0 0 10px 0;
+    margin: 0 0 16px 0;
     padding: 0;
-    font-size: 44px;
+    font-size: 52px;
+}
+
+/* Fliesstext in Gross- und Kleinbuchstaben: Kapitaelchen sind klein schwer zu lesen */
+.caption,
+.note,
+.line__label,
+.line__value,
+.choice--small {
+    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglish_400Regular.ttf");
+    color: var(--c-ink);
 }
 
 .caption {
-    margin: 10px 0 4px 0;
+    margin: 4px 0 8px 0;
     padding: 0;
-    color: var(--c-ink-soft);
-    font-size: 24px;
+    font-size: 32px;
 }
 
 .note {
     align-self: stretch;
-    min-height: 56px;
-    margin: 8px 0 4px 0;
+    min-height: 100px;
+    margin: 14px 0 0 0;
     padding: 0;
-    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglish_400Regular_Italic.ttf");
-    color: var(--c-ink-soft);
-    font-size: 21px;
+    font-size: 28px;
     white-space: normal;
     -unity-text-align: upper-center;
 }
 
 .note--short {
-    min-height: 26px;
+    min-height: 0;
+    margin: 0 0 10px 0;
+    color: var(--c-red-ink);
+}
+
+/* Eine Zeile pro Sache, durch Tintenstriche getrennt */
+.line {
+    flex-direction: row;
+    align-items: center;
+    align-self: stretch;
+    min-height: 100px;
+    border-top-width: 2px;
+    border-color: rgba(46, 24, 10, 0.3);
+}
+
+.line__label {
+    width: 320px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 32px;
+    -unity-text-align: middle-left;
+}
+
+.line__label--short {
+    width: 150px;
+}
+
+.line__value {
+    width: 100px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 32px;
+    -unity-text-align: middle-right;
+}
+
+.actions {
+    align-self: stretch;
+    align-items: center;
+    padding-top: 8px;
+    border-top-width: 2px;
+    border-color: rgba(46, 24, 10, 0.3);
 }
 
 .box {
@@ -297,7 +373,7 @@
     flex-basis: 0;
     margin: 0 8px;
     padding: 0;
-    font-size: 32px;
+    font-size: 38px;
     -unity-text-align: middle-center;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -305,15 +381,17 @@
 }
 
 .choice--small {
-    font-size: 21px;
+    font-size: 30px;
     white-space: normal;
 }
 
 .code-value {
     flex-grow: 1;
+    margin: 0;
     padding: 0;
-    font-size: 40px;
-    letter-spacing: 5px;
+    font-size: 46px;
+    letter-spacing: 6px;
+    -unity-text-align: middle-center;
 }
 
 .input {
@@ -342,15 +420,9 @@
     --unity-selection-color: rgba(160, 80, 30, 0.35);
 }
 
-.setting-row {
-    flex-direction: row;
-    justify-content: space-between;
-    align-self: stretch;
-}
-
 .slider {
-    align-self: stretch;
-    height: 40px;
+    flex-grow: 1;
+    height: 52px;
     margin: 0;
 }
 
@@ -367,24 +439,34 @@
     left: 0;
     right: 0;
     top: 17px;
-    height: 6px;
-    border-width: 0;
-    border-radius: 3px;
-    background-color: rgba(84, 46, 18, 0.75);
+    height: 18px;
+    border-width: 2px;
+    border-radius: 9px;
+    border-color: rgb(46, 24, 10);
+    background-color: rgba(84, 46, 18, 0.2);
+}
+
+.slider__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 7px;
+    background-color: rgb(156, 52, 28);
 }
 
 .slider .unity-base-slider__dragger {
     position: absolute;
     top: 3px;
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     border-width: 0;
     background-color: rgba(0, 0, 0, 0);
     background-image: url("project://database/Assets/UI/Menu/Art/knob.png");
 }
 
 .status {
-    width: 420px;
+    width: 460px;
     flex-shrink: 0;
     margin-top: 6px;
     padding: 16px 28px 20px 28px;
@@ -394,8 +476,8 @@
     -unity-slice-top: 48;
     -unity-slice-bottom: 48;
     -unity-slice-scale: 0.5px;
-    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglish_400Regular_Italic.ttf");
-    font-size: 22px;
+    -unity-font: url("project://database/Assets/UI/Fonts/IMFellEnglish_400Regular.ttf");
+    font-size: 28px;
     white-space: normal;
     -unity-text-align: middle-center;
 }

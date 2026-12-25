@@ -27,7 +27,7 @@
                 </ui:VisualElement>
                 <ui:Label name="mapHint" class="note" />
                 <ui:Button name="hostButton" text="Spiel hosten" class="plank plank--primary" />
-                <ui:Button name="hostBackButton" text="Zurück" class="link" />
+                <ui:Button name="hostBackButton" text="Zurück" class="plank plank--back" />
             </ui:VisualElement>
 
             <ui:VisualElement name="joinMenu" class="scroll hidden">
@@ -35,49 +35,54 @@
                 <ui:Label text="Code von deinem Freund" class="caption" />
                 <ui:TextField name="codeField" max-length="12" class="input input--code" />
                 <ui:Button name="joinButton" text="Beitreten" class="plank plank--primary" />
-                <ui:Button name="joinBackButton" text="Zurück" class="link" />
+                <ui:Button name="joinBackButton" text="Zurück" class="plank plank--back" />
             </ui:VisualElement>
 
-            <ui:VisualElement name="pauseMenu" class="scroll hidden">
+            <!-- Pause und Einstellungen: breite Rolle, links der Name, rechts die Bedienung -->
+            <ui:VisualElement name="pauseMenu" class="scroll scroll--wide hidden">
                 <ui:Label text="Pause" class="heading" />
-                <ui:Label text="Code für Freunde" class="caption" />
-                <ui:VisualElement class="row">
+                <ui:VisualElement class="line">
+                    <ui:Label text="Code" class="line__label line__label--short" />
                     <ui:Label name="codeLabel" text="------" class="code-value" />
                     <ui:Button name="copyButton" text="Kopieren" class="plank plank--small" />
                 </ui:VisualElement>
                 <ui:VisualElement name="pauseMapBox" class="box">
-                    <ui:Label text="Map" class="caption" />
-                    <ui:VisualElement class="row">
+                    <ui:VisualElement class="line">
+                        <ui:Label text="Map" class="line__label line__label--short" />
                         <ui:Button name="pauseMapPrevButton" class="arrow" />
                         <ui:Label name="pauseMapLabel" text="-" class="choice" />
                         <ui:Button name="pauseMapNextButton" class="arrow arrow--right" />
                     </ui:VisualElement>
                     <ui:Label name="pauseMapHint" class="note note--short" />
                 </ui:VisualElement>
-                <ui:Button name="resumeButton" text="Weiter" class="plank plank--primary" />
-                <ui:Button name="pauseSettingsButton" text="Einstellungen" class="plank" />
-                <ui:Button name="leaveButton" text="Spiel verlassen" class="link" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="resumeButton" text="Weiter" class="plank plank--primary" />
+                    <ui:Button name="pauseSettingsButton" text="Einstellungen" class="plank" />
+                    <ui:Button name="leaveButton" text="Spiel verlassen" class="link" />
+                </ui:VisualElement>
             </ui:VisualElement>
 
-            <ui:VisualElement name="settingsMenu" class="scroll hidden">
+            <ui:VisualElement name="settingsMenu" class="scroll scroll--wide hidden">
                 <ui:Label text="Einstellungen" class="heading" />
-                <ui:VisualElement class="setting-row">
-                    <ui:Label text="Maus-Empfindlichkeit" class="caption" />
-                    <ui:Label name="sensitivityValue" class="caption" />
+                <ui:VisualElement class="line">
+                    <ui:Label text="Maus-Empfindlichkeit" class="line__label" />
+                    <ui:Slider name="sensitivitySlider" low-value="0.02" high-value="0.4" class="slider" />
+                    <ui:Label name="sensitivityValue" class="line__value" />
                 </ui:VisualElement>
-                <ui:Slider name="sensitivitySlider" low-value="0.02" high-value="0.4" class="slider" />
-                <ui:VisualElement class="setting-row">
-                    <ui:Label text="Lautstärke" class="caption" />
-                    <ui:Label name="volumeValue" class="caption" />
+                <ui:VisualElement class="line">
+                    <ui:Label text="Lautstärke" class="line__label" />
+                    <ui:Slider name="volumeSlider" low-value="0" high-value="1" class="slider" />
+                    <ui:Label name="volumeValue" class="line__value" />
                 </ui:VisualElement>
-                <ui:Slider name="volumeSlider" low-value="0" high-value="1" class="slider" />
-                <ui:Label text="Mikrofon" class="caption" />
-                <ui:VisualElement class="row">
+                <ui:VisualElement class="line">
+                    <ui:Label text="Mikrofon" class="line__label" />
                     <ui:Button name="micPrevButton" class="arrow" />
                     <ui:Label name="micLabel" text="-" class="choice choice--small" />
                     <ui:Button name="micNextButton" class="arrow arrow--right" />
                 </ui:VisualElement>
-                <ui:Button name="backButton" text="Zurück" class="link" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="backButton" text="Zurück" class="plank" />
+                </ui:VisualElement>
             </ui:VisualElement>
 
             <ui:Label name="statusLabel" class="status hidden" />
