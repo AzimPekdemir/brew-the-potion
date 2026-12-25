@@ -2,29 +2,42 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-// Hauptmenü, Pausemenü (Esc) und Einstellungen.
+// Hauptmenü (mit Hosten und Beitreten), Pausemenü (Esc) und Einstellungen.
+// Im Hauptmenü hängt alles als Ladenschild links, in der Pause hängt die Rolle in der Mitte.
 [RequireComponent(typeof(UIDocument))]
 public class MenuController : MonoBehaviour
 {
     // True, solange im Spiel das Pause- oder Einstellungsmenü offen ist
     public static bool IsOpen { get; private set; }
 
-    VisualElement mainMenu, pauseMenu, settingsMenu;
+    const float Sway = 0.35f; // Grad, so weit pendelt das Schild
+
+    VisualElement column, sign, scrim, dim, nameTag, hang, hangSpacer;
+    VisualElement mainMenu, hostMenu, joinMenu, pauseMenu, settingsMenu, pauseMapBox;
     TextField nameField, codeField;
     Label statusLabel, codeLabel, micLabel, sensitivityValue, volumeValue, mapLabel, mapHint, pauseMapLabel, pauseMapHint;
     Button hostButton, joinButton, copyButton, mapPrev, mapNext, pauseMapPrev, pauseMapNext;
-    VisualElement pauseMapBox;
     Slider sensitivitySlider, volumeSlider;
 
-    enum Screen { Main, Pause, Settings, None }
+    enum Screen { Main, Host, Join, Pause, Settings, None }
     Screen current = Screen.Main;
     Screen settingsReturn = Screen.Main;
     bool wasInSession;
+    bool centered; // Pause: Rolle in der Mitte statt Ladenschild links
 
     void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
+        column = root.Q("column");
+        sign = root.Q("sign");
+        scrim = root.Q("scrim");
+        dim = root.Q("dim");
+        nameTag = root.Q("nameTag");
+        hang = root.Q("hang");
+        hangSpacer = root.Q("hangSpacer");
         mainMenu = root.Q("mainMenu");
+        hostMenu = root.Q("hostMenu");
+        joinMenu = root.Q("joinMenu");
         pauseMenu = root.Q("pauseMenu");
         settingsMenu = root.Q("settingsMenu");
 
@@ -69,6 +82,10 @@ public class MenuController : MonoBehaviour
             if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) Join();
         });
 
+        root.Q<Button>("hostMenuButton").clicked += () => Show(Screen.Host);
+        root.Q<Button>("joinMenuButton").clicked += () => Show(Screen.Join);
+        root.Q<Button>("hostBackButton").clicked += () => Show(Screen.Main);
+        root.Q<Button>("joinBackButton").clicked += () => Show(Screen.Main);
         hostButton.clicked += () => NetworkUI.Instance?.Host();
         joinButton.clicked += Join;
         root.Q<Button>("settingsButton").clicked += () => OpenSettings(Screen.Main);
@@ -113,14 +130,21 @@ public class MenuController : MonoBehaviour
             hostButton.SetEnabled(canAct);
             joinButton.SetEnabled(canAct);
         }
+        Toggle(statusLabel, current != Screen.None && !string.IsNullOrEmpty(statusLabel.text));
 
+        // Esc: im Spiel das Pausemenü, im Hauptmenü eine Seite zurück
         var kb = Keyboard.current;
-        if (inSession && kb != null && kb.escapeKey.wasPressedThisFrame)
+        if (kb != null && kb.escapeKey.wasPressedThisFrame)
         {
-            if (current == Screen.Settings) Show(Screen.Pause);
+            if (!inSession) Show(Screen.Main);
+            else if (current == Screen.Settings) Show(Screen.Pause);
             else if (current == Screen.Pause) Show(Screen.None);
             else Show(Screen.Pause);
         }
+
+        // Das Schild pendelt ganz leicht, in der Pause hängt alles still
+        float angle = centered ? 0f : Mathf.Sin(Time.unscaledTime * 1.1f) * Sway;
+        column.style.rotate = new Rotate(new Angle(angle, AngleUnit.Degree));
 
         UpdateMapRows(net, inSession);
         sensitivityValue.text = (GameSettings.MouseSensitivity * 10f).ToString("0.0");
@@ -132,26 +156,35 @@ public class MenuController : MonoBehaviour
     {
         current = screen;
         Toggle(mainMenu, screen == Screen.Main);
+        Toggle(hostMenu, screen == Screen.Host);
+        Toggle(joinMenu, screen == Screen.Join);
         Toggle(pauseMenu, screen == Screen.Pause);
         Toggle(settingsMenu, screen == Screen.Settings);
 
         bool inSession = NetworkUI.Instance != null && NetworkUI.Instance.InSession;
-        IsOpen = inSession && screen != Screen.None;
-        if (inSession) FirstPersonController.LockCursor(screen == Screen.None);
-        else FirstPersonController.LockCursor(false);
+        bool open = screen != Screen.None;
+        // Beim Verlassen läuft die Session noch kurz: das Hauptmenü sieht trotzdem gleich richtig aus
+        centered = inSession && screen != Screen.Main;
+        column.EnableInClassList("column--center", centered);
+        Toggle(column, open);
+        Toggle(sign, !centered);
+        Toggle(hang, centered);
+        Toggle(hangSpacer, centered);
+        Toggle(scrim, open && !centered);
+        Toggle(dim, open && centered);
+        Toggle(nameTag, open && !centered && screen != Screen.Settings);
+        IsOpen = inSession && open;
+        FirstPersonController.LockCursor(inSession && !open);
 
         if (screen == Screen.Pause)
         {
             codeLabel.text = NetworkUI.Instance?.JoinCode ?? "------";
             copyButton.text = "Kopieren";
         }
+        if (screen == Screen.Join) codeField.schedule.Execute(() => codeField.Focus());
     }
 
-    static void Toggle(VisualElement e, bool visible)
-    {
-        if (visible) e.RemoveFromClassList("hidden");
-        else e.AddToClassList("hidden");
-    }
+    static void Toggle(VisualElement e, bool visible) => e.EnableInClassList("hidden", !visible);
 
     void OpenSettings(Screen returnTo)
     {
@@ -161,7 +194,7 @@ public class MenuController : MonoBehaviour
 
     void Join() => NetworkUI.Instance?.Join(codeField.value);
 
-    // Im Hauptmenü wählt man die Map zum Hosten, im Pausemenü wechselt sie der Host für alle
+    // Vor dem Hosten wählt man die Map, im Pausemenü wechselt sie der Host für alle
     void UpdateMapRows(NetworkUI net, bool inSession)
     {
         var map = Maps.Current;

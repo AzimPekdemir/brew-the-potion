@@ -41,7 +41,13 @@ public class KesselStation : NetworkBehaviour
 
     void Update()
     {
-        if (!IsSpawned) return;
+        if (!IsSpawned)
+        {
+            // Im Hauptmenü bleibt die Kessel-Anzeige leer
+            if (label != null && label.text.Length > 0) label.text = "";
+            if (icons != null) icons.Show(contents, false);
+            return;
+        }
         if (IsServer) ServerTick();
         if (label == null) return;
         if (icons == null) icons = KesselIcons.On(label);

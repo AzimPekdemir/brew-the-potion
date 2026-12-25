@@ -82,7 +82,7 @@ public class GameHUD : MonoBehaviour
     {
         DrawFlash();
         var gm = GameManager.Instance;
-        if (gm == null || !gm.IsSpawned) return;
+        if (gm == null || !gm.IsSpawned || MenuController.IsOpen) return; // Pausemenü bleibt frei
         InitStyles();
 
         float w = Screen.width;
