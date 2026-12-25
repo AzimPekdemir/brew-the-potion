@@ -17,7 +17,9 @@ public static class BrewFigureBuilder
         public BrewHutBuilder.MaterialData[] materials;
         public Teil[] teile;
         public Variante[] varianten;
+        public Karten[] extras;
     }
+    [System.Serializable] class Karten { public string material, maske, leuchten; }
     [System.Serializable] class Teil { public string figur, teil, model; public float[] pos; }
     [System.Serializable] class Variante { public string figur; public string[] von, nach; }
 
@@ -34,6 +36,7 @@ public static class BrewFigureBuilder
         var hut = new BrewHutBuilder.HutData { models = data.models, materials = data.materials };
         BrewHutBuilder.ImportTextures(hut);
         var materials = BrewHutBuilder.CreateMaterials(hut);
+        Glanz(data, materials);
         BrewHutBuilder.ImportModels(hut, materials);
 
         var root = PrefabUtility.LoadPrefabContents(PlayerPath);
@@ -55,6 +58,66 @@ public static class BrewFigureBuilder
         PrefabUtility.UnloadPrefabContents(root);
         AssetDatabase.SaveAssets();
         Debug.Log("Brew The Potion: " + figures.Length + " Figuren ins Spieler-Prefab eingebaut.");
+    }
+
+    // Kurzer Bericht: Sind alle Teile da und haben ihre Texturen?
+    public static string Check()
+    {
+        var root = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPath);
+        var avatar = root != null ? root.GetComponent<PlayerAvatar>() : null;
+        if (avatar == null || avatar.figuren == null) return "Figuren: fehlen im Spieler-Prefab\n";
+        var log = new System.Text.StringBuilder();
+        foreach (var figur in avatar.figuren)
+        {
+            var renderers = figur.root.GetComponentsInChildren<MeshRenderer>(true);
+            var materials = renderers.SelectMany(r => r.sharedMaterials).ToArray();
+            int ohne = materials.Count(m => m == null || !m.name.StartsWith("fig_") || m.GetTexture("_BaseMap") == null ||
+                                            m.GetTexture("_MetallicGlossMap") == null);
+            log.AppendLine("Figur " + figur.root.name + ": " + renderers.Length + " Teile, " + materials.Length +
+                           " Materialien, davon " + ohne + " ohne Texturen");
+        }
+        return log.ToString();
+    }
+
+    // Je Material eine Karte für Metall (Rot) und Glätte (Alpha), dazu bei manchen eine Leuchtkarte
+    static void Glanz(FigureData data, Dictionary<string, Material> materials)
+    {
+        if (data.extras == null) return;
+        foreach (var e in data.extras)
+        {
+            if (!materials.TryGetValue(e.material, out var m)) continue;
+            var mask = Karte(e.maske, false);
+            if (mask != null)
+            {
+                m.SetTexture("_MetallicGlossMap", mask);
+                m.SetFloat("_Smoothness", 1f);
+                m.SetFloat("_SmoothnessTextureChannel", 0f);
+                m.EnableKeyword("_METALLICSPECGLOSSMAP");
+            }
+            var glow = Karte(e.leuchten, true);
+            if (glow != null) m.SetTexture("_EmissionMap", glow);
+            EditorUtility.SetDirty(m);
+        }
+    }
+
+    static Texture2D Karte(string file, bool farbe)
+    {
+        if (string.IsNullOrEmpty(file)) return null;
+        var path = "Assets/BrewHut/Textures/" + file;
+        var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+        if (imp == null)
+        {
+            Debug.LogWarning("Brew The Potion: Textur fehlt: " + file);
+            return null;
+        }
+        if (imp.sRGBTexture != farbe || imp.anisoLevel != 8 || imp.maxTextureSize != 1024)
+        {
+            imp.sRGBTexture = farbe;
+            imp.anisoLevel = 8;
+            imp.maxTextureSize = 1024;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
     }
 
     static Transform Child(string name, Transform parent, Vector3 position)

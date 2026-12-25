@@ -141,7 +141,8 @@ public class PlayerAvatar : NetworkBehaviour
         float lean = 5f * walk + 9f * chop, roll = s * 3.5f * walk;
         aktiv.koerper.localPosition = aktiv.ruhe + Vector3.up * bob;
         aktiv.koerper.localRotation = Quaternion.Euler(lean, 0f, roll);
-        Turn(aktiv.kopf, Quaternion.Euler(Mathf.Clamp(pitch, -35f, 35f) - lean, sway * 1.2f, -roll * 0.6f), 12f, dt);
+        // nach unten nur wenig, sonst taucht der Bart in die Brust
+        Turn(aktiv.kopf, Quaternion.Euler(Mathf.Clamp(pitch, -28f, 16f) - lean, sway * 1.2f, -roll * 0.6f), 12f, dt);
 
         var armR = Quaternion.Euler(-swing * 0.8f, 0f, air ? 24f : 3f + sway * 0.6f);
         var armL = Quaternion.Euler(swing * 0.8f, 0f, air ? -24f : -3f - sway * 0.6f);
